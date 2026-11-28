@@ -736,6 +736,11 @@ table.data td.num, table.data th.num { text-align: right; font-family: var(--fon
 table.data tbody tr:hover { background: var(--current-soft); }
 /* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
 tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
+/* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
+a.ws-preview { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+a.ws-preview img { display: block; width: 100%; height: auto; }
+a.ws-preview:hover { border-color: var(--river-500); }
+.ws-preview__cap { font-size: var(--step--1); color: var(--muted); margin: var(--sp-2) 0 var(--sp-3); }
 /* Pulau tanpa WS: satu kalimat di bawah tabel, bukan baris (pemilik 2026-11-28, I1). */
 .ws-kosong { font-size: var(--step--1); color: var(--muted); font-style: italic; margin-top: var(--sp-2); }
 /* Tautan peta sungai di bawah nama WS: hanya di ponsel, kolom Peta sungai (terakhir) disembunyikan. */
@@ -1077,6 +1082,11 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
     </div>
     <p>Peta citra satelit dengan setiap ruas sungai diwarnai menurut tingkat tertinggi sejak awal prediksi. Klik ruas
     atau bangunan untuk melihat hujan DAS hulu dan grafik debit per jam terhadap ambang waspada, siaga, dan awas.</p>
+    <a class="ws-preview" href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">
+      <img src="../../assets/img/ws-ws_ciliwung_cisadane.webp" alt="Jaringan sungai WS Ciliwung-Cisadane pada model FEWS HESLab; garis lebih tebal untuk sungai dengan daerah aliran lebih luas" width="1200" height="675"
+           loading="lazy" decoding="async">
+    </a>
+    <p class="ws-preview__cap">Jaringan sungai pada model; warna tingkat tampil di peta sungai.</p>
     <p><a class="btn btn--primary" href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Buka peta sungai →</a></p>
   </section>
 
@@ -1159,7 +1169,7 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 28-11-2026 22:07 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 05:06 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1696,4 +1706,4 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
 </script>
 </body>
 </html>
-<!-- heslab-content: 1de9490019d85bb5 -->
+<!-- heslab-content: c647dcc41e56005a -->
