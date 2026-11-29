@@ -303,6 +303,14 @@ a:hover { color: var(--current); }
 }
 .subnav a:hover { border-color: var(--river-500); color: var(--ink-900); }
 .subnav a[aria-current="page"] { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+/* Kotak pilihan WS (v1.60, WS > NAV_WS_MAX) dan kotak cari nama WS di halaman modul. */
+.subnav__pilih, .tabel-cari {
+  font: inherit; font-size: var(--step--1); color: var(--ink-900); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; min-height: 2.25rem;
+}
+.subnav__pilih { flex: none; max-width: 16rem; }
+.tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
+.subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
 
 /* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
    tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
@@ -813,7 +821,9 @@ ul.cols li { break-inside: avoid; }
 @media (max-width: 560px) {
   ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
   ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
-  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); }
+  /* Pemisah boleh patah: tanpa ini butir nowrap tidak punya titik patah di antaranya dan halaman melebar
+     (v1.58: /streamflow/ciliwung-cisadane/ 2.910 px di layar 375 px; diperbaiki v1.60). */
+  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); white-space: normal; }
 }
 /* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
 tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
@@ -1426,7 +1436,7 @@ aria-current="true">Climate Outlook</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 16:29 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 17:17 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1444,6 +1454,30 @@ aria-current="true">Climate Outlook</a>
     tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
     tombol.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
     tombol.textContent = buka ? '✕' : '☰';
+  });
+})();
+</script>
+<script>
+/* Kotak cari nama wilayah sungai (v1.60): menyaring baris tabel; judul pulau tanpa baris tersisa ikut
+   disembunyikan. Diterapkan lagi bila skrip halaman mengganti isi tabel (fews_map.js, streamflow_map.js). */
+(function () {
+  [].forEach.call(document.querySelectorAll('.tabel-cari'), function (inp) {
+    var t = document.getElementById(inp.getAttribute('data-tabel'));
+    if (!t || !t.tBodies[0]) return;
+    var tb = t.tBodies[0];
+    function saring() {
+      var q = inp.value.trim().toLowerCase(), head = null, ada = false;
+      function tutup() { if (head) head.hidden = !!q && !ada; }
+      [].forEach.call(tb.rows, function (r) {
+        if (r.classList.contains('ws-island')) { tutup(); head = r; ada = false; return; }
+        var cocok = !q || r.textContent.toLowerCase().indexOf(q) >= 0;
+        r.hidden = !cocok;
+        if (cocok) ada = true;
+      });
+      tutup();
+    }
+    inp.addEventListener('input', saring);
+    if (window.MutationObserver) new MutationObserver(saring).observe(tb, { childList: true });
   });
 })();
 </script>
@@ -2477,4 +2511,4 @@ aria-current="true">Climate Outlook</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 543f2ccbeb323dda -->
+<!-- heslab-content: e30a72e9e0fc2d2d -->
