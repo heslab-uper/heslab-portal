@@ -739,6 +739,27 @@ table.data td {
 }
 table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 table.data tbody tr:hover { background: var(--current-soft); }
+/* Tabel halaman FEWS, Streamflow, Historis (pemilik 2026-11-29, v1.58): satu baris per data, kotak warna tidak
+   terpisah dari teksnya; di ponsel kolom pertama tetap terlihat saat tabel digeser (pola table.peringkat). */
+table.data--ws td { white-space: nowrap; }
+@media (max-width: 560px) {
+  table.data--ws thead th:first-child,
+  table.data--ws tbody td:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+}
+/* Daftar panjang (sungai utama, bangunan air) di "Tentang model": dua kolom, tiga di layar lebar (v1.58). */
+ul.cols { columns: 2; column-gap: var(--sp-5); }
+ul.cols li { break-inside: avoid; }
+@media (min-width: 900px) { ul.cols { columns: 3; } }
+/* Ponsel: butir terlalu panjang untuk setengah lebar layar (dua kolom = dua baris per butir, tidak lebih pendek;
+   dicek 2026-11-29), jadi daftar mengalir sebagai teks dengan pemisah " · ". */
+@media (max-width: 560px) {
+  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
+  ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
+  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); }
+}
 /* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
 tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
 /* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
@@ -1272,7 +1293,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 11:28 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 16:08 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2396,4 +2417,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 659cd9a115f391b9 -->
+<!-- heslab-content: 08af8ca3fa3ba913 -->

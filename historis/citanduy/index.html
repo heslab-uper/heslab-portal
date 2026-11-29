@@ -739,6 +739,27 @@ table.data td {
 }
 table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 table.data tbody tr:hover { background: var(--current-soft); }
+/* Tabel halaman FEWS, Streamflow, Historis (pemilik 2026-11-29, v1.58): satu baris per data, kotak warna tidak
+   terpisah dari teksnya; di ponsel kolom pertama tetap terlihat saat tabel digeser (pola table.peringkat). */
+table.data--ws td { white-space: nowrap; }
+@media (max-width: 560px) {
+  table.data--ws thead th:first-child,
+  table.data--ws tbody td:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+}
+/* Daftar panjang (sungai utama, bangunan air) di "Tentang model": dua kolom, tiga di layar lebar (v1.58). */
+ul.cols { columns: 2; column-gap: var(--sp-5); }
+ul.cols li { break-inside: avoid; }
+@media (min-width: 900px) { ul.cols { columns: 3; } }
+/* Ponsel: butir terlalu panjang untuk setengah lebar layar (dua kolom = dua baris per butir, tidak lebih pendek;
+   dicek 2026-11-29), jadi daftar mengalir sebagai teks dengan pemisah " · ". */
+@media (max-width: 560px) {
+  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
+  ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
+  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); }
+}
 /* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
 tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
 /* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
@@ -1113,28 +1134,28 @@ aria-current="true">Historis Debit dan Banjir</a>
     <p>Hari (WIB 00:00–24:00) dengan ruas awas terbanyak sejak 1 Januari 2015. Halaman tiap hari memuat peta
     ruas menurut tingkat tertinggi hari itu dan grafik debit serta hujan per jam di setiap ruas.</p>
     <div class="tablewrap">
-      <table>
-        <thead><tr><th>Tanggal</th><th>Ruas awas</th><th>Peta per jam</th></tr></thead>
-        <tbody>          <tr><td>24 November 2022</td><td>496</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-11-24.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>29 Desember 2020</td><td>404</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2020-12-29.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>1 April 2015</td><td>369</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2015-04-01.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>13 Februari 2021</td><td>337</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2021-02-13.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>26 Oktober 2022</td><td>321</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-10-26.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>22 Mei 2025</td><td>319</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-05-22.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>18 April 2017</td><td>306</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2017-04-18.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>8 Oktober 2022</td><td>271</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-10-08.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>7 November 2025</td><td>260</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-11-07.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>30 Januari 2024</td><td>257</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-01-30.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>25 Desember 2024</td><td>255</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-12-25.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>15 Maret 2022</td><td>252</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-03-15.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>16 Juli 2016</td><td>251</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2016-07-16.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>10 April 2024</td><td>241</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-04-10.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>17 September 2016</td><td>237</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2016-09-17.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>10 Februari 2019</td><td>220</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2019-02-10.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>9 November 2025</td><td>218</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-11-09.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>12 Februari 2020</td><td>217</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2020-02-12.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>2 April 2025</td><td>215</td>
-            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-04-02.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>24 Desember 2024</td><td>214</td>
+      <table class="data data--ws">
+        <thead><tr><th>Tanggal</th><th class="num">Ruas awas</th><th>Peta per jam</th></tr></thead>
+        <tbody>          <tr><td>24 November 2022</td><td class="num">496</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-11-24.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>29 Desember 2020</td><td class="num">404</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2020-12-29.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>1 April 2015</td><td class="num">369</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2015-04-01.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>13 Februari 2021</td><td class="num">337</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2021-02-13.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>26 Oktober 2022</td><td class="num">321</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-10-26.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>22 Mei 2025</td><td class="num">319</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-05-22.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>18 April 2017</td><td class="num">306</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2017-04-18.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>8 Oktober 2022</td><td class="num">271</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-10-08.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>7 November 2025</td><td class="num">260</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-11-07.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>30 Januari 2024</td><td class="num">257</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-01-30.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>25 Desember 2024</td><td class="num">255</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-12-25.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>15 Maret 2022</td><td class="num">252</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2022-03-15.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>16 Juli 2016</td><td class="num">251</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2016-07-16.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>10 April 2024</td><td class="num">241</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-04-10.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>17 September 2016</td><td class="num">237</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2016-09-17.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>10 Februari 2019</td><td class="num">220</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2019-02-10.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>9 November 2025</td><td class="num">218</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-11-09.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>12 Februari 2020</td><td class="num">217</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2020-02-12.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>2 April 2025</td><td class="num">215</td>
+            <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2025-04-02.html" target="_blank" rel="noopener">buka →</a></td></tr>          <tr><td>24 Desember 2024</td><td class="num">214</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/historis/ws_citanduy/days/2024-12-24.html" target="_blank" rel="noopener">buka →</a></td></tr>        </tbody>
       </table>
     </div>
@@ -1143,19 +1164,20 @@ aria-current="true">Historis Debit dan Banjir</a>
   <section class="panel" aria-labelledby="top-h">
     <h2 id="top-h">Ruas yang paling sering mencapai awas</h2>
     <div class="tablewrap">
-      <table>
-        <thead><tr><th>Ruas</th><th>Sungai</th><th>Luas hulu (km²)</th><th>Kali per tahun</th><th>Kejadian</th></tr></thead>
-        <tbody>          <tr><td>10027</td><td>–</td><td>2,3</td>
-            <td>10,52</td><td>125</td></tr>          <tr><td>10023</td><td>–</td><td>2,3</td>
-            <td>9,68</td><td>115</td></tr>          <tr><td>10012</td><td>–</td><td>2,5</td>
-            <td>9,51</td><td>113</td></tr>          <tr><td>10034</td><td>–</td><td>5,4</td>
-            <td>9,35</td><td>111</td></tr>          <tr><td>10014</td><td>–</td><td>5,4</td>
-            <td>9,18</td><td>109</td></tr>          <tr><td>10016</td><td>–</td><td>2,5</td>
-            <td>8,59</td><td>102</td></tr>          <tr><td>1214901</td><td>–</td><td>3,2</td>
-            <td>8,42</td><td>100</td></tr>          <tr><td>10000</td><td>–</td><td>2,2</td>
-            <td>8,42</td><td>100</td></tr>          <tr><td>10038</td><td>–</td><td>2,3</td>
-            <td>7,33</td><td>87</td></tr>          <tr><td>10297</td><td>–</td><td>3,4</td>
-            <td>7,07</td><td>84</td></tr>        </tbody>
+      <table class="data data--ws">
+        <thead><tr><th>Ruas</th><th>Sungai</th><th class="num">Luas hulu (km²)</th><th class="num">Kali per tahun</th>
+          <th class="num">Kejadian</th></tr></thead>
+        <tbody>          <tr><td>10027</td><td>–</td><td class="num">2,3</td>
+            <td class="num">10,52</td><td class="num">125</td></tr>          <tr><td>10023</td><td>–</td><td class="num">2,3</td>
+            <td class="num">9,68</td><td class="num">115</td></tr>          <tr><td>10012</td><td>–</td><td class="num">2,5</td>
+            <td class="num">9,51</td><td class="num">113</td></tr>          <tr><td>10034</td><td>–</td><td class="num">5,4</td>
+            <td class="num">9,35</td><td class="num">111</td></tr>          <tr><td>10014</td><td>–</td><td class="num">5,4</td>
+            <td class="num">9,18</td><td class="num">109</td></tr>          <tr><td>10016</td><td>–</td><td class="num">2,5</td>
+            <td class="num">8,59</td><td class="num">102</td></tr>          <tr><td>1214901</td><td>–</td><td class="num">3,2</td>
+            <td class="num">8,42</td><td class="num">100</td></tr>          <tr><td>10000</td><td>–</td><td class="num">2,2</td>
+            <td class="num">8,42</td><td class="num">100</td></tr>          <tr><td>10038</td><td>–</td><td class="num">2,3</td>
+            <td class="num">7,33</td><td class="num">87</td></tr>          <tr><td>10297</td><td>–</td><td class="num">3,4</td>
+            <td class="num">7,07</td><td class="num">84</td></tr>        </tbody>
       </table>
     </div>
   </section>
@@ -1223,7 +1245,7 @@ aria-current="true">Historis Debit dan Banjir</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 15:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 16:08 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1246,4 +1268,4 @@ aria-current="true">Historis Debit dan Banjir</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 81722fc7378378a7 -->
+<!-- heslab-content: 54a7b7cc7e32a7b8 -->

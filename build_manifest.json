@@ -1,7 +1,7 @@
 {
   "targets": {
     "shell": {
-      "last_build_wib": "2026-11-29T15:44:56+07:00",
+      "last_build_wib": "2026-11-29T16:08:46+07:00",
       "pages": [
         "home",
         "rainfall-daily",
@@ -23,14 +23,14 @@
       "note": "produk=semua"
     },
     "rainfall-animation": {
-      "last_build_wib": "2026-11-29T15:44:57+07:00",
+      "last_build_wib": "2026-11-29T16:08:46+07:00",
       "pages": [
         "rainfall"
       ],
       "note": "produk=semua"
     },
     "rainfall-daily": {
-      "last_build_wib": "2026-11-29T15:44:58+07:00",
+      "last_build_wib": "2026-11-29T16:08:47+07:00",
       "pages": [
         "rainfall-daily-now",
         "rainfall-daily-nrt",
@@ -54,7 +54,7 @@
       "note": "produk=semua"
     },
     "rainfall-forecast": {
-      "last_build_wib": "2026-11-29T15:45:32+07:00",
+      "last_build_wib": "2026-11-29T16:06:49+07:00",
       "pages": [
         "rainfall-forecast"
       ],
@@ -70,7 +70,7 @@
       "note": "produk=semua"
     },
     "fews": {
-      "last_build_wib": "2026-11-29T15:45:36+07:00",
+      "last_build_wib": "2026-11-29T16:07:15+07:00",
       "pages": [
         "fews",
         "fews-ws_ciliwung_cisadane",
@@ -80,7 +80,7 @@
       "note": "produk=semua"
     },
     "streamflow": {
-      "last_build_wib": "2026-11-29T15:45:37+07:00",
+      "last_build_wib": "2026-11-29T16:07:41+07:00",
       "pages": [
         "streamflow",
         "streamflow-ws_ciliwung_cisadane"
@@ -88,7 +88,7 @@
       "note": "produk=semua"
     },
     "historis": {
-      "last_build_wib": "2026-11-29T15:45:38+07:00",
+      "last_build_wib": "2026-11-29T16:08:11+07:00",
       "pages": [
         "historis",
         "historis-ws_ciliwung_cisadane",
