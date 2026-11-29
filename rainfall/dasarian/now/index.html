@@ -570,6 +570,12 @@ a.card:hover h3 { color: var(--current-dark); }
   padding: var(--sp-5);
   margin-bottom: var(--sp-5);
 }
+/* Ponsel: jarak tepi 24 -> 16 px agar grafik dan peta lebih lebar
+   (plot 212 -> ~245 px pada layar 375 px; pemilik 2026-11-29, M2). */
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--sp-4); }
+  .panel { padding: var(--sp-4); }
+}
 .panel > h2 { margin-top: 0; }
 .panel__head {
   display: flex;
@@ -808,7 +814,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .detail__unit { font-size: var(--step-0); color: var(--muted); margin-left: var(--sp-1); }
 .detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--step--1); }
 .detail dt { font-family: var(--font-mono); color: var(--muted); }
-.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right; }
+.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right;
+             white-space: nowrap; }   /* "2.705 mm" tidak terbelah (pemilik 2026-11-29, M3) */
 /* Riwayat 7 hari di panel detail harian: batang per tanggal. */
 .spark {
   list-style: none; margin: var(--sp-2) 0 0; padding: 0;
@@ -1285,7 +1292,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 07:00 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 07:12 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1502,10 +1509,32 @@ aria-current="true">Rainfall Monitoring</a>
            global.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
 
-  /* Konfigurasi Plotly yang seragam di seluruh portal. */
-  H.plotConfig = function (filename) {
+  /* Layar sempit (ponsel); batas sama dengan @media (max-width: 560px) di portal.css.
+     Dibaca saat grafik digambar (pemilik 2026-11-29, M1). */
+  H.NARROW_PX = 560;
+  H.narrow = function () {
+    return !!(global.matchMedia && global.matchMedia("(max-width: " + H.NARROW_PX + "px)").matches);
+  };
+
+  /* Tanda sumbu-x deret dasarian (36 per tahun): satu per bulan pada dasarian I,
+     di ponsel satu per dua bulan agar label tidak bertumpuk (M1). Label lengkap
+     "Jan I/II/III" tetap tampil saat grafik disentuh/kursor diarahkan. */
+  H.monthTicks = function (labels) {
+    var step = H.narrow() ? 6 : 3;
+    var vals = labels.filter(function (_, i) { return i % step === 0; });
+    return { tickmode: "array", tickvals: vals,
+             ticktext: vals.map(function (l) { return l.split(" ")[0]; }) };
+  };
+
+  /* Konfigurasi Plotly yang seragam di seluruh portal.
+     kind "chart" = grafik bersumbu: di ponsel bilah alat disembunyikan karena di layar
+     sentuh selalu tampil dan menutupi judul/plot (M1); ketuk dua kali tetap
+     mengembalikan tampilan. Peta (kind kosong) tetap berbilah alat: tombol +/- adalah
+     cara zoom-nya. */
+  H.plotConfig = function (filename, kind) {
     return {
       displaylogo: false,
+      displayModeBar: kind === "chart" && H.narrow() ? false : "hover",
       responsive: true,
       // Roda mouse menggulir halaman, bukan memperbesar peta/grafik; zoom
       // tetap tersedia lewat tombol +/- di bilah alat.
@@ -2006,16 +2035,15 @@ aria-current="true">Rainfall Monitoring</a>
                     hovertemplate: P.current_year + " %{y:,.0f} mm<extra></extra>" });
     }
 
+    var mt = HES.monthTicks(P.labels);
     var layout = {
       margin: { l: 64, r: 16, t: 12, b: 56 },
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
       font: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" },
       separators: ",.",
       xaxis: {
-        tickmode: "array",
-        tickvals: P.labels.filter(function (_, i) { return i % 3 === 0; }),
-        ticktext: P.labels.filter(function (_, i) { return i % 3 === 0; })
-                          .map(function (l) { return l.split(" ")[0]; }),
+        // satu tanda per bulan; di ponsel per dua bulan (util.js HES.monthTicks, M1)
+        tickmode: mt.tickmode, tickvals: mt.tickvals, ticktext: mt.ticktext,
         tickfont: { family: "IBM Plex Mono, monospace", size: 10 }, gridcolor: "#ECEAE6"
       },
       yaxis: {
@@ -2028,7 +2056,7 @@ aria-current="true">Rainfall Monitoring</a>
     };
     Plotly.purge(kumEl);
     kumEl.innerHTML = "";
-    Plotly.newPlot(kumEl, traces, layout, HES.plotConfig("heslab_kumulatif_" + kabId));
+    Plotly.newPlot(kumEl, traces, layout, HES.plotConfig("heslab_kumulatif_" + kabId, "chart"));
   }
 
   function draw(kabId, seriesSemua) {
@@ -2126,6 +2154,7 @@ aria-current="true">Rainfall Monitoring</a>
       hovertemplate: "%{x} " + P.current_year + "<br>%{y:.1f} mm<extra></extra>"
     });
 
+    var mt = HES.monthTicks(P.labels);
     var layout = {
       margin: { l: 56, r: 16, t: 12, b: 56 },
       paper_bgcolor: "rgba(0,0,0,0)",
@@ -2133,12 +2162,9 @@ aria-current="true">Rainfall Monitoring</a>
       font: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" },
       xaxis: {
         title: { text: "Dasarian", font: { size: 11 } },
-        // Satu tanda per bulan (pada dasarian I), mendatar; label lengkap
-        // "Jan I/II/III" tetap tampil saat kursor diarahkan.
-        tickmode: "array",
-        tickvals: P.labels.filter(function (_, i) { return i % 3 === 0; }),
-        ticktext: P.labels.filter(function (_, i) { return i % 3 === 0; })
-                          .map(function (l) { return l.split(" ")[0]; }),
+        // Satu tanda per bulan (pada dasarian I), mendatar; di ponsel per dua bulan
+        // (HES.monthTicks, M1). Label lengkap "Jan I/II/III" tetap tampil saat disentuh.
+        tickmode: mt.tickmode, tickvals: mt.tickvals, ticktext: mt.ticktext,
         tickangle: 0, tickfont: { family: "IBM Plex Mono, monospace", size: 10 },
         gridcolor: "#ECEAE6", zeroline: false
       },
@@ -2159,7 +2185,7 @@ aria-current="true">Rainfall Monitoring</a>
     // di atas grafik.
     Plotly.purge(plotEl);
     plotEl.innerHTML = "";
-    Plotly.newPlot(plotEl, traces, layout, HES.plotConfig("heslab_dasarian_" + kabId));
+    Plotly.newPlot(plotEl, traces, layout, HES.plotConfig("heslab_dasarian_" + kabId, "chart"));
     renderStats(seriesKab);
     drawKumulatif(kabId, seriesKab, tahunTutup);
   }
@@ -2355,4 +2381,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 3be5e128118c5004 -->
+<!-- heslab-content: b94181aadd853027 -->

@@ -570,6 +570,12 @@ a.card:hover h3 { color: var(--current-dark); }
   padding: var(--sp-5);
   margin-bottom: var(--sp-5);
 }
+/* Ponsel: jarak tepi 24 -> 16 px agar grafik dan peta lebih lebar
+   (plot 212 -> ~245 px pada layar 375 px; pemilik 2026-11-29, M2). */
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--sp-4); }
+  .panel { padding: var(--sp-4); }
+}
 .panel > h2 { margin-top: 0; }
 .panel__head {
   display: flex;
@@ -808,7 +814,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .detail__unit { font-size: var(--step-0); color: var(--muted); margin-left: var(--sp-1); }
 .detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--step--1); }
 .detail dt { font-family: var(--font-mono); color: var(--muted); }
-.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right; }
+.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right;
+             white-space: nowrap; }   /* "2.705 mm" tidak terbelah (pemilik 2026-11-29, M3) */
 /* Riwayat 7 hari di panel detail harian: batang per tanggal. */
 .spark {
   list-style: none; margin: var(--sp-2) 0 0; padding: 0;
@@ -1018,10 +1025,10 @@ gtag('config', 'G-Z0TXGDFW5L');
          data-status="live"
 >Climate Outlook</a>
       <a href="../fews/index.html"
-         data-status="planned"
+         data-status="live"
 >FEWS</a>
       <a href="../streamflow/index.html"
-         data-status="planned"
+         data-status="live"
 >Streamflow Forecast</a>
       <a href="../drought/index.html"
          data-status="planned"
@@ -1174,7 +1181,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 07:06 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 07:12 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1197,4 +1204,4 @@ gtag('config', 'G-Z0TXGDFW5L');
 </script>
 </body>
 </html>
-<!-- heslab-content: 61cd51de9e15de29 -->
+<!-- heslab-content: f124e13093e9c6a1 -->
