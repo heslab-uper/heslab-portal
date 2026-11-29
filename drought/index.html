@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drought Risk — HESLab Portal</title>
-<meta name="description" content="Prakiraan risiko kekeringan hingga 6 bulan ke depan — Hydro-Environmental System Lab.">
+<meta name="description" content="Pemantauan kekeringan per kabupaten/kota di Indonesia: sifat hujan dasarian GSMaP dan kelembapan tanah bulanan satelit AMSR2 — Hydro-Environmental System Lab.">
 <meta name="author" content="Hydro-Environmental System Lab">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://portal.heslab-uper.com/drought/"><meta property="og:title" content="Drought Risk — HESLab Portal">
-<meta property="og:description" content="Prakiraan risiko kekeringan hingga 6 bulan ke depan">
+<meta property="og:description" content="Pemantauan kekeringan per kabupaten/kota di Indonesia: sifat hujan dasarian GSMaP dan kelembapan tanah bulanan satelit AMSR2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portal.heslab-uper.com/drought/"><meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Drought Risk — HESLab Portal">
-<meta name="twitter:description" content="Prakiraan risiko kekeringan hingga 6 bulan ke depan">
+<meta name="twitter:description" content="Pemantauan kekeringan per kabupaten/kota di Indonesia: sifat hujan dasarian GSMaP dan kelembapan tanah bulanan satelit AMSR2">
 <meta name="twitter:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Drought Risk","item":"https://portal.heslab-uper.com/drought/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1033,7 +1033,7 @@ gtag('config', 'G-Z0TXGDFW5L');
          data-status="live"
 >Streamflow Forecast</a>
       <a href="../drought/index.html"
-         data-status="planned"
+         data-status="live"
 aria-current="true">Drought Risk</a>
       <a href="../historis/index.html"
          data-status="live"
@@ -1059,73 +1059,144 @@ aria-current="true">Drought Risk</a>
         <a href="../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
         <span>Drought Risk</span>
   </nav>
+  <div class="note note--warn" id="stale-note" role="status" hidden
+       data-end="2026-11-19T07:00+07:00" data-max-age-h="72">
+    <strong>Data belum diperbarui.</strong>
+    Data di halaman ini berakhir 19 Nov 2026 07.00 WIB, <span data-age></span>
+    yang lalu, melewati jadwal pembaruannya. Angka di bawah bukan kondisi terkini.
+    <span class="note__sumber">Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</span>
+  </div>
 </div>
 
 <main id="main">
 <div class="wrap">
 
   <section class="pagehead">
-    <p class="eyebrow">Dasbor 05 · dalam penyiapan</p>
+    <p class="eyebrow">Drought Risk · Hujan setiap hari, kelembapan tanah bulanan</p>
     <h1>Drought Risk</h1>
-    <p class="lede">Modul prakiraan risiko kekeringan hingga 6 bulan ke depan. Indeks, skala waktu, dan cakupan wilayah masih dalam perancangan.</p>
+    <p class="lede">
+      Pemantauan kekeringan per kabupaten/kota dari dua sisi: hujan dasarian menurut satelit GSMaP dan
+      kelembapan tanah bulanan menurut satelit AMSR2. Keduanya ditampilkan berdampingan, tanpa digabung
+      menjadi satu kelas risiko. Prakiraan beberapa bulan ke depan ada di
+      <a href="../climate/index.html#cr-map-h">Climate Outlook</a>.
+    </p>
   </section>
 
   <div class="readout">
   <div class="readout__cell">
-    <span class="readout__k">Status</span>
-    <span class="readout__v">Ruang halaman siap, isi menyusul</span>
+    <span class="readout__k">Kelembapan tanah</span>
+    <span class="readout__v">Okt 2026</span>
   </div>
   <div class="readout__cell">
-    <span class="readout__k">Frekuensi pembaruan</span>
-    <span class="readout__v">Belum ditetapkan</span>
+    <span class="readout__k">SMC di bawah normal</span>
+    <span class="readout__v">215 dari 395 kabupaten/kota</span>
   </div>
   <div class="readout__cell">
-    <span class="readout__k">Cakupan</span>
-    <span class="readout__v">Belum ditetapkan</span>
+    <span class="readout__k">Dasarian terakhir</span>
+    <span class="readout__v">Nov I 2026</span>
   </div>
   <div class="readout__cell">
-    <span class="readout__k">Penanggung jawab</span>
-    <span class="readout__v">Hydro-Environmental System Lab</span>
+    <span class="readout__k">Bawah Normal ≥ 3 dasarian berturut-turut</span>
+    <span class="readout__v">317 kabupaten/kota</span>
   </div>
 </div>
 
 
-  <section class="panel" aria-labelledby="scope-h">
-    <h2 id="scope-h">Cakupan yang direncanakan</h2>
-    <p>
-      Daftar berikut adalah kerangka awal, bukan komitmen keluaran. Rincian produk,
-      metode, dan frekuensi pembaruan akan ditetapkan pada tahap perancangan modul.
-    </p>
+  <section class="panel" aria-labelledby="dr-smc-h">
+    <div class="panel__head"><h2 id="dr-smc-h">Kelembapan tanah bulanan</h2></div>
+    <div class="fc-controls">
+      <div><span class="fc-controls__k" id="dr-k-layer">Tampilkan</span>
+        <div class="seg" data-key="layer" role="group" aria-labelledby="dr-k-layer">
+          <button class="btn" type="button" data-v="anom">Anomali</button>
+          <button class="btn" type="button" data-v="smc">SMC</button>
+          <button class="btn" type="button" data-v="normal">Normal</button>
+        </div></div>
+    </div>
+    <div class="playbar">
+      <button class="btn" id="dr-prev" type="button" aria-label="Bulan sebelumnya">◀</button>
+      <input type="range" id="dr-slider" min="0" max="0" value="0" step="1" aria-label="Bulan">
+      <button class="btn" id="dr-next" type="button" aria-label="Bulan berikutnya">▶</button>
+      <output id="dr-stamp" for="dr-slider"></output>
+    </div>
+    <div class="plot" id="plot-dr-smc" role="img"
+         aria-label="Peta kelembapan tanah bulanan AMSR2 per kabupaten/kota"></div>
+    <p class="fc-legend-title" id="dr-smc-legend-title">Anomali SMC terhadap normal JAXA 2012–2021</p>
+    <ul class="legend" id="dr-smc-legend"></ul>
+    <p class="fc-small">SMC = kadar air tanah lapisan paling atas (persen volume) dari satelit AMSR2, lintasan malam.
+      Abu-abu = tidak ada SMC: di pesisir, dekat perairan besar, dan pulau kecil satelit tidak dapat mengukurnya.
+      Warna anomali hanya pembagian tampilan, bukan kelas kekeringan.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="dr-rain-h">
+    <div class="panel__head"><h2 id="dr-rain-h">Hujan dasarian Nov I 2026</h2></div>
+    <div class="fc-controls">
+      <div><span class="fc-controls__k" id="dr-k-rain">Tampilkan</span>
+        <div class="seg" data-key="rain" role="group" aria-labelledby="dr-k-rain">
+          <button class="btn" type="button" data-v="pct">Sifat hujan</button>
+          <button class="btn" type="button" data-v="run">Bawah Normal berturut-turut</button>
+        </div></div>
+    </div>
+    <div class="plot" id="plot-dr-rain" role="img"
+         aria-label="Peta sifat hujan dasarian dan jumlah dasarian Bawah Normal berturut-turut per kabupaten/kota"></div>
+    <p class="fc-legend-title" id="dr-rain-legend-title"></p>
+    <ul class="legend" id="dr-rain-legend"></ul>
+    <p class="fc-small">Hujan GSMaP NRT v8, persen terhadap rerata dasarian yang sama 1999–2025.
+      Bawah Normal = di bawah 85% (sifat hujan BMKG). Deret berturut-turut dihitung
+      mundur dari dasarian Nov I 2026; dasarian tanpa data memutus deret.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="dr-kab-h">
+    <div class="panel__head"><h2 id="dr-kab-h">Rincian kabupaten/kota</h2></div>
+    <div class="field">
+      <label for="dr-search">Cari kabupaten/kota</label>
+      <input id="dr-search" type="search" list="dr-list" autocomplete="off" disabled
+             placeholder="Ketik nama wilayah, atau klik peta" style="width:100%;box-sizing:border-box">
+      <datalist id="dr-list"></datalist>
+    </div>
+    <div class="detail" id="dr-detail" aria-live="polite">
+      <p class="detail__empty">Klik satu wilayah pada peta, atau cari namanya, untuk melihat deret kelembapan
+        tanah sejak 2012 dan hujan 36 dasarian terakhir.</p>
+    </div>
+    <div class="plot plot--chart" id="plot-dr-smc-series" role="img" hidden
+         aria-label="Deret kelembapan tanah bulanan dan normalnya untuk wilayah terpilih"></div>
+    <div class="plot plot--chart" id="plot-dr-rain-series" role="img" hidden
+         aria-label="Persen normal hujan 36 dasarian terakhir untuk wilayah terpilih"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="dr-read-h">
+    <h2 id="dr-read-h">Cara membaca dan keterbatasan</h2>
     <ul>
-      <li>Prakiraan risiko kekeringan dengan horizon hingga 6 bulan ke depan</li>
-      <li>Peta sebaran risiko kekeringan tingkat nasional dan kabupaten/kota</li>
-      <li>Pemantauan hari tanpa hujan berturut-turut sebagai indikator pendukung</li>
+      <li><strong>Dua ukuran, bukan satu kelas.</strong> Hujan menunjukkan pasokan air; kelembapan tanah menunjukkan
+        tanah yang mulai mengering. Kekeringan yang berlanjut biasanya tampak di keduanya.</li>
+      <li><strong>SMC hanya lapisan paling atas.</strong> AMSR2 mengukur beberapa sentimeter teratas tanah, bukan
+        zona akar. Sinyalnya di Indonesia beberapa poin persen: pada kemarau kering 2023 dibanding 2022 yang basah,
+        SMC turun 2–3 poin di kabupaten yang hujannya turun jauh.</li>
+      <li><strong>Normal berbeda.</strong> Normal SMC adalah normal JAXA 2012–2021 (tetap); normal hujan
+        1999–2025 (bergeser tiap tahun).</li>
+      <li><strong>Belum ada prakiraan.</strong> Halaman ini menggambarkan yang sudah terjadi. Peluang hujan
+        bulan-bulan ke depan per kabupaten/kota ada di
+        <a href="../climate/index.html#cr-map-h">Climate Outlook</a>.</li>
     </ul>
   </section>
 
-  <section class="panel" aria-labelledby="need-h">
-    <h2 id="need-h">Yang dibutuhkan sebelum modul dapat dibangun</h2>
-    <ul>
-      <li>Deret hujan panjang yang homogen untuk penghitungan normal dan distribusi</li>
-      <li>Kesepakatan periode dasar (baseline) penghitungan indeks</li>
-      <li>Model atau skema prakiraan musiman untuk horizon 6 bulan</li>
-      <li>Penetapan ambang kelas risiko kekeringan yang dipakai</li>
-    </ul>
+  <section class="source" aria-labelledby="src-dr-h">
+    <h4 id="src-dr-h" class="eyebrow">Sumber dan pengolahan data</h4>
+    <dl>
+      <dt>Kelembapan tanah</dt>
+      <dd>Japan Aerospace Exploration Agency (JAXA), GCOM-W / AMSR2. AMSR2 Level-3 Soil Moisture Content versi 3, bulanan, lintasan malam, grid 0,1°; normal JAXA 2012–2021. DOI 10.57746/EO.01gs73b15z1yremm5nx1ddt6hx.
+        <a href="https://data.earth.jaxa.jp/en/datasets/" target="_blank" rel="noopener">JAXA Earth API ↗</a></dd>
+      <dt>Pengolahan SMC</dt>
+      <dd>Rerata berbobot luas per kabupaten/kota dari sel 0,1° yang memiliki SMC; kosong bila kurang dari 30% luas
+        wilayah memiliki SMC. Anomali = SMC bulan itu dikurangi normal JAXA bulan yang sama.</dd>
+      <dt>Kredit dan ketentuan</dt>
+      <dd>Credit: AMSR2 (JAXA). Data JAXA mengikuti
+        <a href="https://earth.jaxa.jp/en/data/policy/" target="_blank" rel="noopener">Terms of Use of Research Data ↗</a>.</dd>
+      <dt>Hujan</dt>
+      <dd>JAXA Global Rainfall Watch (GSMaP), Earth Observation Research Center (EORC), JAXA, GSMaP NRT v8; jumlah per dasarian (laporan harian
+        WIB (UTC+07:00)), dari halaman Hujan Dasarian portal ini.</dd>
+    </dl>
   </section>
-
-  <div class="awaiting">
-  <h3>Modul belum tersedia</h3>
-  <p>URL halaman ini sudah permanen, sehingga tautan yang dibagikan sekarang tetap berlaku ketika modulnya aktif.</p>
-</div>
-
-
-  <p style="margin-top:2rem">
-    Modul yang sudah berjalan:
-<a href="../rainfall/index.html">Rainfall Monitoring</a>, <a href="../climate/index.html">Climate Outlook</a>, <a href="../fews/index.html">FEWS</a>, <a href="../streamflow/index.html">Streamflow Forecast</a> dan <a href="../historis/index.html">Historis Debit dan Banjir</a>.
-    Pertanyaan dan usulan dapat dikirim ke
-    nurul.fj (at) universitaspertamina.ac.id    atau heslab.uper (at) gmail.com.
-  </p>
-
+  
 </div>
 </main>
 
@@ -1175,7 +1246,7 @@ aria-current="true">Drought Risk</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 08:50 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 11:32 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1196,6 +1267,745 @@ aria-current="true">Drought Risk</a>
   });
 })();
 </script>
+<script id="payload" type="application/json">{"kind":"drought","map_url":"https://data.heslab-uper.com/portal/assets/data/drought/map.json","kab_base_url":"https://data.heslab-uper.com/portal/assets/data/drought/","geojson_url":"../assets/geo/kabupaten.geojson","featureidkey":"properties.kab_id","smc_classes":[{"min":null,"max":-4,"color":"#8C4A12","legend":"≤ −4 poin"},{"min":-4,"max":-2,"color":"#C47A2C","legend":"−4 s.d. −2"},{"min":-2,"max":-1,"color":"#EBC28E","legend":"−2 s.d. −1"},{"min":-1,"max":1,"color":"#E3E7E9","legend":"−1 s.d. +1 (dekat normal)"},{"min":1,"max":2,"color":"#A9D3CC","legend":"+1 s.d. +2"},{"min":2,"max":4,"color":"#4FA79A","legend":"+2 s.d. +4"},{"min":4,"max":null,"color":"#1F6F64","legend":"≥ +4 poin"}],"run_classes":[{"min":0,"max":1,"color":"#E3E7E9","legend":"0 (dasarian terakhir tidak Bawah Normal)"},{"min":1,"max":3,"color":"#EBC28E","legend":"1–2 dasarian"},{"min":3,"max":6,"color":"#D08A3E","legend":"3–5 dasarian"},{"min":6,"max":9,"color":"#A85A1E","legend":"6–8 dasarian"},{"min":9,"max":null,"color":"#6E3510","legend":"≥ 9 dasarian (3 bulan atau lebih)"}],"sifat_classes":[{"min":0,"max":31,"label":"Bawah normal (0–30%)","legend":"0–30%","color":"#7F3B08"},{"min":31,"max":51,"label":"Bawah normal (31–50%)","legend":"31–50%","color":"#B35806"},{"min":51,"max":85,"label":"Bawah normal (51–84%)","legend":"51–84%","color":"#E0A55E"},{"min":85,"max":116,"label":"Normal (85–115%)","legend":"85–115%","color":"#A6D96A"},{"min":116,"max":151,"label":"Atas normal (116–150%)","legend":"116–150%","color":"#74ADD1"},{"min":151,"max":201,"label":"Atas normal (151–200%)","legend":"151–200%","color":"#4575B4"},{"min":201,"max":null,"label":"Atas normal (>200%)","legend":"> 200%","color":"#313695"}],"nodata":{"label":"Tidak ada data","color":"#AEB9BE","opacity":0.45,"line_color":"#8C999F","line_width":0.6,"note":"Wilayah abu-abu berarti nilainya tidak tersedia, bukan berarti tidak hujan. Penyebab yang mungkin: retrieval satelit gagal, wilayah di luar cakupan produk, atau berkas belum lengkap saat halaman dibangun."},"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5},"height":{"min":280,"max":720},"below_pct":85,"run_alert":3,"has_smc":true,"has_rain":true}</script>
+<script src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
+<script>/* ==========================================================================
+   Utilitas bersama HESLab Portal.
+   Semua berkas JS di-inline oleh rendering.py; tidak ada modul ES eksternal.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  var H = {};
+
+  /* Ambil payload data yang ditanam di HTML sebagai <script type="application/json">. */
+  H.payload = function (elementId) {
+    var el = document.getElementById(elementId || "payload");
+    if (!el) throw new Error("Payload '" + elementId + "' tidak ditemukan.");
+    return JSON.parse(el.textContent);
+  };
+
+  /* Escape teks sebelum disisipkan lewat innerHTML. */
+  H.esc = function (s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  /* Format angka dengan konvensi Indonesia: koma desimal, titik ribuan. */
+  H.num = function (v, dec) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    return Number(v).toLocaleString("id-ID", {
+      minimumFractionDigits: dec === undefined ? 1 : dec,
+      maximumFractionDigits: dec === undefined ? 1 : dec
+    });
+  };
+
+  /* Cari kelas intensitas untuk sebuah nilai. Kelas terakhir bersifat terbuka. */
+  H.classify = function (classes, v) {
+    if (v === null || v === undefined || isNaN(v)) return null;
+    for (var i = 0; i < classes.length; i++) {
+      var c = classes[i];
+      if (v >= c.min && (c.max === null || v < c.max)) return c;
+    }
+    return classes[classes.length - 1];
+  };
+
+  H.colorOf = function (classes, v) {
+    var c = H.classify(classes, v);
+    return c ? c.color : "#ffffff";
+  };
+
+  H.labelOf = function (classes, v) {
+    var c = H.classify(classes, v);
+    return c ? c.label : "Tidak tersedia";
+  };
+
+  /* Batas atas skala warna: sedikit di atas ambang kelas terakhir. */
+  H.zmax = function (classes) {
+    var last = classes[classes.length - 1];
+    return last.max !== null ? last.max : last.min * 1.5;
+  };
+
+  /*
+   * Colorscale diskret untuk Plotly.
+   * Plotly hanya menerima skala kontinu 0..1, jadi setiap kelas ditulis sebagai
+   * dua titik henti dengan warna sama agar transisinya bertingkat, bukan gradual.
+   */
+  H.discreteColorscale = function (classes) {
+    var zmax = H.zmax(classes);
+    var scale = [];
+    classes.forEach(function (c, i) {
+      var lo = c.min / zmax;
+      var hi = (c.max === null ? zmax : Math.min(c.max, zmax)) / zmax;
+      scale.push([Math.max(0, Math.min(1, lo)), c.color]);
+      scale.push([Math.max(0, Math.min(1, hi)), c.color]);
+      if (i === classes.length - 1) scale[scale.length - 1][0] = 1;
+    });
+    return scale;
+  };
+
+  /* Legenda HTML dari daftar kelas, ditutup entri "tidak ada data". */
+  H.renderLegend = function (container, classes, unit, nodata) {
+    if (!container) return;
+    var html = classes.map(function (c) {
+      // c.legend (opsional) menggantikan teks rentang otomatis, mis. kelas
+      // sifat hujan yang batasnya [31, 51) tetapi ditulis "31–50%".
+      if (c.legend) {
+        return '<li><i style="background:' + c.color + '"></i><span>' + c.legend + "</span></li>";
+      }
+      // Desimal secukupnya: 5 -> "5", 0,5 -> "0,5", 0,02 -> "0,02".
+      var dec = function (x) { return x % 1 === 0 ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2); };
+      var range = c.max === null
+        ? "≥ " + H.num(c.min, dec(c.min))
+        : H.num(c.min, dec(c.min)) + "–" + H.num(c.max, dec(c.max));
+      return '<li><i style="background:' + c.color + '"></i>' +
+             '<span>' + range + " " + unit + "</span></li>";
+    }).join("");
+
+    // Wilayah tanpa data harus punya kunci warnanya sendiri. Tanpa ini,
+    // pembaca akan menyimpulkan abu-abu berarti "tidak hujan".
+    //
+    // Contoh warnanya dibuat setransparan tampilan di peta, dengan latar
+    // seterang basemap. Legenda yang menampilkan abu-abu pekat sementara
+    // petanya tembus pandang akan membuat pembaca mencari warna yang salah.
+    if (nodata) {
+      var op = nodata.opacity === undefined ? 1 : nodata.opacity;
+      html += '<li style="margin-left:.5rem">' +
+              '<i style="background:#F2F2F2;position:relative;overflow:hidden">' +
+                '<span style="position:absolute;inset:0;background:' + nodata.color +
+                ';opacity:' + op + '"></span>' +
+              '</i><span>' + nodata.label + "</span></li>";
+    }
+    container.innerHTML = html;
+  };
+
+  /* Daftar wilayah yang nilainya tidak tersedia pada satu langkah waktu. */
+  H.missingIds = function (ids, values) {
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var v = values[i];
+      if (v === null || v === undefined || isNaN(v)) out.push(ids[i]);
+    }
+    return out;
+  };
+
+  /*
+   * Lapisan terpisah untuk wilayah tanpa data.
+   *
+   * Plotly tidak dapat mewarnai nilai z yang null — poligonnya dibiarkan
+   * transparan sehingga menyerupai basemap dan tak terbedakan dari wilayah
+   * yang benar-benar tidak hujan. Karena itu wilayah tanpa data digambar
+   * sebagai trace kedua dengan satu warna tetap.
+   *
+   * Tingkat transparansinya diatur lewat config.NODATA.opacity. Garis tepi
+   * sengaja diberi warna sendiri: ketika isian dibuat tembus pandang, garis
+   * tepilah yang menjaga poligon tetap terbaca sebagai wilayah, bukan sebagai
+   * lubang pada peta.
+   */
+  H.nodataTrace = function (geo, featureidkey, ids, nodata) {
+    return {
+      type: "choroplethmapbox",
+      geojson: geo,
+      featureidkey: featureidkey,
+      locations: ids,
+      z: ids.map(function () { return 0; }),
+      colorscale: [[0, nodata.color], [1, nodata.color]],
+      zmin: 0,
+      zmax: 1,
+      opacity: nodata.opacity === undefined ? 1 : nodata.opacity,
+      showscale: false,
+      hoverinfo: "text",
+      text: ids.map(function () { return nodata.label; }),
+      marker: {
+        line: {
+          width: nodata.line_width === undefined ? 0.6 : nodata.line_width,
+          color: nodata.line_color || "rgba(255,255,255,0.65)"
+        }
+      }
+    };
+  };
+
+  /*
+   * Ambil dan simpan cache satu URL JSON. Dipakai untuk geometri kabupaten
+   * maupun untuk data dasarian per provinsi yang diambil sesuai permintaan —
+   * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
+   */
+  var jsonCache = {};
+  H.fetchJSON = function (url) {
+    if (!jsonCache[url]) {
+      jsonCache[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("Gagal memuat " + url + " (" + r.status + ")");
+        return r.json();
+      }).catch(function (err) {
+        delete jsonCache[url];     // gangguan sesaat tidak boleh menetap sampai muat ulang
+        throw err;
+      });
+    }
+    return jsonCache[url];
+  };
+
+  /* Muat GeoJSON sekali, lalu simpan di cache promise. */
+  H.loadGeoJSON = function (url) {
+    return H.fetchJSON(url);
+  };
+
+  /* Tampilkan pesan galat di dalam wadah plot, bukan hanya di konsol. */
+  H.fail = function (container, message, hint) {
+    container.innerHTML =
+      '<div class="awaiting"><h3>Peta tidak dapat ditampilkan</h3>' +
+      '<p>' + message + '</p>' +
+      (hint ? '<p><code>' + hint + '</code></p>' : '') + '</div>';
+  };
+
+  H.reducedMotion = function () {
+    return global.matchMedia &&
+           global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+
+  /* Layar sempit (ponsel); batas sama dengan @media (max-width: 560px) di portal.css.
+     Dibaca saat grafik digambar (pemilik 2026-11-29, M1). */
+  H.NARROW_PX = 560;
+  H.narrow = function () {
+    return !!(global.matchMedia && global.matchMedia("(max-width: " + H.NARROW_PX + "px)").matches);
+  };
+
+  /* Tanda sumbu-x deret dasarian (36 per tahun): satu per bulan pada dasarian I,
+     di ponsel satu per dua bulan agar label tidak bertumpuk (M1). Label lengkap
+     "Jan I/II/III" tetap tampil saat grafik disentuh/kursor diarahkan. */
+  H.monthTicks = function (labels) {
+    var step = H.narrow() ? 6 : 3;
+    var vals = labels.filter(function (_, i) { return i % step === 0; });
+    return { tickmode: "array", tickvals: vals,
+             ticktext: vals.map(function (l) { return l.split(" ")[0]; }) };
+  };
+
+  /* Konfigurasi Plotly yang seragam di seluruh portal.
+     kind "chart" = grafik bersumbu: di ponsel bilah alat disembunyikan karena di layar
+     sentuh selalu tampil dan menutupi judul/plot (M1); ketuk dua kali tetap
+     mengembalikan tampilan. Peta (kind kosong) tetap berbilah alat: tombol +/- adalah
+     cara zoom-nya. */
+  H.plotConfig = function (filename, kind) {
+    return {
+      displaylogo: false,
+      displayModeBar: kind === "chart" && H.narrow() ? false : "hover",
+      responsive: true,
+      // Roda mouse menggulir halaman, bukan memperbesar peta/grafik; zoom
+      // tetap tersedia lewat tombol +/- di bilah alat.
+      scrollZoom: false,
+      toImageButtonOptions: { format: "png", filename: filename, scale: 2 },
+      modeBarButtonsToRemove: ["lasso2d", "select2d", "toggleSpikelines"]
+    };
+  };
+
+  H.mapLayout = function (map, bounds) {
+    var layout = {
+      mapbox: {
+        style: map.style,
+        center: { lat: map.center.lat, lon: map.center.lon },
+        zoom: map.zoom,
+        /* Lapisan basemap raster (Esri Light Gray Canvas). Bila kosong,
+           mapbox memakai gaya bawaan saja — peta tetap tampil. */
+        layers: map.layers || []
+      },
+      margin: { r: 0, t: 0, l: 0, b: 0 },
+      paper_bgcolor: "rgba(0,0,0,0)",
+      font: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" },
+      dragmode: "pan"
+    };
+
+    /* Batasi geseran peta agar tidak keluar dari cakupan data. Bila versi
+       plotly.js yang dipakai belum mengenal properti ini, ia diabaikan
+       tanpa menimbulkan galat. */
+    if (bounds) {
+      layout.mapbox.bounds = {
+        west: bounds.west, east: bounds.east,
+        south: bounds.south, north: bounds.north
+      };
+    }
+    return layout;
+  };
+
+  /*
+   * Hitung tingkat zoom terkecil yang masih menampilkan seluruh cakupan data.
+   *
+   * Web Mercator: pada zoom z, lebar dunia = 512 * 2^z piksel. Zoom yang pas
+   * mengisi lebar wadah dihitung dari perbandingan rentang bujur terhadap
+   * 360 derajat; hal serupa untuk lintang, memakai proyeksi Mercator.
+   *
+   * Diambil nilai TERKECIL dari keduanya, karena itulah zoom saat seluruh
+   * data baru muat di layar. Zoom di bawahnya akan menampilkan wilayah di
+   * luar cakupan data — persis yang ingin dicegah.
+   */
+  function mercatorY(lat) {
+    var r = lat * Math.PI / 180;
+    return Math.log(Math.tan(Math.PI / 4 + r / 2));
+  }
+
+  /*
+   * Perluas kotak pembatas ke utara-selatan agar rasio-nya sama dengan wadah.
+   *
+   * mapbox.bounds tidak mengizinkan tampilan keluar dari kotak. Kotak
+   * Indonesia jauh lebih lebar daripada tingginya; pada wadah yang relatif
+   * lebih tinggi, zoom terkecil yang diizinkan ditentukan oleh TINGGI kotak,
+   * sehingga ujung barat (Aceh) dan timur (Papua) terpotong. Dengan menambah
+   * lintang di atas dan bawah sampai rasionya pas, lebar kotaklah yang
+   * menentukan, dan seluruh Indonesia selalu terlihat.
+   */
+  function mercatorLat(y) {
+    return (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
+  }
+
+  H.fitBounds = function (el, bounds) {
+    var lebar = el.clientWidth || 800;
+    var tinggi = el.clientHeight || 460;
+    var spanX = Math.abs(bounds.east - bounds.west) * Math.PI / 180;
+    var yN = mercatorY(bounds.north), yS = mercatorY(bounds.south);
+    var perlu = spanX * tinggi / lebar;
+    if (perlu <= yN - yS) return bounds;
+    var tambah = (perlu - (yN - yS)) / 2;
+    return {
+      west: bounds.west, east: bounds.east,
+      north: Math.min(85, mercatorLat(yN + tambah)),
+      south: Math.max(-85, mercatorLat(yS - tambah))
+    };
+  };
+
+  H.zoomMinimum = function (el, bounds) {
+    var lebar = el.clientWidth || 800;
+    var tinggi = el.clientHeight || 460;
+
+    var spanLon = Math.abs(bounds.east - bounds.west);
+    var zLebar = Math.log2(lebar * 360 / (512 * spanLon));
+
+    var spanY = Math.abs(mercatorY(bounds.north) - mercatorY(bounds.south));
+    var zTinggi = Math.log2(tinggi * (2 * Math.PI) / (512 * spanY));
+
+    return Math.min(zLebar, zTinggi);
+  };
+
+  /*
+   * Kunci zoom agar tidak bisa diperkecil melampaui cakupan data.
+   *
+   * plotly.js tidak menyediakan pengaturan zoom minimum, sehingga dipakai
+   * pendekatan koreksi: setiap kali peta selesai digeser atau di-zoom,
+   * nilai zoom diperiksa dan dikembalikan bila terlalu kecil.
+   *
+   * `sedangKoreksi` mencegah relayout korektif memicu dirinya sendiri.
+   * Batas dihitung ulang saat ukuran jendela berubah, karena zoom minimum
+   * bergantung pada lebar wadah peta.
+   */
+  H.kunciZoomKeBatas = function (el, bounds) {
+    var minZoom = H.zoomMinimum(el, bounds);
+    var sedangKoreksi = false;
+
+    function koreksi(ev) {
+      if (sedangKoreksi) return;
+      var z = ev && ev["mapbox.zoom"];
+      if (typeof z !== "number" || z >= minZoom - 1e-3) return;
+      sedangKoreksi = true;
+      Plotly.relayout(el, { "mapbox.zoom": minZoom }).then(function () {
+        sedangKoreksi = false;
+      });
+    }
+
+    el.on("plotly_relayout", koreksi);
+
+    /*
+     * Hitung ulang batas zoom karena ukuran wadah berubah.
+     *
+     * Dipanggil dari event resize jendela DAN dari luar (masuk/keluar layar
+     * penuh). Layar penuh tidak selalu memicu resize jendela, dan kalaupun
+     * memicu, ukuran wadahnya belum tentu sudah final saat event itu menyala.
+     */
+    function hitungUlang() {
+      minZoom = H.zoomMinimum(el, bounds);
+      var kini = el._fullLayout && el._fullLayout.mapbox && el._fullLayout.mapbox.zoom;
+      if (typeof kini === "number" && kini < minZoom) {
+        Plotly.relayout(el, { "mapbox.zoom": minZoom });
+      }
+      return minZoom;
+    }
+
+    global.addEventListener("resize", hitungUlang);
+
+    /* Mengembalikan objek, bukan angka: pemanggil butuh nilai awal untuk
+       menyetel tampilan pertama, dan butuh cara memaksa hitung ulang. */
+    return { awal: minZoom, refresh: hitungUlang };
+  };
+
+  /* ------------------------------------------------------------ layar penuh --
+
+     Layar penuh dipasang pada WADAH, bukan pada elemen petanya. Kalau hanya
+     elemen peta yang dijadikan layar penuh, tombol putar, penggeser waktu,
+     dan legenda ikut hilang dari layar.
+
+     Peramban yang tidak mendukung Fullscreen API untuk elemen sembarang
+     (antara lain Safari di iPhone) tidak diberi jalur khusus: tombolnya
+     disembunyikan, bukan dibiarkan gagal saat diklik.
+  */
+
+  function elemenFullscreen() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  H.fullscreenDidukung = function (el) {
+    return !!(el && (el.requestFullscreen || el.webkitRequestFullscreen));
+  };
+
+  /*
+   * Pasang tombol layar penuh pada sebuah wadah.
+   *
+   *   opts.wadah   elemen yang dijadikan layar penuh
+   *   opts.tombol  tombol pemicu
+   *   opts.kelas   kelas CSS yang dipasang pada wadah selama layar penuh
+   *                (bawaan "is-fullscreen"); dipakai agar CSS tidak perlu
+   *                bergantung pada pseudo-class :fullscreen yang penulisan
+   *                berprefiksnya berbeda antar peramban
+   *   opts.label   { masuk, keluar } teks tombol pada kedua keadaan
+   *   opts.onUbah  dipanggil dengan (aktif: boolean) SETELAH ukuran wadah
+   *                stabil — tempat memanggil ulang penyesuaian ukuran plot
+   */
+  H.pasangFullscreen = function (opts) {
+    var wadah = opts.wadah;
+    var tombol = opts.tombol;
+    var kelas = opts.kelas || "is-fullscreen";
+    var label = opts.label || { masuk: "\u2921 Layar penuh", keluar: "\u2922 Keluar" };
+    if (!wadah || !tombol) return;
+
+    if (!H.fullscreenDidukung(wadah)) { tombol.hidden = true; return; }
+
+    tombol.addEventListener("click", function () {
+      var janji;
+      if (elemenFullscreen() === wadah) {
+        janji = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        janji = (wadah.requestFullscreen || wadah.webkitRequestFullscreen).call(wadah);
+      }
+      /* Permintaan layar penuh dapat ditolak peramban (mis. kebijakan izin).
+         Penolakan diabaikan diam-diam: halaman tetap berfungsi seperti biasa. */
+      if (janji && janji.catch) janji.catch(function () {});
+    });
+
+    function berubah() {
+      var aktif = elemenFullscreen() === wadah;
+      if (aktif) wadah.classList.add(kelas); else wadah.classList.remove(kelas);
+      tombol.setAttribute("aria-pressed", aktif ? "true" : "false");
+      tombol.textContent = aktif ? label.keluar : label.masuk;
+
+      /* Dua rangka tunda: ukuran wadah baru final setelah peramban selesai
+         menata ulang, bukan pada saat fullscreenchange menyala. */
+      global.requestAnimationFrame(function () {
+        global.requestAnimationFrame(function () {
+          if (opts.onUbah) opts.onUbah(aktif);
+        });
+      });
+    }
+
+    /* Tombol Esc keluar dari layar penuh tanpa melewati tombol di atas;
+       event inilah satu-satunya penanda keadaan yang dapat dipercaya. */
+    document.addEventListener("fullscreenchange", berubah);
+    document.addEventListener("webkitfullscreenchange", berubah);
+  };
+
+  /* Baris tabel Wilayah sungai per pulau (pemilik 2026-10-31), sama dengan sitemap.island_groups di builder:
+     urut `islands`, urutan baris di dalam pulau dipertahankan. Pulau tanpa WS tidak diberi baris; namanya
+     disebut sekali di bawah tabel (templat, pemilik 2026-11-28, I1). */
+  H.islandRows = function (basins, islands, cols, rowHtml) {
+    return islands.map(function (name) {
+      var rows = basins.filter(function (b) { return b.island === name; });
+      if (!rows.length) return "";
+      return '<tr class="ws-island"><th colspan="' + cols + '" scope="colgroup">' + H.esc(name) + "</th></tr>" +
+        rows.map(rowHtml).join("");
+    }).join("");
+  };
+
+  /* Tautan "Peta sungai" kecil di bawah nama WS; hanya tampil di ponsel, saat kolom Peta sungai disembunyikan
+     (portal.css .ws-peta, pemilik 2026-11-28, I1). Sama dengan templat fews.html.j2 / streamflow.html.j2. */
+  H.wsMapLink = function (url) {
+    return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
+  };
+
+  global.HES = H;
+})(window);
+
+/* ==========================================================================
+   Drought Risk v1 (pemilik 2026-11-29): peta kelembapan tanah AMSR2 bulanan dan
+   hujan dasarian GSMaP per kabupaten/kota, rincian wilayah saat diklik/dicari.
+   Data: heslab/builders/drought.py (map.json, kab_<prov>.json). Kelas warna dari
+   config.py 9k; wilayah tanpa nilai abu-abu (config.NODATA).
+   ========================================================================== */
+(function () {
+  "use strict";
+  var P = HES.payload("payload");
+  if (!P || P.kind !== "drought") return;
+
+  var smcEl = document.getElementById("plot-dr-smc");
+  var rainEl = document.getElementById("plot-dr-rain");
+  var D = null, geo = null, month = 0, state = { layer: "anom", rain: "pct" };
+  var smcReady = false, rainReady = false, cache = {}, shown = null;
+
+  function classIndex(classes, v) {
+    for (var j = 0; j < classes.length; j++) {
+      var c = classes[j];
+      if ((c.min === null || c.min === undefined || v >= c.min) && (c.max === null || c.max === undefined || v < c.max)) return j;
+    }
+    return classes.length - 1;
+  }
+  function colorscale(classes) {
+    var n = classes.length, out = [];
+    classes.forEach(function (c, i) { out.push([i / n, c.color]); out.push([(i + 1) / n, c.color]); });
+    return out;
+  }
+  function signed(v) { return v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + HES.num(v, 1); }
+  function legend(el, classes) {
+    el.innerHTML = classes.map(function (c) {
+      return '<li><i style="background:' + c.color + '"></i><span>' + HES.esc(c.legend || c.label) + "</span></li>";
+    }).join("") + '<li><i style="background:' + P.nodata.color + '"></i><span>' + HES.esc(P.nodata.label) + "</span></li>";
+  }
+
+  /* SMC ----------------------------------------------------------------- */
+  var SMC_SCALE = { smc: [5, 15, 25, 35, 45, 55], normal: [5, 15, 25, 35, 45, 55] };
+  function smcClasses() {
+    if (state.layer === "anom") return P.smc_classes;
+    var cuts = SMC_SCALE[state.layer], cols = ["#8C4A12", "#C47A2C", "#EBC28E", "#E3E7E9", "#A9D3CC", "#4FA79A", "#1F6F64"];
+    var out = [];
+    for (var i = 0; i <= cuts.length; i++) {
+      out.push({ min: i === 0 ? null : cuts[i - 1], max: i === cuts.length ? null : cuts[i], color: cols[i],
+                 legend: i === 0 ? "< " + cuts[0] + "%" : i === cuts.length ? "≥ " + cuts[i - 1] + "%" : cuts[i - 1] + "–" + cuts[i] + "%" });
+    }
+    return out;
+  }
+  function smcValues() { return D.smc[month][state.layer]; }
+  function smcHover() {
+    var M = D.smc[month];
+    return D.ids.map(function (_, i) {
+      return "<b>" + HES.esc(D.names[i]) + "</b><br>" + HES.esc(D.provinces[i]) + "<br>" + M.label +
+             (M.smc[i] === null ? "<br><b>" + P.nodata.label + "</b>" :
+              "<br>SMC " + HES.num(M.smc[i], 1) + "% · normal " + HES.num(M.normal[i], 1) +
+              "%<br>anomali " + signed(M.anom[i]) + " poin") + "<br><i>klik untuk rincian</i>";
+    });
+  }
+  function drawSmc() {
+    if (!smcReady) return;
+    var vals = smcValues(), cls = smcClasses();
+    var nd = HES.missingIds(D.ids, vals);
+    Plotly.restyle(smcEl, { z: [vals.map(function (v) { return v === null ? null : classIndex(cls, v); })],
+                            text: [smcHover()], zmax: [cls.length], colorscale: [colorscale(cls)] }, [0]);
+    Plotly.restyle(smcEl, { locations: [nd], z: [nd.map(function () { return 0; })] }, [1]);
+    document.getElementById("dr-stamp").textContent = D.smc[month].label;
+    document.getElementById("dr-smc-legend-title").textContent =
+      state.layer === "anom" ? "Anomali SMC (poin %) terhadap normal JAXA 2012–2021, " + D.smc[month].label
+      : (state.layer === "smc" ? "SMC " : "Normal SMC ") + D.smc[month].label + " (%)";
+    legend(document.getElementById("dr-smc-legend"), cls);
+  }
+
+  /* Hujan --------------------------------------------------------------- */
+  function rainClasses() { return state.rain === "pct" ? P.sifat_classes : P.run_classes; }
+  function rainValues() { return D.rain[state.rain]; }
+  function rainHover() {
+    var R = D.rain;
+    return D.ids.map(function (_, i) {
+      var p = R.pct[i];
+      return "<b>" + HES.esc(D.names[i]) + "</b><br>" + HES.esc(D.provinces[i]) + "<br>Dasarian " + R.label +
+             (p === null ? "<br><b>" + P.nodata.label + "</b>" : "<br>" + p + "% normal " + R.ref_years) +
+             "<br>Bawah Normal berturut-turut: " + R.run[i] + " dasarian<br><i>klik untuk rincian</i>";
+    });
+  }
+  function drawRain() {
+    if (!rainReady) return;
+    var vals = rainValues(), cls = rainClasses();
+    var nd = HES.missingIds(D.ids, vals);
+    Plotly.restyle(rainEl, { z: [vals.map(function (v) { return v === null ? null : classIndex(cls, v); })],
+                             text: [rainHover()], zmax: [cls.length], colorscale: [colorscale(cls)] }, [0]);
+    Plotly.restyle(rainEl, { locations: [nd], z: [nd.map(function () { return 0; })] }, [1]);
+    document.getElementById("dr-rain-legend-title").textContent = state.rain === "pct"
+      ? "Sifat hujan dasarian " + D.rain.label + " (% normal)"
+      : "Jumlah dasarian Bawah Normal berturut-turut s.d. " + D.rain.label;
+    legend(document.getElementById("dr-rain-legend"), cls);
+  }
+
+  /* Peta bersama -------------------------------------------------------- */
+  function sizeMap(el) {
+    function mercY(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); }
+    var E = P.bounds;
+    var ratio = (mercY(E.north) - mercY(E.south)) / ((E.east - E.west) * Math.PI / 180);
+    el.style.minHeight = "0";
+    el.style.height = Math.max(P.height.min, Math.min(P.height.max, Math.round(el.clientWidth * ratio))) + "px";
+  }
+  function newMap(el, filename) {
+    sizeMap(el);
+    var B = HES.fitBounds(el, P.bounds);
+    var main = { type: "choroplethmapbox", geojson: geo, featureidkey: P.featureidkey, locations: D.ids,
+                 z: D.ids.map(function () { return null; }), hoverinfo: "text", zmin: 0, zmax: 1, showscale: false,
+                 colorscale: [[0, "#fff"], [1, "#fff"]],
+                 marker: { line: { width: 0.4, color: "rgba(90,110,120,0.45)" } } };
+    var nd = HES.nodataTrace(geo, P.featureidkey, [], P.nodata);
+    return Plotly.newPlot(el, [main, nd], HES.mapLayout(P.map, B), HES.plotConfig(filename)).then(function () {
+      var kunci = HES.kunciZoomKeBatas(el, B);
+      Plotly.relayout(el, { "mapbox.zoom": kunci.awal,
+                            "mapbox.center": { lat: (B.north + B.south) / 2, lon: (B.west + B.east) / 2 } });
+      el.on("plotly_click", function (ev) {
+        var pt = ev.points && ev.points[0];
+        if (pt && pt.curveNumber === 0) detail(D.ids.indexOf(pt.location));
+      });
+    });
+  }
+
+  /* Rincian wilayah ----------------------------------------------------- */
+  function loadProv(prov) {
+    if (!cache[prov]) cache[prov] = HES.fetchJSON(P.kab_base_url + "kab_" + prov + ".json");
+    return cache[prov];
+  }
+  function detail(i) {
+    if (i < 0) return;
+    shown = i;
+    var id = D.ids[i], M = D.smc.length ? D.smc[D.smc.length - 1] : null, R = D.rain;
+    /* Nilai pendek per baris: .detail dd tidak terbelah (v1.49 M3), jadi kalimat panjang akan terpotong di ponsel. */
+    var rows = [];
+    if (M) {
+      if (M.smc[i] === null) rows.push("<dt>SMC " + M.label + "</dt><dd>tidak ada SMC</dd>");
+      else rows.push("<dt>SMC " + M.label + "</dt><dd>" + HES.num(M.smc[i], 1) + "%</dd>" +
+                     "<dt>Normal</dt><dd>" + HES.num(M.normal[i], 1) + "%</dd>" +
+                     "<dt>Anomali</dt><dd>" + signed(M.anom[i]) + " poin</dd>");
+    }
+    if (R) rows.push("<dt>Hujan " + R.label + "</dt><dd>" + (R.pct[i] === null ? "–" : R.pct[i] + "% normal") +
+      "</dd><dt>Bawah Normal berturut-turut</dt><dd>" + R.run[i] + " dasarian</dd>");
+    document.getElementById("dr-detail").innerHTML =
+      '<p class="detail__title">' + HES.esc(D.names[i]) + '</p><p class="detail__prov">' + HES.esc(D.provinces[i]) +
+      "</p><dl>" + rows.join("") + "</dl>";
+    loadProv(D.prov_of[i]).then(function (K) {
+      if (shown !== i) return;
+      var k = K.kab[id] || {};
+      chartSmc(K.smc_t, k);
+      chartRain(K.rain_labels, k.rain || []);
+    }).catch(function (err) {
+      HES.fail(document.getElementById("plot-dr-smc-series"), "Deret wilayah tidak dapat dimuat.", String(err && err.message || err));
+    });
+  }
+  var FONT = { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" };
+  function chartSmc(t, k) {
+    var el = document.getElementById("plot-dr-smc-series");
+    if (!k.smc || !t.length) { el.hidden = true; return; }
+    el.hidden = false;
+    var x = t.map(function (s) { return s + "-15"; });
+    var below = k.smc.map(function (v, j) { var n = k.normal[j]; return v !== null && n !== null && v < n ? v : n; });
+    Plotly.react(el, [
+      { x: x, y: k.normal, type: "scatter", mode: "lines", name: "Normal JAXA 2012–2021",
+        line: { color: "#73675A", width: 1, dash: "dash" }, hovertemplate: "normal %{y:.1f}%<extra></extra>" },
+      { x: x, y: below, type: "scatter", mode: "lines", line: { width: 0 }, fill: "tonexty",
+        fillcolor: "rgba(180,83,27,0.25)", hoverinfo: "skip", showlegend: true, name: "Di bawah normal" },
+      { x: x, y: k.smc, type: "scatter", mode: "lines", name: "SMC bulanan (malam)",
+        line: { color: "#0077C0", width: 1.6 }, connectgaps: false, hovertemplate: "SMC %{y:.1f}%<extra></extra>" }
+    ], { margin: { t: 30, r: 10, b: 40, l: 50 }, font: FONT, paper_bgcolor: "rgba(0,0,0,0)",
+         plot_bgcolor: "rgba(0,0,0,0)", hovermode: "x unified",
+         title: { text: "Kelembapan tanah bulanan (%)", font: { size: 14 }, x: 0, xanchor: "left" },
+         xaxis: { type: "date", gridcolor: "#ECEAE6" }, yaxis: { title: { text: "%" }, gridcolor: "#ECEAE6", rangemode: "tozero" },
+         legend: { orientation: "h", y: -0.2, font: { size: 11 } } },
+      HES.plotConfig("heslab_smc_" + D.ids[shown], "chart"));
+  }
+  function chartRain(labels, v) {
+    var el = document.getElementById("plot-dr-rain-series");
+    if (!labels.length) { el.hidden = true; return; }
+    el.hidden = false;
+    /* Label "Nov I 2026": di ponsel per 6 dasarian dan tahun hanya pada label pertama dan Januari (pola plume v1.49). */
+    var narrow = HES.narrow(), step = narrow ? 6 : 3;
+    var ticks = labels.filter(function (_, j) { return j % step === 0; });
+    function tickText(s, j) {
+      var p = s.split(" ");                                   // ["Nov", "I", "2026"]
+      var head = p[0] + " " + p[1];
+      return !narrow || j === 0 || p[0] === "Jan" ? head + "<br>" + p[2] : head;
+    }
+    var line = function (y, c) { return { type: "line", xref: "paper", x0: 0, x1: 1, y0: y, y1: y, line: { color: c, dash: "dash", width: 1 } }; };
+    Plotly.react(el, [{ x: labels, y: v, type: "scatter", mode: "lines+markers", name: "% normal",
+                        line: { color: "#231F20", width: 1.4 }, marker: { size: 6,
+                          color: v.map(function (p) { return p === null ? "#AEB9BE" : P.sifat_classes[classIndex(P.sifat_classes, p)].color; }) },
+                        connectgaps: false, hovertemplate: "%{x}: %{y}% normal<extra></extra>" }],
+      { margin: { t: 30, r: 10, b: 50, l: 50 }, font: FONT, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        title: { text: "Hujan 36 dasarian terakhir (% normal)", font: { size: 14 }, x: 0, xanchor: "left" },
+        shapes: [line(P.below_pct, "#B4531B"), line(115, "#2C7BB6")],
+        xaxis: { type: "category", tickvals: ticks, ticktext: ticks.map(tickText),
+                 tickangle: 0, gridcolor: "#ECEAE6" },
+        yaxis: { title: { text: "% normal" }, gridcolor: "#ECEAE6", rangemode: "tozero" }, showlegend: false },
+      HES.plotConfig("heslab_hujan_dasarian_" + D.ids[shown], "chart"));
+  }
+
+  /* Kendali ------------------------------------------------------------- */
+  function syncSeg() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var key = seg.getAttribute("data-key");
+      seg.querySelectorAll("button").forEach(function (b) {
+        var on = b.getAttribute("data-v") === state[key];
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("btn--primary", on);
+      });
+    });
+  }
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    var key = seg.getAttribute("data-key");
+    seg.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      state[key] = b.getAttribute("data-v");
+      syncSeg();
+      if (key === "layer") drawSmc(); else drawRain();
+    });
+  });
+  syncSeg();
+
+  Promise.all([HES.fetchJSON(P.map_url), HES.loadGeoJSON(P.geojson_url)]).then(function (res) {
+    D = res[0]; geo = res[1];
+    var labels = D.ids.map(function (_, k) { return D.names[k] + ", " + D.provinces[k]; });
+    document.getElementById("dr-list").innerHTML = labels.map(function (s) {
+      return '<option value="' + HES.esc(s) + '"></option>';
+    }).join("");
+    var search = document.getElementById("dr-search");
+    search.disabled = false;
+    search.addEventListener("input", function () { var k = labels.indexOf(search.value); if (k >= 0) detail(k); });
+
+    var jobs = [];
+    if (smcEl && D.smc.length) {
+      var slider = document.getElementById("dr-slider");
+      month = D.smc.length - 1;
+      slider.max = String(month);
+      slider.value = String(month);
+      var setMonth = function (i) { month = Math.max(0, Math.min(D.smc.length - 1, i)); slider.value = String(month); drawSmc(); };
+      slider.addEventListener("input", function () { setMonth(+slider.value); });
+      document.getElementById("dr-prev").addEventListener("click", function () { setMonth(month - 1); });
+      document.getElementById("dr-next").addEventListener("click", function () { setMonth(month + 1); });
+      jobs.push(newMap(smcEl, "heslab_kelembapan_tanah").then(function () { smcReady = true; drawSmc(); }));
+    }
+    if (rainEl && D.rain) {
+      jobs.push(newMap(rainEl, "heslab_kekeringan_hujan").then(function () { rainReady = true; drawRain(); }));
+    }
+    return Promise.all(jobs);
+  }).catch(function (err) {
+    HES.fail(smcEl || rainEl, "Data kekeringan tidak dapat dimuat.", String(err && err.message || err));
+  });
+})();
+</script>
+<script>
+/* Pita peringatan data lama (heslab/freshness.py, config.DATA_MAX_AGE_HOURS).
+   Umur dihitung terhadap jam PENGUNJUNG, bukan waktu build: halaman yang
+   membeku karena task build berhenti tetap memberi tahu bahwa angkanya lama. */
+(function () {
+  "use strict";
+  var el = document.getElementById("stale-note");
+  if (!el) return;
+  var end = new Date(el.getAttribute("data-end"));
+  var maxAge = parseFloat(el.getAttribute("data-max-age-h"));
+  if (isNaN(end.getTime()) || isNaN(maxAge)) return;
+
+  var ageH = (Date.now() - end.getTime()) / 36e5;
+  if (ageH <= maxAge) return;
+
+  var umur = ageH >= 48 ? Math.floor(ageH / 24) + " hari" : Math.floor(ageH) + " jam";
+  var slot = el.querySelector("[data-age]");
+  if (slot) slot.textContent = umur;
+  el.hidden = false;
+})();
+
+</script>
 </body>
 </html>
-<!-- heslab-content: c4fc7b9416eca8d5 -->
+<!-- heslab-content: 700c79d54fb30e56 -->
