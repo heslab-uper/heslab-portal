@@ -1,13 +1,14 @@
 {
   "targets": {
     "shell": {
-      "last_build_wib": "2026-11-29T08:19:44+07:00",
+      "last_build_wib": "2026-11-29T08:50:30+07:00",
       "pages": [
         "home",
         "rainfall-daily",
         "rainfall-dasarian",
         "status",
         "tentang",
+        "404",
         "drought",
         "rainfall-daily-now",
         "rainfall-dasarian-now",
@@ -20,17 +21,17 @@
         "rainfall-daily-standard-v9",
         "rainfall-dasarian-standard-v9"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-animation": {
-      "last_build_wib": "2026-11-29T08:19:44+07:00",
+      "last_build_wib": "2026-11-29T08:50:30+07:00",
       "pages": [
         "rainfall"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-daily": {
-      "last_build_wib": "2026-11-29T08:19:46+07:00",
+      "last_build_wib": "2026-11-29T08:50:32+07:00",
       "pages": [
         "rainfall-daily-now",
         "rainfall-daily-nrt",
@@ -39,10 +40,10 @@
         "rainfall-daily-standard-v9",
         "rainfall-daily"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-dasarian": {
-      "last_build_wib": "2026-11-29T08:20:14+07:00",
+      "last_build_wib": "2026-11-29T08:51:07+07:00",
       "pages": [
         "rainfall-dasarian-now",
         "rainfall-dasarian-nrt",
@@ -51,17 +52,17 @@
         "rainfall-dasarian-standard-v9",
         "rainfall-dasarian"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-forecast": {
-      "last_build_wib": "2026-11-29T08:06:47+07:00",
+      "last_build_wib": "2026-11-29T08:51:09+07:00",
       "pages": [
         "rainfall-forecast"
       ],
       "note": "produk=semua"
     },
     "climate-outlook": {
-      "last_build_wib": "2026-11-29T07:14:35+07:00",
+      "last_build_wib": "2026-11-29T08:51:12+07:00",
       "pages": [
         "climate-202610",
         "climate-202611",
@@ -70,7 +71,7 @@
       "note": "produk=semua"
     },
     "fews": {
-      "last_build_wib": "2026-11-29T08:07:02+07:00",
+      "last_build_wib": "2026-11-29T08:51:12+07:00",
       "pages": [
         "fews",
         "fews-ws_ciliwung_cisadane",
@@ -80,7 +81,7 @@
       "note": "produk=semua"
     },
     "streamflow": {
-      "last_build_wib": "2026-11-29T08:07:16+07:00",
+      "last_build_wib": "2026-11-29T08:51:12+07:00",
       "pages": [
         "streamflow",
         "streamflow-ws_ciliwung_cisadane"
@@ -88,7 +89,7 @@
       "note": "produk=semua"
     },
     "historis": {
-      "last_build_wib": "2026-11-29T08:07:33+07:00",
+      "last_build_wib": "2026-11-29T08:51:16+07:00",
       "pages": [
         "historis",
         "historis-ws_ciliwung_cisadane",

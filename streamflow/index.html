@@ -7,12 +7,10 @@
 <meta name="description" content="Prakiraan debit dan ketersediaan air — Hydro-Environmental System Lab.">
 <meta name="author" content="Hydro-Environmental System Lab">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://portal.heslab-uper.com/streamflow/">
-<meta property="og:title" content="Streamflow Forecast — HESLab Portal">
+<link rel="canonical" href="https://portal.heslab-uper.com/streamflow/"><meta property="og:title" content="Streamflow Forecast — HESLab Portal">
 <meta property="og:description" content="Prakiraan debit dan ketersediaan air">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://portal.heslab-uper.com/streamflow/">
-<meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
+<meta property="og:url" content="https://portal.heslab-uper.com/streamflow/"><meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="HESLab Portal">
@@ -871,6 +869,9 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 /* Teks pembahasan (Climate Outlook, discussion.md): lebar baca terbatas. */
 .prose { max-width: 72ch; }
 .prose p, .prose ul { margin: 0 0 var(--sp-4); }
+/* Daftar halaman di 404 (O1, 2026-11-29) */
+.nf-list { margin: 0 0 var(--sp-4); padding-left: 1.2em; line-height: 1.7; }
+.nf-list a { font-weight: 600; }
 .prose h3, .prose h4 { margin: var(--sp-5) 0 var(--sp-2); }
 .prose > :last-child { margin-bottom: 0; }
 .note p:last-child { margin-bottom: 0; }
@@ -1188,7 +1189,7 @@ aria-current="true">Streamflow Forecast</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 08:07 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 08:51 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1210,7 +1211,7 @@ aria-current="true">Streamflow Forecast</a>
 })();
 </script>
 <script id="payload" type="application/json">{"index_url":"https://data.heslab-uper.com/portal/assets/streamflow/index.json","classes":["Bawah Normal","Normal","Atas Normal"],"colors":{"Bawah Normal":"#b5651d","Normal":"#2e8b57","Atas Normal":"#1f6fb4"},"islands":["Sumatera","Jawa","Bali–Nusa Tenggara","Kalimantan","Sulawesi","Maluku","Papua"],"max_age_days":45,"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5}}</script>
-<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" integrity="sha384-7TVmlZWH60iKX5Uk7lSvQhjtcgw2tkFjuwLcXoRSR4zXTyWFJRm9aPAguMh7CIra" crossorigin="anonymous" charset="utf-8"></script>
+<script src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
 <script>/* ==========================================================================
    Utilitas bersama HESLab Portal.
    Semua berkas JS di-inline oleh rendering.py; tidak ada modul ES eksternal.
@@ -1835,4 +1836,4 @@ aria-current="true">Streamflow Forecast</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 5aebe338b7e80b6b -->
+<!-- heslab-content: 3fa3b0ae6cd03ea2 -->
