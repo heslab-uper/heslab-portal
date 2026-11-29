@@ -736,7 +736,21 @@ table.data td.num, table.data th.num { text-align: right; font-family: var(--fon
 table.data tbody tr:hover { background: var(--current-soft); }
 /* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
 tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
-tr.ws-none td { color: var(--muted); font-style: italic; }
+/* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
+a.ws-preview { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+a.ws-preview img { display: block; width: 100%; height: auto; }
+a.ws-preview:hover { border-color: var(--river-500); }
+.ws-preview__cap { font-size: var(--step--1); color: var(--muted); margin: var(--sp-2) 0 var(--sp-3); }
+/* Pulau tanpa WS: satu kalimat di bawah tabel, bukan baris (pemilik 2026-11-28, I1). */
+.ws-kosong { font-size: var(--step--1); color: var(--muted); font-style: italic; margin-top: var(--sp-2); }
+/* Tautan peta sungai di bawah nama WS: hanya di ponsel, kolom Peta sungai (terakhir) disembunyikan. */
+.ws-peta { display: none; font-size: .75rem; margin-top: 2px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .ws-peta { display: block; }
+  #fews-list thead th:last-child, #sf-list thead th:last-child,
+  #fews-list tbody td:last-child:not([colspan]),
+  #sf-list tbody td:last-child:not([colspan]) { display: none; }
+}
 td .swatch {
   display: inline-block; width: 10px; height: 10px; border-radius: 2px;
   margin-right: var(--sp-2); border: 1px solid rgba(0,0,0,0.12);
@@ -812,6 +826,23 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .spark__col.is-current .spark__bar { outline: 2px solid var(--ink-700); }
 
 /* -------------------------------------------------------------- catatan -- */
+
+/* Daftar lompat ke bagian halaman panjang (Climate Outlook, pemilik 2026-11-29, L2) */
+.lompat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+.lompat__k {
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+  margin-right: var(--sp-1);
+}
+.lompat a {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: var(--step--1); color: var(--river-800);
+  text-decoration: none; white-space: nowrap;
+}
+.lompat a:hover { background: var(--river-100); }
+.panel h2[id] { scroll-margin-top: var(--sp-4); }
 
 /* hidden harus menang atas display kelas (catatan gangguan FEWS, 2026-11-23) */
 .note[hidden] { display: none; }
@@ -1068,6 +1099,12 @@ aria-current="true">Climate Outlook</a>
 </div>
 
 
+  <nav class="lompat" aria-label="Isi halaman">
+    <span class="lompat__k">Isi halaman</span>
+    <a href="#co-idx-h">Indeks ENSO dan IOD</a>
+<a href="#co-map-h">Peta anomali SST</a>    <a href="#co-arc-h">Arsip kajian</a>
+  </nav>
+
 
   <section class="panel" aria-labelledby="co-idx-h">
     <div class="panel__head"><h2 id="co-idx-h">Indeks ENSO dan IOD</h2></div>
@@ -1221,7 +1258,7 @@ aria-current="true">Climate Outlook</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 28-11-2026 21:52 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 07:00 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1662,15 +1699,21 @@ aria-current="true">Climate Outlook</a>
   };
 
   /* Baris tabel Wilayah sungai per pulau (pemilik 2026-10-31), sama dengan sitemap.island_groups di builder:
-     urut `islands`, semua pulau tampil (yang tanpa WS dengan baris "belum ada WS tersedia"), urutan baris di
-     dalam pulau dipertahankan. */
+     urut `islands`, urutan baris di dalam pulau dipertahankan. Pulau tanpa WS tidak diberi baris; namanya
+     disebut sekali di bawah tabel (templat, pemilik 2026-11-28, I1). */
   H.islandRows = function (basins, islands, cols, rowHtml) {
     return islands.map(function (name) {
       var rows = basins.filter(function (b) { return b.island === name; });
+      if (!rows.length) return "";
       return '<tr class="ws-island"><th colspan="' + cols + '" scope="colgroup">' + H.esc(name) + "</th></tr>" +
-        (rows.length ? rows.map(rowHtml).join("") :
-          '<tr class="ws-none"><td colspan="' + cols + '">belum ada WS tersedia</td></tr>');
+        rows.map(rowHtml).join("");
     }).join("");
+  };
+
+  /* Tautan "Peta sungai" kecil di bawah nama WS; hanya tampil di ponsel, saat kolom Peta sungai disembunyikan
+     (portal.css .ws-peta, pemilik 2026-11-28, I1). Sama dengan templat fews.html.j2 / streamflow.html.j2. */
+  H.wsMapLink = function (url) {
+    return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
   };
 
   global.HES = H;
@@ -2210,4 +2253,4 @@ aria-current="true">Climate Outlook</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 5d8a4d479b834d72 -->
+<!-- heslab-content: 4205bc3f10b2ab0f -->

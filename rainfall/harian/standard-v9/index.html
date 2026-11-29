@@ -827,6 +827,23 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 
 /* -------------------------------------------------------------- catatan -- */
 
+/* Daftar lompat ke bagian halaman panjang (Climate Outlook, pemilik 2026-11-29, L2) */
+.lompat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+.lompat__k {
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+  margin-right: var(--sp-1);
+}
+.lompat a {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: var(--step--1); color: var(--river-800);
+  text-decoration: none; white-space: nowrap;
+}
+.lompat a:hover { background: var(--river-100); }
+.panel h2[id] { scroll-margin-top: var(--sp-4); }
+
 /* hidden harus menang atas display kelas (catatan gangguan FEWS, 2026-11-23) */
 .note[hidden] { display: none; }
 .note {
@@ -1246,7 +1263,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 04:44 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 07:00 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2348,4 +2365,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 57dba8aaf2bbfeda -->
+<!-- heslab-content: be49b587d9d6dd3b -->
