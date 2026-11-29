@@ -739,6 +739,27 @@ table.data td {
 }
 table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 table.data tbody tr:hover { background: var(--current-soft); }
+/* Tabel halaman FEWS, Streamflow, Historis (pemilik 2026-11-29, v1.58): satu baris per data, kotak warna tidak
+   terpisah dari teksnya; di ponsel kolom pertama tetap terlihat saat tabel digeser (pola table.peringkat). */
+table.data--ws td { white-space: nowrap; }
+@media (max-width: 560px) {
+  table.data--ws thead th:first-child,
+  table.data--ws tbody td:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+}
+/* Daftar panjang (sungai utama, bangunan air) di "Tentang model": dua kolom, tiga di layar lebar (v1.58). */
+ul.cols { columns: 2; column-gap: var(--sp-5); }
+ul.cols li { break-inside: avoid; }
+@media (min-width: 900px) { ul.cols { columns: 3; } }
+/* Ponsel: butir terlalu panjang untuk setengah lebar layar (dua kolom = dua baris per butir, tidak lebih pendek;
+   dicek 2026-11-29), jadi daftar mengalir sebagai teks dengan pemisah " · ". */
+@media (max-width: 560px) {
+  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
+  ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
+  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); }
+}
 /* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
 tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
 /* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
@@ -1119,7 +1140,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
   <section class="panel" aria-labelledby="at-h">
     <h2 id="at-h">Ruas berstatus waspada, siaga, atau awas</h2>
     <div class="tablewrap">
-      <table id="fews-at">
+      <table id="fews-at" class="data data--ws">
         <thead><tr><th>Ruas</th><th>Sungai</th><th>Tingkat tertinggi</th><th>Waktu kejadian (WIB)</th><th>Debit puncak (m³/s)</th></tr></thead>
         <tbody>          <tr><td colspan="5">Tidak ada ruas di atas ambang waspada pada siklus terakhir.</td></tr>        </tbody>
       </table>
@@ -1131,7 +1152,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     <p>WS Citarum dimodelkan dengan 3372 ruas sungai    dengan luas 10.956 km².</p>
     <h3>Sungai utama</h3>
     <p style="font-size:.8125rem;color:var(--muted)">Urut luas daerah tangkapan hulu terbesar di sungai itu.</p>
-    <ul>
+    <ul class="cols">
 <li>Waduk Jatiluhur — 4.608 km²</li><li>Waduk Cirata — 4.137 km²</li><li>Waduk Saguling — 2.310 km²</li><li>Bendungan Sadawarna — 347 km²</li>    </ul>
     <p>Model dijalankan tiap jam dengan hujan satelit GSMaP yang sudah turun (NRT GA lalu NOW), kemudian 72 jam tanpa
     hujan. Awal prediksi (T0) = awal simulasi ke depan.</p>
@@ -1190,7 +1211,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 15:06 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 16:09 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1749,4 +1770,4 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
 </script>
 </body>
 </html>
-<!-- heslab-content: 43f49a2d166e1660 -->
+<!-- heslab-content: 1a27ffc5a9020627 -->
