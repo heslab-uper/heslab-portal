@@ -263,6 +263,61 @@ a:hover { color: var(--current); }
   .nav-lipat .mainnav a.mainnav__out { display: block; font-family: var(--font-mono); font-size: var(--step--1); }
 }
 
+/* Menu bertingkat (pemilik 2026-11-29, v1.59). Layar lebar: sub-halaman di panel yang muncul saat modul
+   diarahkan/difokus. Ponsel (menu lipat): sub-halaman selalu tampil menjorok, lalu Status data dan Tentang. */
+.mainnav__item { position: relative; }
+.mainnav__item--sub > a::after { content: " ▾"; font-size: .7em; opacity: .7; }
+.mainnav__sub {
+  display: none; position: absolute; top: 100%; left: calc(-1 * var(--sp-3)); z-index: 50;
+  min-width: 15rem; padding: var(--sp-2) 0;
+  background: var(--river-900); border: 1px solid rgba(255, 255, 255, .15); border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+.mainnav__item--sub:hover > .mainnav__sub,
+.mainnav__item--sub:focus-within > .mainnav__sub { display: block; }
+.mainnav .mainnav__sub a {
+  padding: var(--sp-2) var(--sp-3); font-size: var(--step--1); border-bottom: 0; white-space: nowrap;
+}
+.mainnav .mainnav__sub a:hover, .mainnav .mainnav__sub a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .08); }
+.mainnav a.mainnav__extra { display: none; }
+@media (max-width: 760px) {
+  .nav-lipat .mainnav__item--sub > a::after { content: none; }
+  .nav-lipat .mainnav__sub {
+    display: block; position: static; min-width: 0; padding: 0 0 var(--sp-2) var(--sp-4);
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+  }
+  .nav-lipat .mainnav .mainnav__sub a {
+    padding: var(--sp-2) 0; border-bottom: 0; white-space: normal; font-family: var(--font-body, inherit);
+  }
+  .nav-lipat .mainnav a.mainnav__extra { display: block; font-size: var(--step--1); }
+}
+
+/* Tab sub-halaman di bawah remah roti (v1.59): semua halaman satu modul terlihat tanpa menggulir. */
+.subnav {
+  display: flex; gap: var(--sp-2); overflow-x: auto; margin: var(--sp-2) 0 var(--sp-3); padding-bottom: var(--sp-1);
+  scrollbar-width: thin;
+}
+.subnav a {
+  flex: none; padding: .4rem .85rem; font-size: var(--step--1); white-space: nowrap; text-decoration: none;
+  color: var(--ink-700); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+.subnav a:hover { border-color: var(--river-500); color: var(--ink-900); }
+.subnav a[aria-current="page"] { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+
+/* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
+   tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
+.pintasan { margin: var(--sp-5) 0; }
+.pintasan__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.pintasan__list a {
+  display: block; height: 100%; padding: var(--sp-3) var(--sp-4); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--river-500);
+  border-radius: var(--radius);
+}
+.pintasan__list a:hover { border-color: var(--river-500); background: var(--current-soft); }
+.pintasan__q { display: block; color: var(--ink-900); font-weight: 600; }
+.pintasan__to { display: block; margin-top: .2rem; font-size: var(--step--1); color: var(--river-800); }
+
 /* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
 .ramp-rule {
   display: flex;
@@ -927,9 +982,15 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   font-size: var(--step--1);
   color: var(--ink-500);
 }
-.source dl { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: var(--sp-2) var(--sp-4); margin: 0; }
+/* minmax(0, 1fr) + overflow-wrap: alamat/DOI panjang tanpa spasi tidak lagi melebarkan halaman di ponsel
+   (/drought/ 432 px di layar 375 px, dicek 2026-11-29, v1.59). */
+.source dl { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: 0; }
 .source dt { font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
-.source dd { margin: 0; }
+.source dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .source dl { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) 0; }   /* label di atas isinya */
+  .source dd { margin-bottom: var(--sp-2); }
+}
 
 /* --------------------------------------------------------------- plot  -- */
 
@@ -1041,24 +1102,60 @@ gtag('config', 'G-Z0TXGDFW5L');
               aria-label="Buka menu" hidden>☰</button>
     </div>
     <nav class="mainnav" id="menu-utama" aria-label="Navigasi utama">
-      <a href="../../../rainfall/index.html"
-         data-status="live"
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../../rainfall/index.html"
+           data-status="live"
 aria-current="true">Rainfall Monitoring</a>
-      <a href="../../../climate/index.html"
-         data-status="live"
+        <div class="mainnav__sub">
+          <a href="../../../rainfall/index.html">Animasi hujan jam-jaman</a>
+          <a href="../../../rainfall/harian/index.html" aria-current="page">Laporan hujan harian</a>
+          <a href="../../../rainfall/dasarian/index.html">Hujan dasarian</a>
+          <a href="../../../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>
+        </div>
+      </div>
+      <div class="mainnav__item">
+        <a href="../../../climate/index.html"
+           data-status="live"
 >Climate Outlook</a>
-      <a href="../../../fews/index.html"
-         data-status="live"
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../../fews/index.html"
+           data-status="live"
 >FEWS</a>
-      <a href="../../../streamflow/index.html"
-         data-status="live"
+        <div class="mainnav__sub">
+          <a href="../../../fews/index.html">Semua wilayah sungai</a>
+          <a href="../../../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../../fews/citanduy/index.html">Citanduy</a>
+          <a href="../../../fews/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../../streamflow/index.html"
+           data-status="live"
 >Streamflow Forecast</a>
-      <a href="../../../drought/index.html"
-         data-status="live"
+        <div class="mainnav__sub">
+          <a href="../../../streamflow/index.html">Semua wilayah sungai</a>
+          <a href="../../../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+        </div>
+      </div>
+      <div class="mainnav__item">
+        <a href="../../../drought/index.html"
+           data-status="live"
 >Drought Risk</a>
-      <a href="../../../historis/index.html"
-         data-status="live"
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../../historis/index.html"
+           data-status="live"
 >Historis Debit dan Banjir</a>
+        <div class="mainnav__sub">
+          <a href="../../../historis/index.html">Semua wilayah sungai</a>
+          <a href="../../../historis/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../../historis/citanduy/index.html">Citanduy</a>
+          <a href="../../../historis/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <a class="mainnav__extra" href="../../../status/index.html">Status data</a>
+      <a class="mainnav__extra" href="../../../tentang/index.html">Tentang portal</a>
       <a class="mainnav__out" href="https://www.heslab-uper.com" target="_blank" rel="noopener">Website Laboratorium ↗</a>
     </nav>
   </div>
@@ -1082,6 +1179,8 @@ aria-current="true">Rainfall Monitoring</a>
         <a href="../../../rainfall/harian/index.html">Laporan Hujan Harian</a><span aria-hidden="true">/</span>
         <span>Laporan Harian — GSMaP NRT v9</span>
   </nav>
+  <nav class="subnav" aria-label="Halaman lain di modul ini">
+<a href="../../../rainfall/index.html">Animasi hujan jam-jaman</a><a href="../../../rainfall/harian/index.html" aria-current="page">Laporan hujan harian</a><a href="../../../rainfall/dasarian/index.html">Hujan dasarian</a><a href="../../../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>  </nav>
   <div class="note note--warn" id="stale-note" role="status" hidden
        data-end="2026-11-19T07:00+07:00" data-max-age-h="30">
     <strong>Data belum diperbarui.</strong>
@@ -1293,7 +1392,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 16:08 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 16:29 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2417,4 +2516,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: c07cf213ed7aa672 -->
+<!-- heslab-content: 830fcec6d2370e72 -->
