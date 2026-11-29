@@ -947,6 +947,9 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin-bottom: var(--sp-5);
 }
 .note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
 /* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
 .note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
 .note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
@@ -1522,7 +1525,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 17:16 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 17:50 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1569,4 +1572,4 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
 </script>
 </body>
 </html>
-<!-- heslab-content: 2658973fc37aba6c -->
+<!-- heslab-content: eaa355e66a3335b0 -->

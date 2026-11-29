@@ -947,6 +947,9 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin-bottom: var(--sp-5);
 }
 .note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
 /* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
 .note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
 .note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
@@ -1128,19 +1131,29 @@ gtag('config', 'G-Z0TXGDFW5L');
            data-status="live"
 >Climate Outlook</a>
       </div>
-      <div class="mainnav__item">
+      <div class="mainnav__item mainnav__item--sub">
         <a href="../fews/index.html"
-           data-status="planned"
+           data-status="live"
 >FEWS</a>
+        <div class="mainnav__sub">
+          <a href="../fews/index.html">Semua wilayah sungai</a>
+          <a href="../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../fews/citanduy/index.html">Citanduy</a>
+          <a href="../fews/citarum/index.html">Citarum</a>
+        </div>
       </div>
-      <div class="mainnav__item">
+      <div class="mainnav__item mainnav__item--sub">
         <a href="../streamflow/index.html"
-           data-status="planned"
+           data-status="live"
 >Streamflow Forecast</a>
+        <div class="mainnav__sub">
+          <a href="../streamflow/index.html">Semua wilayah sungai</a>
+          <a href="../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+        </div>
       </div>
       <div class="mainnav__item">
         <a href="../drought/index.html"
-           data-status="planned"
+           data-status="live"
 >Drought Risk</a>
       </div>
       <div class="mainnav__item mainnav__item--sub">
@@ -1301,7 +1314,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 17:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 17:50 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1348,4 +1361,4 @@ gtag('config', 'G-Z0TXGDFW5L');
 </script>
 </body>
 </html>
-<!-- heslab-content: eac69c16b0e9d301 -->
+<!-- heslab-content: e7d3a0c3e4f24b94 -->

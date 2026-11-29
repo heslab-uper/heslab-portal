@@ -947,6 +947,9 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin-bottom: var(--sp-5);
 }
 .note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
 /* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
 .note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
 .note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
@@ -1205,10 +1208,6 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
     </p>
   </section>
 
-  <div class="note note--warn" role="status">
-    <p><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia. Hari-hari terakhir belum masuk ke run historis.</p>
-  </div>
-
   <div class="readout">
     <div class="readout__cell"><span class="readout__k">Periode</span><span class="readout__v">1 Januari 2015 – 16 November 2026</span></div>
     <div class="readout__cell"><span class="readout__k">Ruas dimodelkan</span><span class="readout__v">1.641</span></div>
@@ -1217,6 +1216,8 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
   </div>
 
   <div class="note">
+    <p class="note__gangguan" role="status"><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia. Hari-hari terakhir
+    belum masuk ke run historis.</p>
     <p style="margin-bottom:0"><strong>Hasil model, bukan pengamatan.</strong> Debit disimulasikan dengan parameter
     bawaan yang belum dikalibrasi terhadap debit terukur, dan ambang waspada, siaga, dan awas sebagian besar dari aturan
     umum hujan × koefisien × luas; tingkat di halaman ini bukan status banjir resmi. Untuk data banjir resmi, acu BNPB
@@ -1358,7 +1359,7 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 17:17 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 17:50 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1405,4 +1406,4 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
 </script>
 </body>
 </html>
-<!-- heslab-content: 4db0e01b0b7dd17b -->
+<!-- heslab-content: fcf3cedc8a5f1a80 -->

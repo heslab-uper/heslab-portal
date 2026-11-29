@@ -947,6 +947,9 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin-bottom: var(--sp-5);
 }
 .note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
 /* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
 .note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
 .note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
@@ -1293,6 +1296,8 @@ aria-current="true">Drought Risk</a>
 
   <section class="panel" aria-labelledby="dr-read-h">
     <h2 id="dr-read-h">Cara membaca dan keterbatasan</h2>
+    <p class="cara-membaca">Contoh membaca hujan dan kelembapan tanah bersama, dengan kemarau 2026 dan Indramayu:
+      <a href="https://www.heslab-uper.com/artikel/kekeringan-2026-hujan-dan-kelembapan-tanah/" target="_blank" rel="noopener">Kekeringan 2026 dari dua sisi ↗</a></p>
     <ul>
       <li><strong>Dua ukuran, bukan satu kelas.</strong> Hujan menunjukkan pasokan air; kelembapan tanah menunjukkan
         tanah yang mulai mengering. Kekeringan yang berlanjut biasanya tampak di keduanya.</li>
@@ -1374,7 +1379,7 @@ aria-current="true">Drought Risk</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 17:17 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 17:50 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1419,7 +1424,7 @@ aria-current="true">Drought Risk</a>
   });
 })();
 </script>
-<script id="payload" type="application/json">{"kind":"drought","map_url":"https://data.heslab-uper.com/portal/assets/data/drought/map.json","kab_base_url":"https://data.heslab-uper.com/portal/assets/data/drought/","geojson_url":"../assets/geo/kabupaten.geojson","featureidkey":"properties.kab_id","smc_classes":[{"min":null,"max":-4,"color":"#8C4A12","legend":"≤ −4 poin"},{"min":-4,"max":-2,"color":"#C47A2C","legend":"−4 s.d. −2"},{"min":-2,"max":-1,"color":"#EBC28E","legend":"−2 s.d. −1"},{"min":-1,"max":1,"color":"#E3E7E9","legend":"−1 s.d. +1 (dekat normal)"},{"min":1,"max":2,"color":"#A9D3CC","legend":"+1 s.d. +2"},{"min":2,"max":4,"color":"#4FA79A","legend":"+2 s.d. +4"},{"min":4,"max":null,"color":"#1F6F64","legend":"≥ +4 poin"}],"run_classes":[{"min":0,"max":1,"color":"#E3E7E9","legend":"0 (dasarian terakhir tidak Bawah Normal)"},{"min":1,"max":3,"color":"#EBC28E","legend":"1–2 dasarian"},{"min":3,"max":6,"color":"#D08A3E","legend":"3–5 dasarian"},{"min":6,"max":9,"color":"#A85A1E","legend":"6–8 dasarian"},{"min":9,"max":null,"color":"#6E3510","legend":"≥ 9 dasarian (3 bulan atau lebih)"}],"sifat_classes":[{"min":0,"max":31,"label":"Bawah normal (0–30%)","legend":"0–30%","color":"#7F3B08"},{"min":31,"max":51,"label":"Bawah normal (31–50%)","legend":"31–50%","color":"#B35806"},{"min":51,"max":85,"label":"Bawah normal (51–84%)","legend":"51–84%","color":"#E0A55E"},{"min":85,"max":116,"label":"Normal (85–115%)","legend":"85–115%","color":"#A6D96A"},{"min":116,"max":151,"label":"Atas normal (116–150%)","legend":"116–150%","color":"#74ADD1"},{"min":151,"max":201,"label":"Atas normal (151–200%)","legend":"151–200%","color":"#4575B4"},{"min":201,"max":null,"label":"Atas normal (>200%)","legend":"> 200%","color":"#313695"}],"nodata":{"label":"Tidak ada data","color":"#AEB9BE","opacity":0.45,"line_color":"#8C999F","line_width":0.6,"note":"Wilayah abu-abu berarti nilainya tidak tersedia, bukan berarti tidak hujan. Penyebab yang mungkin: retrieval satelit gagal, wilayah di luar cakupan produk, atau berkas belum lengkap saat halaman dibangun."},"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5},"height":{"min":280,"max":720},"below_pct":85,"run_alert":3,"has_smc":true,"has_rain":true}</script>
+<script id="payload" type="application/json">{"kind":"drought","map_url":"https://data.heslab-uper.com/portal/assets/data/drought/map.json","kab_base_url":"https://data.heslab-uper.com/portal/assets/data/drought/","geojson_url":"../assets/geo/kabupaten.geojson","featureidkey":"properties.kab_id","smc_classes":[{"min":null,"max":-4,"color":"#8C4A12","legend":"< −4 poin"},{"min":-4,"max":-2,"color":"#C47A2C","legend":"−4 s.d. −2"},{"min":-2,"max":-1,"color":"#EBC28E","legend":"−2 s.d. −1"},{"min":-1,"max":1,"color":"#E3E7E9","legend":"−1 s.d. +1 (dekat normal)"},{"min":1,"max":2,"color":"#A9D3CC","legend":"+1 s.d. +2"},{"min":2,"max":4,"color":"#4FA79A","legend":"+2 s.d. +4"},{"min":4,"max":null,"color":"#1F6F64","legend":"≥ +4 poin"}],"run_classes":[{"min":0,"max":1,"color":"#E3E7E9","legend":"0 (dasarian terakhir tidak Bawah Normal)"},{"min":1,"max":3,"color":"#EBC28E","legend":"1–2 dasarian"},{"min":3,"max":6,"color":"#D08A3E","legend":"3–5 dasarian"},{"min":6,"max":9,"color":"#A85A1E","legend":"6–8 dasarian"},{"min":9,"max":null,"color":"#6E3510","legend":"≥ 9 dasarian (3 bulan atau lebih)"}],"sifat_classes":[{"min":0,"max":31,"label":"Bawah normal (0–30%)","legend":"0–30%","color":"#7F3B08"},{"min":31,"max":51,"label":"Bawah normal (31–50%)","legend":"31–50%","color":"#B35806"},{"min":51,"max":85,"label":"Bawah normal (51–84%)","legend":"51–84%","color":"#E0A55E"},{"min":85,"max":116,"label":"Normal (85–115%)","legend":"85–115%","color":"#A6D96A"},{"min":116,"max":151,"label":"Atas normal (116–150%)","legend":"116–150%","color":"#74ADD1"},{"min":151,"max":201,"label":"Atas normal (151–200%)","legend":"151–200%","color":"#4575B4"},{"min":201,"max":null,"label":"Atas normal (>200%)","legend":"> 200%","color":"#313695"}],"nodata":{"label":"Tidak ada data","color":"#AEB9BE","opacity":0.45,"line_color":"#8C999F","line_width":0.6,"note":"Wilayah abu-abu berarti nilainya tidak tersedia, bukan berarti tidak hujan. Penyebab yang mungkin: retrieval satelit gagal, wilayah di luar cakupan produk, atau berkas belum lengkap saat halaman dibangun."},"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5},"height":{"min":280,"max":720},"below_pct":85,"run_alert":3,"has_smc":true,"has_rain":true}</script>
 <script src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
 <script>/* ==========================================================================
    Utilitas bersama HESLab Portal.
@@ -2160,4 +2165,4 @@ aria-current="true">Drought Risk</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: c046ba27d9953ea4 -->
+<!-- heslab-content: 7d7a14b5ab5efbba -->

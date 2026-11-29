@@ -947,6 +947,9 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin-bottom: var(--sp-5);
 }
 .note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
 /* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
 .note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
 .note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
@@ -1204,10 +1207,6 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
     </p>
   </section>
 
-  <div class="note note--warn" id="source-notice" role="status" hidden>
-    <p><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</p>
-  </div>
-
   <div class="readout" id="fews-readout">
     <div class="readout__cell"><span class="readout__k">Awal prediksi</span>
       <span class="readout__v" data-k="t0">memuat…</span></div>
@@ -1226,6 +1225,7 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
   </section>
 
   <div class="note">
+    <p class="note__gangguan" id="source-notice" role="status" hidden><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</p>
     <p style="margin-bottom:0"><strong>Bukan peringatan resmi.</strong> Tingkat waspada, siaga, dan awas di halaman
     ini adalah hasil model untuk riset dan pemantauan. Untuk peringatan banjir resmi, acu instansi berwenang: BNPB
     dan BPBD setempat, BMKG, serta BBWS/BWS WS Ciliwung-Cisadane.</p>
@@ -1325,7 +1325,7 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 17:17 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 17:50 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1908,4 +1908,4 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
 </script>
 </body>
 </html>
-<!-- heslab-content: 31af0e6ab0a97082 -->
+<!-- heslab-content: ff0978471e85dc0f -->
