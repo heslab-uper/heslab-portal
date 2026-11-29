@@ -23,11 +23,11 @@
       "note": "dijalankan dari jalankan.py"
     },
     "rainfall-animation": {
-      "last_build_wib": "2026-11-29T07:59:54+07:00",
+      "last_build_wib": "2026-11-29T08:07:47+07:00",
       "pages": [
         "rainfall"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-daily": {
       "last_build_wib": "2026-11-29T07:59:55+07:00",
@@ -54,7 +54,7 @@
       "note": "dijalankan dari jalankan.py"
     },
     "rainfall-forecast": {
-      "last_build_wib": "2026-11-29T07:06:47+07:00",
+      "last_build_wib": "2026-11-29T08:06:47+07:00",
       "pages": [
         "rainfall-forecast"
       ],
@@ -70,7 +70,7 @@
       "note": "produk=semua"
     },
     "fews": {
-      "last_build_wib": "2026-11-29T07:07:00+07:00",
+      "last_build_wib": "2026-11-29T08:07:02+07:00",
       "pages": [
         "fews",
         "fews-ws_ciliwung_cisadane",
@@ -80,7 +80,7 @@
       "note": "produk=semua"
     },
     "streamflow": {
-      "last_build_wib": "2026-11-29T07:07:15+07:00",
+      "last_build_wib": "2026-11-29T08:07:16+07:00",
       "pages": [
         "streamflow",
         "streamflow-ws_ciliwung_cisadane"
@@ -88,7 +88,7 @@
       "note": "produk=semua"
     },
     "historis": {
-      "last_build_wib": "2026-11-29T07:07:33+07:00",
+      "last_build_wib": "2026-11-29T08:07:33+07:00",
       "pages": [
         "historis",
         "historis-ws_ciliwung_cisadane",

@@ -21,6 +21,7 @@
 <meta name="twitter:title" content="Prakiraan Hujan 72 Jam — HESLab Portal">
 <meta name="twitter:description" content="Prakiraan hujan ensemble ECMWF per kabupaten/kota dan grid 0,25°">
 <meta name="twitter:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Rainfall Monitoring","item":"https://portal.heslab-uper.com/rainfall/"},{"@type":"ListItem","position":3,"name":"Prakiraan Hujan 72 Jam","item":"https://portal.heslab-uper.com/rainfall/prakiraan/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -570,6 +571,12 @@ a.card:hover h3 { color: var(--current-dark); }
   padding: var(--sp-5);
   margin-bottom: var(--sp-5);
 }
+/* Ponsel: jarak tepi 24 -> 16 px agar grafik dan peta lebih lebar
+   (plot 212 -> ~245 px pada layar 375 px; pemilik 2026-11-29, M2). */
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--sp-4); }
+  .panel { padding: var(--sp-4); }
+}
 .panel > h2 { margin-top: 0; }
 .panel__head {
   display: flex;
@@ -808,7 +815,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .detail__unit { font-size: var(--step-0); color: var(--muted); margin-left: var(--sp-1); }
 .detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--step--1); }
 .detail dt { font-family: var(--font-mono); color: var(--muted); }
-.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right; }
+.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right;
+             white-space: nowrap; }   /* "2.705 mm" tidak terbelah (pemilik 2026-11-29, M3) */
 /* Riwayat 7 hari di panel detail harian: batang per tanggal. */
 .spark {
   list-style: none; margin: var(--sp-2) 0 0; padding: 0;
@@ -1060,7 +1068,7 @@ aria-current="true">Rainfall Monitoring</a>
 </div>
 
 <main id="main">
-<!-- heslab-sidik: d12815a87ee40d57 -->
+<!-- heslab-sidik: 355a1f1bcf0749d3 -->
 <div class="wrap">
 
   <section class="pagehead">
@@ -1251,7 +1259,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 29-11-2026 07:06 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 29-11-2026 08:06 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1468,10 +1476,32 @@ aria-current="true">Rainfall Monitoring</a>
            global.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
 
-  /* Konfigurasi Plotly yang seragam di seluruh portal. */
-  H.plotConfig = function (filename) {
+  /* Layar sempit (ponsel); batas sama dengan @media (max-width: 560px) di portal.css.
+     Dibaca saat grafik digambar (pemilik 2026-11-29, M1). */
+  H.NARROW_PX = 560;
+  H.narrow = function () {
+    return !!(global.matchMedia && global.matchMedia("(max-width: " + H.NARROW_PX + "px)").matches);
+  };
+
+  /* Tanda sumbu-x deret dasarian (36 per tahun): satu per bulan pada dasarian I,
+     di ponsel satu per dua bulan agar label tidak bertumpuk (M1). Label lengkap
+     "Jan I/II/III" tetap tampil saat grafik disentuh/kursor diarahkan. */
+  H.monthTicks = function (labels) {
+    var step = H.narrow() ? 6 : 3;
+    var vals = labels.filter(function (_, i) { return i % step === 0; });
+    return { tickmode: "array", tickvals: vals,
+             ticktext: vals.map(function (l) { return l.split(" ")[0]; }) };
+  };
+
+  /* Konfigurasi Plotly yang seragam di seluruh portal.
+     kind "chart" = grafik bersumbu: di ponsel bilah alat disembunyikan karena di layar
+     sentuh selalu tampil dan menutupi judul/plot (M1); ketuk dua kali tetap
+     mengembalikan tampilan. Peta (kind kosong) tetap berbilah alat: tombol +/- adalah
+     cara zoom-nya. */
+  H.plotConfig = function (filename, kind) {
     return {
       displaylogo: false,
+      displayModeBar: kind === "chart" && H.narrow() ? false : "hover",
       responsive: true,
       // Roda mouse menggulir halaman, bukan memperbesar peta/grafik; zoom
       // tetap tersedia lewat tombol +/- di bilah alat.
@@ -1945,7 +1975,7 @@ aria-current="true">Rainfall Monitoring</a>
       yaxis: { title: { text: "mm per " + P.period_hours + " jam" }, rangemode: "tozero", gridcolor: "#ECEAE6" },
       xaxis: { tickformat: "%d %b\n%H.%M", gridcolor: "#ECEAE6" },
       legend: { orientation: "h", y: -0.25, font: { size: 10 } }, shapes: shapes, hovermode: "x"
-    }, HES.plotConfig("heslab_prakiraan_pita"));
+    }, HES.plotConfig("heslab_prakiraan_pita", "chart"));
 
     var D = P.kab.day;
     document.getElementById("fc-daytable").innerHTML =
@@ -2086,4 +2116,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: bc4f541ef9cad8b1 -->
+<!-- heslab-content: a5a03a6acf666c55 -->
