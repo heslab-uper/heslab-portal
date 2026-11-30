@@ -42,12 +42,16 @@
       "note": "produk=semua"
     },
     "rainfall-dasarian": {
-      "last_build_wib": "2026-11-29T19:20:59+07:00",
+      "last_build_wib": "2026-11-30T12:01:03+07:00",
       "pages": [
+        "rainfall-dasarian-now",
+        "rainfall-dasarian-nrt",
+        "rainfall-dasarian-nrt-v9",
         "rainfall-dasarian-standard",
+        "rainfall-dasarian-standard-v9",
         "rainfall-dasarian"
       ],
-      "note": "produk=standard"
+      "note": "produk=semua"
     },
     "rainfall-forecast": {
       "last_build_wib": "2026-11-30T11:06:46+07:00",
