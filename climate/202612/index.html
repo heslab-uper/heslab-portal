@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate Outlook — run Des 2026 — HESLab Portal</title>
+<meta name="description" content="Arsip kajian riset run ECMWF SEAS5 Des 2026 — Hydro-Environmental System Lab.">
+<meta name="author" content="Hydro-Environmental System Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://portal.heslab-uper.com/climate/202612/"><meta property="og:title" content="Climate Outlook — run Des 2026 — HESLab Portal">
+<meta property="og:description" content="Arsip kajian riset run ECMWF SEAS5 Des 2026">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portal.heslab-uper.com/climate/202612/"><meta property="og:image" content="https://data.heslab-uper.com/portal/assets/data/climate/202612/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="HESLab Portal">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Climate Outlook — run Des 2026 — HESLab Portal">
+<meta name="twitter:description" content="Arsip kajian riset run ECMWF SEAS5 Des 2026">
+<meta name="twitter:image" content="https://data.heslab-uper.com/portal/assets/data/climate/202612/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Climate Outlook","item":"https://portal.heslab-uper.com/climate/"},{"@type":"ListItem","position":3,"name":"Climate Outlook — run Des 2026","item":"https://portal.heslab-uper.com/climate/202612/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   HESLab Portal — lembar gaya tunggal.
+   Berkas ini di-inline ke dalam setiap HTML oleh rendering.py, sehingga tiap
+   halaman berdiri sendiri (tidak ada permintaan CSS eksternal).
+
+   Bahasa visual: panel instrumen ukur. Angka memakai huruf monospasi, judul
+   memakai huruf kondensasi, dan pita intensitas hujan dipakai sebagai motif
+   pengikat antar halaman.
+   ========================================================================== */
+
+:root {
+  /* ---- Palet identitas (pemilik 2026-10-22, Fase C) ------------------
+     Lima warna inti: biru #0077C0, biru tua #005990, hitam #231F20,
+     abu-cokelat #73675A, abu terang #F2F2F2. Tanpa warna aksen dekoratif.
+     Dua tint turunan (#E6F1F8 dari biru, #DDD9D3/#ECEAE6 dari abu-cokelat)
+     hanya untuk latar label, catatan, dan garis. Nama variabel lama
+     dipertahankan agar aturan di bawah tidak perlu diubah satu-satu.
+
+     Kontras WCAG AA (teks biasa minimal 4,5:1), dihitung 2026-10-22:
+       --ink-900 #231F20 di atas putih   : 16,30:1
+       --muted   #73675A di atas putih   :  5,50:1   (dulu #6E848F 3,92:1, gagal)
+       --muted   di atas --paper #F2F2F2 :  4,91:1
+       --river-700 #0077C0 di atas putih :  4,77:1
+       --river-700 di atas --paper       :  4,26:1 -> untuk teks kecil di atas
+                                            latar abu pakai --river-800
+       putih di atas --river-900 #005990 :  7,42:1 */
+  --ink-900: #231F20;     /* teks utama, judul */
+  --ink-700: #231F20;
+  --ink-500: #73675A;     /* teks sekunder */
+  --muted:   #73675A;     /* teks samar, metadata */
+  --line:    #DDD9D3;     /* garis, batas kartu */
+  --line-soft: #ECEAE6;
+  --paper:   #F2F2F2;     /* latar halaman */
+  --surface: #ffffff;
+
+  --river-900: #005990;   /* kepala halaman */
+  --river-800: #005990;   /* hover, tautan di atas latar abu */
+  --river-700: #0077C0;   /* PRIMARY — biru resmi UPer */
+  --river-600: #005990;   /* hover elemen */
+  --river-500: #0077C0;   /* garis dan ikon */
+  --river-100: #E6F1F8;   /* tint biru: label "aktif", catatan */
+
+  --current:      var(--river-700);
+  --current-dark: var(--river-800);
+  --current-soft: var(--river-100);
+
+  /* Pengecualian fungsional, bukan aksen: KHUSUS peringatan (pita "Data
+     belum diperbarui", catatan metodologis). Skala warna data (kelas hujan,
+     zona ENSO, grafik) diatur di config.py dan JS, tidak di sini. */
+  --alert:        #B4531B;
+  --alert-soft:   #FBEEE4;
+
+  /* Huruf */
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Ukuran */
+  --step--1: 0.8125rem;
+  --step-0:  0.9375rem;
+  --step-1:  1.125rem;
+  --step-2:  1.4375rem;
+  --step-3:  1.875rem;
+  --step-4:  2.5rem;
+
+  /* Ruang */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  --radius: 3px;
+  --maxw: 1180px;
+}
+
+/* ---------------------------------------------------------------- reset -- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-700);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink-900);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--sp-3);
+  font-weight: 600;
+}
+
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+
+p { margin: 0 0 var(--sp-4); }
+
+a { color: var(--current-dark); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--current); }
+
+:focus-visible {
+  outline: 2px solid var(--current);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--sp-5);
+}
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--surface); padding: var(--sp-3) var(--sp-4); z-index: 100;
+}
+.skip:focus { left: var(--sp-4); top: var(--sp-4); }
+
+/* --------------------------------------------------------------- header -- */
+
+.masthead {
+  background: var(--river-900);
+  color: #E6F1F8;
+}
+
+.masthead__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-decoration: none;
+  color: inherit;
+}
+.brand__icon { flex: none; }
+.brand__logo {
+  flex: none;
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.brand__text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand__mark {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.brand__sub {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: #E6F1F8;
+  letter-spacing: 0.02em;
+}
+
+.masthead a.outlink {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: #E6F1F8;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .35);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+}
+.masthead a.outlink:hover { border-color: var(--current); color: #fff; }
+
+.mainnav {
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  padding: 0;
+}
+.mainnav a {
+  display: block;
+  padding: var(--sp-3) 0;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  letter-spacing: 0.02em;
+  color: #E6F1F8;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.mainnav a:hover { color: #fff; }
+.mainnav a[aria-current="true"] { color: #fff; border-bottom-color: var(--current); }
+.mainnav a[data-status="planned"]::after {
+  content: "segera";
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: var(--sp-2);
+  color: #E6F1F8;
+}
+
+/* Menu lipat di ponsel (pemilik 2026-11-19). Tombol dan tautan lab di akhir
+   menu hanya untuk layar sempit; di layar lebar header tetap seperti semula. */
+.nav-tombol {
+  font: inherit; font-size: 1.25rem; line-height: 1;
+  color: #E6F1F8; background: transparent; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: var(--radius);
+  width: 42px; height: 40px; flex: none;
+}
+.nav-tombol:hover, .nav-tombol:focus-visible { border-color: var(--current); color: #fff; }
+.mainnav a.mainnav__out { display: none; }
+@media (min-width: 761px) {
+  .nav-tombol { display: none; }
+}
+@media (max-width: 760px) {
+  .masthead__top { padding: var(--sp-3) 0; flex-wrap: nowrap; }
+  .brand { min-width: 0; }
+  .brand__logo { height: 34px; }
+  .brand__sub { font-size: 0.66rem; }
+  .nav-lipat .masthead__top a.outlink { display: none; }
+  .nav-lipat .mainnav { display: none; flex-direction: column; gap: 0; }
+  .nav-lipat.terbuka .mainnav { display: flex; }
+  .nav-lipat .mainnav a { padding: var(--sp-3) 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  .nav-lipat .mainnav a[aria-current="true"] { border-bottom-color: var(--current); }
+  .nav-lipat .mainnav a.mainnav__out { display: block; font-family: var(--font-mono); font-size: var(--step--1); }
+}
+
+/* Menu bertingkat (pemilik 2026-11-29, v1.59). Layar lebar: sub-halaman di panel yang muncul saat modul
+   diarahkan/difokus. Ponsel (menu lipat): sub-halaman selalu tampil menjorok, lalu Status data dan Tentang. */
+.mainnav__item { position: relative; }
+.mainnav__item--sub > a::after { content: " ▾"; font-size: .7em; opacity: .7; }
+.mainnav__sub {
+  display: none; position: absolute; top: 100%; left: calc(-1 * var(--sp-3)); z-index: 50;
+  min-width: 15rem; padding: var(--sp-2) 0;
+  background: var(--river-900); border: 1px solid rgba(255, 255, 255, .15); border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+.mainnav__item--sub:hover > .mainnav__sub,
+.mainnav__item--sub:focus-within > .mainnav__sub { display: block; }
+.mainnav .mainnav__sub a {
+  padding: var(--sp-2) var(--sp-3); font-size: var(--step--1); border-bottom: 0; white-space: nowrap;
+}
+.mainnav .mainnav__sub a:hover, .mainnav .mainnav__sub a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .08); }
+.mainnav a.mainnav__extra { display: none; }
+@media (max-width: 760px) {
+  .nav-lipat .mainnav__item--sub > a::after { content: none; }
+  .nav-lipat .mainnav__sub {
+    display: block; position: static; min-width: 0; padding: 0 0 var(--sp-2) var(--sp-4);
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+  }
+  .nav-lipat .mainnav .mainnav__sub a {
+    padding: var(--sp-2) 0; border-bottom: 0; white-space: normal; font-family: var(--font-body, inherit);
+  }
+  .nav-lipat .mainnav a.mainnav__extra { display: block; font-size: var(--step--1); }
+}
+
+/* Tab sub-halaman di bawah remah roti (v1.59): semua halaman satu modul terlihat tanpa menggulir. */
+.subnav {
+  display: flex; gap: var(--sp-2); overflow-x: auto; margin: var(--sp-2) 0 var(--sp-3); padding-bottom: var(--sp-1);
+  scrollbar-width: thin;
+}
+.subnav a {
+  flex: none; padding: .4rem .85rem; font-size: var(--step--1); white-space: nowrap; text-decoration: none;
+  color: var(--ink-700); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+.subnav a:hover { border-color: var(--river-500); color: var(--ink-900); }
+.subnav a[aria-current="page"] { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+/* Kotak pilihan WS (v1.60, WS > NAV_WS_MAX) dan kotak cari nama WS di halaman modul. */
+.subnav__pilih, .tabel-cari {
+  font: inherit; font-size: var(--step--1); color: var(--ink-900); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; min-height: 2.25rem;
+}
+.subnav__pilih { flex: none; max-width: 16rem; }
+.tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
+.subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
+
+/* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
+   tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
+.pintasan { margin: var(--sp-5) 0; }
+.pintasan__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.pintasan__list a {
+  display: block; height: 100%; padding: var(--sp-3) var(--sp-4); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--river-500);
+  border-radius: var(--radius);
+}
+.pintasan__list a:hover { border-color: var(--river-500); background: var(--current-soft); }
+.pintasan__q { display: block; color: var(--ink-900); font-weight: 600; }
+.pintasan__to { display: block; margin-top: .2rem; font-size: var(--step--1); color: var(--river-800); }
+
+/* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
+.ramp-rule {
+  display: flex;
+  height: 4px;
+}
+.ramp-rule span { flex: 1; }
+
+/* Garis ombak — elemen air eksplisit, dipasang di bawah masthead pada
+   setiap halaman. Bukan dekorasi acak: bentuknya gelombang sinus tunggal,
+   menegaskan tema hidrologi tanpa berebut perhatian dengan konten. */
+.wave-rule {
+  display: block;
+  width: 100%;
+  height: 10px;
+  background: var(--river-900);
+}
+.wave-rule svg { display: block; width: 100%; height: 100%; }
+
+/* ----------------------------------------------------------- breadcrumb -- */
+
+.crumbs {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  padding: var(--sp-4) 0 0;
+}
+.crumbs a { color: var(--ink-500); text-decoration: none; }
+.crumbs a:hover { color: var(--current); text-decoration: underline; }
+.crumbs span[aria-hidden] { padding: 0 var(--sp-2); color: var(--line); }
+
+/* --------------------------------------------------------- page header -- */
+
+.pagehead { padding: var(--sp-4) 0 var(--sp-5); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--current-dark);
+  margin: 0 0 var(--sp-2);
+}
+.pagehead p.lede {
+  font-size: var(--step-1);
+  color: var(--ink-500);
+  max-width: 62ch;
+  margin: var(--sp-2) 0 0;
+}
+
+/* Panel pembacaan instrumen: status data yang sedang ditampilkan. */
+.readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: var(--sp-5) 0;
+  overflow: hidden;
+}
+.readout__cell { background: var(--surface); padding: var(--sp-3) var(--sp-4); }
+.readout__k {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  display: block;
+}
+.readout__v {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  color: var(--ink-900);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------- kartu dasbor -- */
+/* Kartu modul utama pada beranda. Sengaja dibuat 2 kolom (bukan 4) agar tiap
+   kartu punya bobot visual cukup untuk menjadi pintu masuk utama portal. */
+
+.dashgrid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin-top: var(--sp-2);
+}
+
+.dashcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: var(--sp-5);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  position: relative;
+  overflow: hidden;
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+/* Pita aksen kiri: penanda modul, warnanya diset per-kartu di bawah. */
+.dashcard::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--dash-accent, var(--river-500));
+}
+.dashcard:hover {
+  border-color: var(--river-500);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(35, 31, 32, .10);
+}
+
+.dashcard__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.dashcard__icon {
+  flex: none;
+  width: 42px; height: 42px;
+  border-radius: 5px;
+  background: var(--river-100);
+  color: var(--dash-accent, var(--river-700));
+  display: flex; align-items: center; justify-content: center;
+}
+.dashcard__icon svg { display: block; }
+.dashcard__titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dashcard__no {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.dashcard h3 { margin: 0; font-size: var(--step-1); }
+.dashcard p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-500);
+  flex: 1;
+}
+.dashcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.dashcard__go {
+  color: var(--river-700);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform .16s ease;
+  display: inline-block;
+}
+.dashcard:hover .dashcard__go { transform: translateX(3px); }
+/* Kartu modul dalam penyiapan bukan tautan (2026-11-28, G3): tidak terangkat saat hover */
+.dashcard--planned:hover { border-color: var(--line); transform: none; box-shadow: none; }
+
+/* Kondisi terkini di beranda (pemilik 2026-11-22, C1; home.html.j2, home_kondisi.js).
+   Tiga kotak sejajar; bertumpuk di layar sempit. Kotak data lama: garis kiri amber
+   seperti pita data lama (.note--warn). */
+.kondisi { margin: 0 0 var(--sp-5); }
+.kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
+.kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+a.kondisi__item {
+  display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
+  border-radius: var(--radius); padding: var(--sp-3) var(--sp-4);
+}
+a.kondisi__item:hover { border-color: var(--current); }
+a.kondisi__item:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+.kondisi__label {
+  font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--muted);
+}
+.kondisi__value { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.15; }
+.kondisi__value small { font-size: var(--step-0); font-weight: 500; color: var(--ink-500); }
+.kondisi__text { font-size: var(--step--1); color: var(--ink-700); }
+.kondisi__time, .kondisi__fine { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.kondisi__stale { font-size: var(--step--1); font-weight: 600; color: var(--alert); }
+.kondisi__stale[hidden], .kondisi__notice[hidden] { display: none; }
+a.kondisi__item.is-stale { border-left-color: var(--alert); }
+a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
+.kondisi__notice {                       /* di atas kotak sejak 2026-11-28 (G1) */
+  margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); font-size: var(--step--1);
+  border-left: 3px solid var(--alert); background: var(--alert-soft);
+}
+@media (max-width: 560px) {               /* ponsel: isi sama, jarak lebih rapat */
+  .kondisi__grid { gap: var(--sp-2); }
+  a.kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
+  .kondisi__value { font-size: var(--step-1); }
+}
+
+/* Ponsel (pemilik 2026-11-21): beranda semula ~6 layar. Paragraf pembuka
+   lebih kecil (teks utuh, tidak disembunyikan); kartu bergambar menjadi
+   gambar persegi kecil di samping judul, teks penjelas maksimal 3 baris. */
+@media (max-width: 560px) {
+  .pagehead p.lede { font-size: var(--step-0); }
+  .dashcard:has(> .dashcard__media) {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: var(--sp-3);
+    row-gap: var(--sp-3);
+    align-items: center;
+    padding: var(--sp-4);
+  }
+  .dashcard:has(> .dashcard__media) > .dashcard__media {
+    width: 96px; height: 96px; aspect-ratio: 1; margin: 0;
+    border: 1px solid var(--line-soft); border-radius: 4px;
+  }
+  .dashcard:has(> .dashcard__media) .dashcard__icon { display: none; }
+  .dashcard:has(> .dashcard__media) > p,
+  .dashcard:has(> .dashcard__media) > .dashcard__foot { grid-column: 1 / -1; }
+  .dashcard:has(> .dashcard__media) > p {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    line-clamp: 3; overflow: hidden;
+  }
+}
+
+/* Gambar modul aktif (16:9), rata ke tepi atas kartu. Dibuat
+   buat_gambar_modul.py; width/height di <img> mencegah loncatan tata letak. */
+.dashcard__media {
+  display: block;
+  width: calc(100% + 2 * var(--sp-5));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: calc(-1 * var(--sp-5)) calc(-1 * var(--sp-5)) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Kelompok kartu: modul aktif di atas, "Dalam pengembangan" di bawah. */
+.dashgroup + .dashgroup { margin-top: var(--sp-5); }
+.dashgrid--compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.dashgrid--compact .dashcard { padding: var(--sp-4); gap: var(--sp-2); }
+
+.grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+a.card:hover { border-color: var(--current); transform: translateY(-2px); }
+a.card:hover h3 { color: var(--current-dark); }
+
+.card__num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: var(--sp-3);
+}
+.card p { color: var(--ink-500); font-size: var(--step--1); margin-bottom: var(--sp-4); }
+.card__foot {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--current-dark);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--paper);
+}
+.tag--live { border-color: var(--current); color: var(--current-dark); background: var(--current-soft); }
+.tag--planned { border-color: var(--line); color: var(--muted); }
+
+/* -------------------------------------------------------------- panel  -- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+/* Ponsel: jarak tepi 24 -> 16 px agar grafik dan peta lebih lebar
+   (plot 212 -> ~245 px pada layar 375 px; pemilik 2026-11-29, M2). */
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--sp-4); }
+  .panel { padding: var(--sp-4); }
+}
+.panel > h2 { margin-top: 0; }
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+}
+
+.split {
+  display: grid;
+  gap: var(--sp-5);
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------- kendali -- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: flex-end;
+  margin-bottom: var(--sp-4);
+}
+.field { display: flex; flex-direction: column; gap: var(--sp-1); }
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+select, button.btn, a.btn {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-900);
+  min-height: 38px;
+}
+select:disabled { color: var(--muted); background: var(--paper); }
+/* Cari kabupaten/kota di laporan harian (pemilik 2026-11-22, B1; map_daily.js) */
+input[type="search"] {
+  font-family: var(--font-body); font-size: var(--step-0);
+  padding: var(--sp-2) var(--sp-3); min-height: 38px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink-900);
+}
+input[type="search"]:disabled { color: var(--muted); background: var(--paper); }
+input[type="search"]:focus-visible { outline: 2px solid var(--current); outline-offset: 1px; }
+.field--cari { flex: 1 1 16rem; min-width: 0; }
+.field--cari input { width: 100%; }
+.cari-info {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  font-size: var(--step--1); color: var(--ink-700); margin: 0 0 var(--sp-4);
+}
+.cari-info[hidden] { display: none; }
+button.cari-pilih {
+  font-family: var(--font-body); font-size: var(--step--1); cursor: pointer;
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink-900);
+}
+button.cari-pilih:hover, button.cari-pilih:focus-visible { border-color: var(--current); color: var(--current-dark); }
+.detail__rank { font-size: var(--step--1); color: var(--ink-700); margin: .25rem 0 0; }
+/* E3 Status data (pemilik 2026-11-22; templates/status.html.j2, js/status.js) */
+.status-tanda { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: var(--step--1);
+  background: var(--line-soft); color: var(--ink-700); white-space: nowrap; }
+.status-tanda--ok { background: var(--river-100); color: var(--river-800); }
+.status-tanda--lama { background: var(--alert-soft); color: var(--alert); font-weight: 600; }
+table.status-tabel tr.is-stale td { background: var(--alert-soft); }
+.status-catatan { font-size: var(--step--1); color: var(--ink-500); margin: var(--sp-2) 0 0; }
+/* Ponsel: satu kartu per baris (nama; data sampai + umur; tanda di kanan), tanpa kolom Batas,
+   agar kolom Status tidak terdorong ke luar layar. */
+@media (max-width: 600px) {
+  table.status-tabel thead { display: none; }
+  table.status-tabel, table.status-tabel tbody { display: block; }
+  table.status-tabel tr { display: grid; grid-template-columns: 1fr auto; column-gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+  table.status-tabel tr.is-stale { background: var(--alert-soft); }
+  .panel table.status-tabel td { display: block; border: 0; padding: 0; background: none; text-align: left; }
+  .panel table.status-tabel td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: .15rem; }
+  .panel table.status-tabel td[data-k="label"] { grid-column: 1; font-size: var(--step--1); }
+  .panel table.status-tabel td.num[data-k="age"] { grid-column: 1; font-size: var(--step--1); color: var(--ink-500);
+    text-align: left; font-family: inherit; }
+  .panel table.status-tabel td[data-k="age"]::before { content: "umur "; }
+  .panel table.status-tabel td:nth-child(4) { display: none; }
+  .panel table.status-tabel td[data-k="state"] { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+}
+/* E2 Produk lain pada tanggal ini (pemilik 2026-11-22; map_daily.js compareHtml) */
+table.banding tr.is-current td { background: var(--river-100); }
+.banding__ini, .banding__belum { font-size: var(--step--1); color: var(--ink-500); }
+.banding__catatan { font-size: var(--step--1); color: var(--ink-500); margin: var(--sp-2) 0 0; }
+/* F1 tautan artikel penjelasan di situs utama (config.GUIDE_ARTICLES, pemilik 2026-11-22) */
+.cara-membaca { font-size: var(--step--1); color: var(--ink-500); margin: 0 0 var(--sp-3); }
+/* D1 salin tautan wilayah, D2 unduh CSV (pemilik 2026-11-22; map_daily.js) */
+.detail__tautan { margin: var(--sp-3) 0 0; }
+.unduh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 0; }
+.unduh[hidden] { display: none; }
+.unduh__ket { font-size: .8125rem; color: var(--muted); flex: 1 1 16rem; }
+button.btn { cursor: pointer; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+button.btn:hover, a.btn:hover { border-color: var(--current); color: var(--current-dark); }
+button.btn--primary, a.btn--primary {
+  background: var(--current); border-color: var(--current); color: #fff;
+  font-family: var(--font-mono); letter-spacing: 0.03em;
+}
+button.btn--primary:hover, a.btn--primary:hover { background: var(--current-dark); color: #fff; }
+
+.playbar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.playbar input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--current); }
+.playbar output {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  color: var(--ink-900);
+  min-width: 15ch;
+}
+
+/* -------------------------------------------------------------- legenda -- */
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-500); }
+.legend i { width: 14px; height: 14px; border: 1px solid rgba(0,0,0,0.12); border-radius: 2px; display: block; }
+
+/* --------------------------------------------------------------- tabel -- */
+
+/* Keterangan tabel selebar wadah, bukan selebar tabel (pemilik 2026-11-28, H2): tanpa ini
+   caption tabel lebar terpotong di ponsel. Wadah = container, caption max 100cqi, menempel kiri. */
+.tablewrap { overflow-x: auto; container-type: inline-size; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+table.data caption {
+  position: sticky; left: 0; max-width: 100cqi;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  padding-bottom: var(--sp-3);
+}
+table.data th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: var(--sp-2) var(--sp-3);
+  white-space: nowrap;
+}
+table.data td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.data tbody tr:hover { background: var(--current-soft); }
+/* Tabel halaman FEWS, Streamflow, Historis (pemilik 2026-11-29, v1.58): satu baris per data, kotak warna tidak
+   terpisah dari teksnya; di ponsel kolom pertama tetap terlihat saat tabel digeser (pola table.peringkat). */
+table.data--ws td { white-space: nowrap; }
+@media (max-width: 560px) {
+  table.data--ws thead th:first-child,
+  table.data--ws tbody td:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+}
+/* Daftar panjang (sungai utama, bangunan air) di "Tentang model": dua kolom, tiga di layar lebar (v1.58). */
+ul.cols { columns: 2; column-gap: var(--sp-5); }
+ul.cols li { break-inside: avoid; }
+@media (min-width: 900px) { ul.cols { columns: 3; } }
+/* Ponsel: butir terlalu panjang untuk setengah lebar layar (dua kolom = dua baris per butir, tidak lebih pendek;
+   dicek 2026-11-29), jadi daftar mengalir sebagai teks dengan pemisah " · ". */
+@media (max-width: 560px) {
+  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
+  ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
+  /* Pemisah boleh patah: tanpa ini butir nowrap tidak punya titik patah di antaranya dan halaman melebar
+     (v1.58: /streamflow/ciliwung-cisadane/ 2.910 px di layar 375 px; diperbaiki v1.60). */
+  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); white-space: normal; }
+}
+/* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
+tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
+/* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
+a.ws-preview { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+a.ws-preview img { display: block; width: 100%; height: auto; }
+a.ws-preview:hover { border-color: var(--river-500); }
+.ws-preview__cap { font-size: var(--step--1); color: var(--muted); margin: var(--sp-2) 0 var(--sp-3); }
+/* Pulau tanpa WS: satu kalimat di bawah tabel, bukan baris (pemilik 2026-11-28, I1). */
+.ws-kosong { font-size: var(--step--1); color: var(--muted); font-style: italic; margin-top: var(--sp-2); }
+/* Tautan peta sungai di bawah nama WS: hanya di ponsel, kolom Peta sungai (terakhir) disembunyikan. */
+.ws-peta { display: none; font-size: .75rem; margin-top: 2px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .ws-peta { display: block; }
+  #fews-list thead th:last-child, #sf-list thead th:last-child,
+  #fews-list tbody td:last-child:not([colspan]),
+  #sf-list tbody td:last-child:not([colspan]) { display: none; }
+}
+td .swatch {
+  display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+  margin-right: var(--sp-2); border: 1px solid rgba(0,0,0,0.12);
+}
+.rank { font-family: var(--font-mono); color: var(--muted); }
+/* Nama wilayah di tabel peringkat: tombol yang tampil seperti teks. */
+button.linkbtn {
+  font: inherit; color: inherit; text-align: left;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
+/* Ponsel (pemilik 2026-11-22, A4): tabel peringkat (# | Kabupaten/Kota | ...)
+   lebih lebar dari layar; kolom # dan nama tetap terlihat saat tabel digeser.
+   Latar sel tetap = latar panel agar kolom lain tidak tembus di bawahnya. */
+@media (max-width: 560px) {
+  table.peringkat th:nth-child(-n+2),
+  table.peringkat td:nth-child(-n+2) { position: sticky; background: var(--surface); z-index: 1; }
+  table.peringkat th:nth-child(1), table.peringkat td:nth-child(1) {
+    left: 0; width: 2.25rem; min-width: 2.25rem;
+    padding-left: var(--sp-2); padding-right: var(--sp-2);
+  }
+  table.peringkat th:nth-child(2), table.peringkat td:nth-child(2) {
+    left: 2.25rem; max-width: 9.5rem; white-space: normal;
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+  table.peringkat tbody tr:hover td:nth-child(-n+2) { background: var(--current-soft); }
+  /* Laporan harian (pemilik 2026-11-28, H1): kolom Provinsi (ke-3) disembunyikan,
+     provinsi tampil kecil di bawah nama, agar kolom Hujan masuk layar. */
+  table.peringkat--harian th:nth-child(3),
+  table.peringkat--harian td:nth-child(3) { display: none; }
+  table.peringkat--harian .peringkat__prov { display: block; }
+  table.peringkat--harian th { white-space: normal; }   /* judul "Hujan harian (R24) (mm)" membungkus */
+}
+.peringkat__prov { display: none; font-size: .75rem; color: var(--muted); }
+
+/* --------------------------------------------------------- panel detail -- */
+
+.detail {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+  background: var(--paper);
+  min-height: 220px;
+}
+.detail__empty { color: var(--muted); font-size: var(--step--1); }
+.detail__title { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-900); margin: 0 0 var(--sp-1); }
+.detail__prov { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); margin-bottom: var(--sp-4); }
+.detail__big {
+  font-family: var(--font-mono);
+  font-size: var(--step-3);
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.detail__unit { font-size: var(--step-0); color: var(--muted); margin-left: var(--sp-1); }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--step--1); }
+.detail dt { font-family: var(--font-mono); color: var(--muted); }
+.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right;
+             white-space: nowrap; }   /* "2.705 mm" tidak terbelah (pemilik 2026-11-29, M3) */
+/* Riwayat 7 hari di panel detail harian: batang per tanggal. */
+.spark {
+  list-style: none; margin: var(--sp-2) 0 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted);
+}
+.spark__col { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.spark__val { white-space: nowrap; }
+.spark__track {
+  display: flex; align-items: flex-end; width: 100%; height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.spark__bar { display: block; width: 100%; border-radius: 2px 2px 0 0; outline: 1px solid rgba(0,0,0,0.08); }
+.spark__col.is-current { color: var(--ink-900); font-weight: 600; }
+.spark__col.is-current .spark__bar { outline: 2px solid var(--ink-700); }
+
+/* -------------------------------------------------------------- catatan -- */
+
+/* Daftar lompat ke bagian halaman panjang (Climate Outlook, pemilik 2026-11-29, L2) */
+.lompat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+.lompat__k {
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+  margin-right: var(--sp-1);
+}
+.lompat a {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: var(--step--1); color: var(--river-800);
+  text-decoration: none; white-space: nowrap;
+}
+.lompat a:hover { background: var(--river-100); }
+.panel h2[id] { scroll-margin-top: var(--sp-4); }
+
+/* hidden harus menang atas display kelas (catatan gangguan FEWS, 2026-11-23) */
+.note[hidden] { display: none; }
+.note {
+  border-left: 3px solid var(--current);
+  background: var(--current-soft);
+  padding: var(--sp-4);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: var(--step--1);
+  margin-bottom: var(--sp-5);
+}
+.note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
+/* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
+.note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
+.note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
+.note strong { color: var(--ink-900); }
+
+/* Teks pembahasan (Climate Outlook, discussion.md): lebar baca terbatas. */
+.prose { max-width: 72ch; }
+.prose p, .prose ul { margin: 0 0 var(--sp-4); }
+/* Daftar halaman di 404 (O1, 2026-11-29) */
+.nf-list { margin: 0 0 var(--sp-4); padding-left: 1.2em; line-height: 1.7; }
+.nf-list a { font-weight: 600; }
+.prose h3, .prose h4 { margin: var(--sp-5) 0 var(--sp-2); }
+.prose > :last-child { margin-bottom: 0; }
+.note p:last-child { margin-bottom: 0; }
+
+/* Kotak "menunggu data": ruang yang sudah ada, isinya menyusul. */
+.awaiting {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    135deg, var(--surface), var(--surface) 10px, #F2F2F2 10px, #F2F2F2 20px);
+  padding: var(--sp-7) var(--sp-5);
+  text-align: center;
+  color: var(--muted);
+}
+.awaiting h3 { color: var(--ink-500); }
+.awaiting code {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--ink-700);
+}
+
+/* -------------------------------------------------------------- sumber -- */
+
+.source {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-4);
+  margin-top: var(--sp-6);
+  font-size: var(--step--1);
+  color: var(--ink-500);
+}
+/* minmax(0, 1fr) + overflow-wrap: alamat/DOI panjang tanpa spasi tidak lagi melebarkan halaman di ponsel
+   (/drought/ 432 px di layar 375 px, dicek 2026-11-29, v1.59). */
+.source dl { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: 0; }
+.source dt { font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.source dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .source dl { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) 0; }   /* label di atas isinya */
+  .source dd { margin-bottom: var(--sp-2); }
+}
+
+/* --------------------------------------------------------------- plot  -- */
+
+.plot { width: 100%; min-height: 460px; }
+.plot--tall { min-height: 520px; }
+.plot--chart { min-height: 400px; }
+
+/* -------------------------------------------------------------- footer -- */
+
+.foot {
+  background: var(--ink-900);
+  color: #F2F2F2;
+  margin-top: var(--sp-7);
+  padding: var(--sp-6) 0;
+  font-size: var(--step--1);
+}
+.foot a { color: #FFFFFF; }
+.foot__grid { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.foot h4 {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #DDD9D3;
+  margin: 0 0 var(--sp-3);
+}
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin-bottom: var(--sp-2); }
+.foot__legal { border-top: 1px solid rgba(255, 255, 255, .2); margin-top: var(--sp-5); padding-top: var(--sp-4); color: #DDD9D3; }
+
+/* ------------------------------------------------------------ preferensi -- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------- layar penuh -- */
+
+/* Kelas dipasang dari JS, bukan pseudo-class :fullscreen — penulisan
+   berprefiksnya berbeda antar peramban dan satu selektor yang tidak dikenal
+   membatalkan seluruh aturan. */
+#anim-stage.is-fullscreen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-4);
+  background: var(--surface);
+}
+
+/* min-height dari .plot / .plot--tall harus dilepas, jika tidak peta tidak
+   dapat menyusut mengikuti sisa ruang di dalam flex column. */
+#anim-stage.is-fullscreen .plot { flex: 1 1 auto; min-height: 0; }
+#anim-stage.is-fullscreen .legend { margin-top: 0; }
+
+/* ------------------------------------------- prakiraan hujan (ENS) ----- */
+/* Tombol bersegmen: satu pilihan aktif per kelompok (btn--primary). */
+.fc-controls { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: flex-end; margin-bottom: var(--sp-3); }
+.fc-controls__k { display: block; font-size: var(--step--1); color: var(--muted); margin-bottom: var(--sp-1); }
+.seg { display: inline-flex; }
+.seg button.btn { border-radius: 0; margin-left: -1px; }
+.seg button.btn:first-child { border-radius: var(--radius) 0 0 var(--radius); margin-left: 0; }
+.seg button.btn:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+/* Tinggi peta diatur map_forecast.js dari rasio domain ENS; min-height .plot dilepas di sana. */
+.fc-small { font-size: var(--step--1); color: var(--muted); margin: var(--sp-3) 0 0; }
+.fc-legend-title { font-size: var(--step--1); color: var(--muted); margin: var(--sp-3) 0 var(--sp-1); }
+.fc-daytable { width: 100%; font-size: var(--step--1); margin-top: var(--sp-3); border-collapse: collapse; }
+.fc-daytable th, .fc-daytable td { padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.fc-daytable th:first-child, .fc-daytable td:first-child { text-align: left; }
+
+@media print {
+  .masthead, .foot, .controls, .playbar, .fc-controls { display: none; }
+  body { background: #fff; }
+}
+
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z0TXGDFW5L');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__top">
+      <a class="brand" href="../../index.html">
+        <img class="brand__logo" src="../../assets/img/uper-lambang.png"
+             alt="Lambang Universitas Pertamina" width="40" height="41">
+        <span class="brand__text">
+          <span class="brand__mark">HESLab Portal</span>
+          <span class="brand__sub">Pemantauan dan Prakiraan Hidrologi</span>
+        </span>
+      </a>
+      <a class="outlink" href="https://www.heslab-uper.com" target="_blank" rel="noopener">
+        Website Laboratorium ↗
+      </a>
+      <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="menu-utama"
+              aria-label="Buka menu" hidden>☰</button>
+    </div>
+    <nav class="mainnav" id="menu-utama" aria-label="Navigasi utama">
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../rainfall/index.html"
+           data-status="live"
+>Rainfall Monitoring</a>
+        <div class="mainnav__sub">
+          <a href="../../rainfall/index.html">Animasi hujan jam-jaman</a>
+          <a href="../../rainfall/harian/index.html">Laporan hujan harian</a>
+          <a href="../../rainfall/dasarian/index.html">Hujan dasarian</a>
+          <a href="../../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>
+        </div>
+      </div>
+      <div class="mainnav__item">
+        <a href="../../climate/index.html"
+           data-status="live"
+aria-current="true">Climate Outlook</a>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../fews/index.html"
+           data-status="live"
+>FEWS</a>
+        <div class="mainnav__sub">
+          <a href="../../fews/index.html">Semua wilayah sungai</a>
+          <a href="../../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../fews/citanduy/index.html">Citanduy</a>
+          <a href="../../fews/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../streamflow/index.html"
+           data-status="live"
+>Streamflow Forecast</a>
+        <div class="mainnav__sub">
+          <a href="../../streamflow/index.html">Semua wilayah sungai</a>
+          <a href="../../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+        </div>
+      </div>
+      <div class="mainnav__item">
+        <a href="../../drought/index.html"
+           data-status="live"
+>Drought Risk</a>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../historis/index.html"
+           data-status="live"
+>Historis Debit dan Banjir</a>
+        <div class="mainnav__sub">
+          <a href="../../historis/index.html">Semua wilayah sungai</a>
+          <a href="../../historis/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../historis/citanduy/index.html">Citanduy</a>
+          <a href="../../historis/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <a class="mainnav__extra" href="../../status/index.html">Status data</a>
+      <a class="mainnav__extra" href="../../tentang/index.html">Tentang portal</a>
+      <a class="mainnav__out" href="https://www.heslab-uper.com" target="_blank" rel="noopener">Website Laboratorium ↗</a>
+    </nav>
+  </div>
+  <div class="ramp-rule" aria-hidden="true">
+<span style="background:#F7FAFB"></span><span style="background:#DCEBF2"></span><span style="background:#A9D4E6"></span><span style="background:#63ACD3"></span><span style="background:#2E7DB8"></span><span style="background:#6B3FA0"></span><span style="background:#A81F5E"></span>  </div>
+</header>
+
+<div class="wave-rule" aria-hidden="true">
+  <svg viewBox="0 0 400 10" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,5 C 50,0 100,10 150,5 C 200,0 250,10 300,5 C 350,0 400,10 400,5 L400,10 L0,10 Z"
+          fill="var(--river-700)" opacity="0.55"/>
+    <path d="M0,7 C 50,3 100,11 150,7 C 200,3 250,11 300,7 C 350,3 400,11 400,7 L400,10 L0,10 Z"
+          fill="var(--river-800)" opacity="0.35"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Remah roti">
+        <a href="../../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
+        <a href="../../climate/index.html">Climate Outlook</a><span aria-hidden="true">/</span>
+        <span>Climate Outlook — run Des 2026</span>
+  </nav>
+</div>
+
+<main id="main">
+<div class="wrap">
+
+  <section class="pagehead">
+    <p class="eyebrow">Climate Outlook · Kajian riset · Arsip, tidak berubah</p>
+    <h1>Climate Outlook — run Des 2026</h1>
+    <p class="lede">
+      Kajian riset HESLab atas prakiraan musiman ECMWF SEAS5 run
+      Des 2026: indeks ENSO (Niño3.4) dan IOD (DMI) enam bulan
+      ke depan, peluang El Niño, La Niña, dan IOD per bulan,      peluang hujan bulanan per kabupaten/kota, serta anomali suhu muka
+      laut di sekitar Indonesia.
+    </p>
+  </section>
+
+  <div class="note">
+    <p><strong>Arsip kajian run Des 2026</strong> (diolah 6 Des 2026).
+    Halaman ini tidak berubah dan dapat dikutip. Kajian run terbaru:
+    <a href="../../climate/index.html">Climate Outlook</a>.</p>
+  </div>
+
+  <div class="note">
+    <p><strong>Bukan prakiraan resmi.</strong> Halaman ini adalah pembahasan ilmiah
+    atas satu run model global untuk keperluan riset dan edukasi. Prakiraan iklim
+    resmi Indonesia diterbitkan oleh BMKG.</p>
+  </div>
+
+  <div class="readout">
+  <div class="readout__cell">
+    <span class="readout__k">Initial time</span>
+    <span class="readout__v">Des 2026 · SEAS5 system 51</span>
+  </div>
+  <div class="readout__cell">
+    <span class="readout__k">Diolah</span>
+    <span class="readout__v">6 Des 2026</span>
+  </div>
+  <div class="readout__cell">
+    <span class="readout__k">Lead time</span>
+    <span class="readout__v">1–6 bulan · Des 2026 – Mei 2027</span>
+  </div>
+  <div class="readout__cell">
+    <span class="readout__k">Ensemble member</span>
+    <span class="readout__v">51</span>
+  </div>
+</div>
+
+
+  <nav class="lompat" aria-label="Isi halaman">
+    <span class="lompat__k">Isi halaman</span>
+    <a href="#co-idx-h">Indeks ENSO dan IOD</a>
+<a href="#cr-map-h">Peluang hujan per kabupaten/kota</a><a href="#co-map-h">Peta anomali SST</a>    <a href="#co-arc-h">Arsip kajian</a>
+  </nav>
+
+
+  <section class="panel" aria-labelledby="co-idx-h">
+    <div class="panel__head"><h2 id="co-idx-h">Indeks ENSO dan IOD</h2></div>
+
+    <div class="fc-controls">
+      <div><span class="fc-controls__k" id="co-k-index">Indeks</span>
+        <div class="seg" data-key="index" role="group" aria-labelledby="co-k-index">
+          <button class="btn" type="button" data-v="nino34">Niño3.4 (ENSO)</button>
+          <button class="btn" type="button" data-v="dmi">DMI (IOD)</button>
+        </div></div>
+    </div>
+
+    <div class="plot plot--chart" id="plot-co-plume" role="img"
+         aria-label="Plume prakiraan indeks: member, rerata, rentang P10–P90, dan pengamatan"></div>
+    <p class="fc-small" id="co-plume-note"></p>
+    <div class="plot plot--chart" id="plot-co-prob" role="img"
+         aria-label="Peluang kelas per bulan"></div>
+
+    <div class="tablewrap" style="margin-top:var(--sp-4)">
+      <table class="data">
+        <caption>Ringkasan per bulan. Rentang = P10–P90 member (80% member berada di dalamnya).</caption>
+        <thead><tr>
+          <th scope="col">Bulan</th><th scope="col">Lead</th>
+          <th scope="col">Niño3.4 (°C)</th><th scope="col">La Niña / Netral / El Niño</th>
+          <th scope="col">DMI (°C)</th><th scope="col">IOD− / Netral / IOD+</th>
+        </tr></thead>
+        <tbody id="co-tbody"></tbody>
+      </table>
+    </div>
+
+    <h3 id="co-hist-h" style="margin-top:var(--sp-5)">Riwayat teramati</h3>
+    <div class="plot plot--chart" id="plot-co-history" role="img" aria-labelledby="co-hist-h"
+         aria-label="Riwayat indeks teramati per bulan"></div>
+    <p class="fc-small" id="co-history-note"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="cr-map-h">
+    <div class="panel__head"><h2 id="cr-map-h">Peluang hujan bulanan per kabupaten/kota</h2></div>
+    <p class="cara-membaca">Apa arti peluang 70% atau 100%?
+      <a href="https://www.heslab-uper.com/artikel/membaca-prakiraan-musiman-peluang-hujan/" target="_blank" rel="noopener">Cara membaca prakiraan musiman ↗</a></p>
+
+    <div class="playbar">
+      <button class="btn" id="cr-prev" type="button" aria-label="Bulan sebelumnya">◀</button>
+      <input type="range" id="cr-slider" min="0" max="0" value="0" step="1" aria-label="Bulan prakiraan">
+      <button class="btn" id="cr-next" type="button" aria-label="Bulan berikutnya">▶</button>
+      <output id="cr-stamp" for="cr-slider"></output>
+    </div>
+
+    <div class="plot" id="plot-cr-map" role="img"
+         aria-label="Peta peluang kategori hujan bulanan prakiraan SEAS5 per kabupaten/kota"></div>
+
+    <div class="split" style="margin-top:var(--sp-3)">
+      <div style="min-width:0">
+        <p class="fc-legend-title">Kategori terkuat dan peluangnya</p>
+        <ul class="legend" id="cr-legend"></ul>
+        <p class="fc-small">Peluang = bagian dari 51 member. Bawah, normal, dan atas
+          normal dibatasi tercile klimatologi SEAS5 1991–2020          wilayah itu, bukan hujan teramati dan bukan kelas sifat hujan BMKG. Sel model 1° (sekitar
+          110 km), jadi wilayah kecil yang bertetangga bisa bernilai hampir sama.</p>
+      </div>
+      <div style="min-width:0">
+        <div class="field">
+          <label for="cr-search">Cari kabupaten/kota</label>
+          <input id="cr-search" type="search" list="cr-list" autocomplete="off" disabled
+                 placeholder="Ketik nama wilayah" style="width:100%;box-sizing:border-box">
+          <datalist id="cr-list"></datalist>
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:var(--sp-3)">Rincian wilayah</p>
+    <div class="detail" id="cr-detail" aria-live="polite">
+      <p class="detail__empty">Klik satu wilayah pada peta, atau cari namanya, untuk melihat
+        peluang enam bulan.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="co-map-h">
+    <div class="panel__head"><h2 id="co-map-h">Peta anomali suhu muka laut (SST)</h2></div>
+
+
+    <div class="playbar">
+      <button class="btn" id="co-prev" type="button" aria-label="Bulan sebelumnya">◀</button>
+      <input type="range" id="co-slider" min="0" max="0" value="0" step="1" aria-label="Bulan prakiraan">
+      <button class="btn" id="co-next" type="button" aria-label="Bulan berikutnya">▶</button>
+      <output id="co-stamp" for="co-slider"></output>
+    </div>
+
+    <div class="plot" id="plot-co-map" role="img"
+         aria-label="Peta anomali suhu muka laut prakiraan SEAS5 per sel 1 derajat"></div>
+
+    <div class="split" style="margin-top:var(--sp-3)">
+      <div>
+        <p class="fc-legend-title" id="co-legend-title"></p>
+        <ul class="legend" id="co-legend"></ul>
+        <p class="fc-small" id="co-map-note"></p>
+      </div>
+      <div>
+        <p class="eyebrow">Rincian sel</p>
+        <div class="detail" id="co-detail" aria-live="polite">
+          <p class="detail__empty">Klik satu kotak laut pada peta untuk melihat anomali
+            SST di sel itu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="co-arc-h">
+    <h2 id="co-arc-h">Arsip kajian</h2>
+    <p class="fc-small">Setiap run punya halaman tetap yang tidak berubah, untuk dikutip atau
+      dibagikan. Halaman Climate Outlook utama selalu menampilkan run terbaru.</p>
+    <ul>
+      <li><a href="../../climate/202612/index.html">Run Des 2026</a>
+(terbaru)· halaman ini        <code>https://portal.heslab-uper.com/climate/202612/</code></li>
+      <li><a href="../../climate/202611/index.html">Run Nov 2026</a>
+        <code>https://portal.heslab-uper.com/climate/202611/</code></li>
+      <li><a href="../../climate/202610/index.html">Run Okt 2026</a>
+        <code>https://portal.heslab-uper.com/climate/202610/</code></li>
+    </ul>
+  </section>
+
+  <section class="source" aria-labelledby="src-co-h">
+    <h4 id="src-co-h" class="eyebrow">Sumber dan pengolahan data</h4>
+    <dl>
+      <dt>Produsen data</dt>
+      <dd>ECMWF SEAS5 (system 51) melalui Copernicus Climate Change Service (C3S) Climate Data Store
+        (<a href="https://cds.climate.copernicus.eu/datasets/seasonal-monthly-single-levels" target="_blank" rel="noopener">laman dataset ↗</a>)</dd>
+      <dt>Produk</dt>
+      <dd>Prakiraan musiman bulanan, 51 member, lead 1–6 bulan (lead 1 = bulan awal run); terbit sekitar tanggal 5 setiap bulan.</dd>
+      <dt>Pengolahan</dt>
+      <dd>Anomali Niño3.4 dan DMI dihitung terhadap klimatologi SEAS5 1991–2020 per bulan awal dan lead, lalu dikalibrasi linear ke ONI (NOAA CPC) dan DMI (NOAA PSL, HadISST); rerata SEAS5 (raw) ditampilkan berdampingan. Kelas per lead = bagian member: La Niña ≤ −0,5 / El Niño ≥ +0,5 °C, IOD− ≤ −0,4 / IOD+ ≥ +0,4 °C. Peta: anomali SST rerata ensemble per sel 1° terhadap klimatologi SEAS5 1991–2020 yang sama. Peluang hujan per kabupaten/kota (mulai run Nov 2026): hujan bulanan tiap member dirata-rata per wilayah menurut luas sel 1° di dalamnya, lalu dibandingkan dengan tercile klimatologi SEAS5 wilayah itu.</dd>
+      <dt>Keterbatasan</dt>
+      <dd>Prakiraan musiman menggambarkan peluang, bukan kepastian, dan keterampilannya menurun dengan lead time. Peluang hujan per wilayah berasal dari sel 1° (sekitar 110 km), belum dikoreksi ke hujan teramati, dan akurasi prakiraannya per wilayah belum diuji. Informasi iklim resmi Indonesia tetap mengacu pada BMKG.</dd>
+      <dt>Lisensi</dt>
+      <dd>Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.</dd>
+    </dl>
+  </section>
+  <section class="source" aria-labelledby="cite-h" style="margin-top:1.5rem">
+  <h4 id="cite-h" class="eyebrow">Pengembang dan kontributor</h4>
+  <dl>
+    <dt>Pengembang</dt>
+    <dd>Nurul Fajar Januriyadi, Ph.D.</dd>
+
+
+    <dt>Kontak</dt>
+    <dd>nurul.fj (at) universitaspertamina.ac.id      atau heslab.uper (at) gmail.com</dd>
+
+  </dl>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="../../rainfall/index.html">Rainfall Monitoring</a></li>
+          <li><a href="../../climate/index.html">Climate Outlook</a></li>
+          <li><a href="../../fews/index.html">FEWS</a></li>
+          <li><a href="../../streamflow/index.html">Streamflow Forecast</a></li>
+          <li><a href="../../drought/index.html">Drought Risk</a></li>
+          <li><a href="../../historis/index.html">Historis Debit dan Banjir</a></li>
+          <li><a href="../../tentang/index.html">Tentang portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sumber data</h4>
+        <ul>
+          <li><a href="../../status/index.html">Status data</a></li>
+          <li><a href="https://sharaku.eorc.jaxa.jp/GSMaP/" target="_blank" rel="noopener">JAXA Global Rainfall Watch (GSMaP) ↗</a></li>
+          <li>Badan Informasi Geospasial —
+            <a href="https://tanahair.indonesia.go.id/portal-web/" target="_blank" rel="noopener">Ina-Geoportal ↗</a>, DEMNAS</li>
+          <li><a href="https://livingatlas.arcgis.com/landcoverexplorer/" target="_blank" rel="noopener">Esri Sentinel-2 Land Cover Explorer ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Laboratorium</h4>
+        <ul>
+          <li>Hydro-Environmental System Lab</li>
+          <li>Program Studi Teknik Sipil, Universitas Pertamina</li>
+          <li>nurul.fj (at) universitaspertamina.ac.id</li>
+          <li>heslab.uper (at) gmail.com</li>
+          <li><a href="https://www.heslab-uper.com" target="_blank" rel="noopener">Website laboratorium ↗</a></li>
+          <li><a href="https://heslab-uper.com/tentang/" target="_blank" rel="noopener">Tentang ↗</a></li>
+          <li><a href="https://heslab-uper.com/kontak/" target="_blank" rel="noopener">Kontak ↗</a></li>
+          <li><a href="https://heslab-uper.com/kebijakan-privasi/" target="_blank" rel="noopener">Kebijakan Privasi ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot__legal" style="margin-bottom:.25rem;letter-spacing:.06em">
+      <span style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;font-size:.85em">
+        Berilmu · Bermanfaat · Berdampak</span>
+    </p>
+    <p class="foot__legal">
+      Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
+      resmi tetap mengacu pada BMKG dan instansi berwenang.
+      Halaman dibangun 06-12-2026 21:17 WIB · © 2026 Hydro-Environmental System Lab.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* Menu lipat di ponsel (pemilik 2026-11-19). */
+(function () {
+  var head = document.querySelector('.masthead');
+  var tombol = document.querySelector('.nav-tombol');
+  if (!head || !tombol) return;
+  head.classList.add('nav-lipat');
+  tombol.hidden = false;
+  tombol.addEventListener('click', function () {
+    var buka = head.classList.toggle('terbuka');
+    tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    tombol.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
+    tombol.textContent = buka ? '✕' : '☰';
+  });
+})();
+</script>
+<script>
+/* Kotak cari nama wilayah sungai (v1.60): menyaring baris tabel; judul pulau tanpa baris tersisa ikut
+   disembunyikan. Diterapkan lagi bila skrip halaman mengganti isi tabel (fews_map.js, streamflow_map.js). */
+(function () {
+  [].forEach.call(document.querySelectorAll('.tabel-cari'), function (inp) {
+    var t = document.getElementById(inp.getAttribute('data-tabel'));
+    if (!t || !t.tBodies[0]) return;
+    var tb = t.tBodies[0];
+    function saring() {
+      var q = inp.value.trim().toLowerCase(), head = null, ada = false;
+      function tutup() { if (head) head.hidden = !!q && !ada; }
+      [].forEach.call(tb.rows, function (r) {
+        if (r.classList.contains('ws-island')) { tutup(); head = r; ada = false; return; }
+        var cocok = !q || r.textContent.toLowerCase().indexOf(q) >= 0;
+        r.hidden = !cocok;
+        if (cocok) ada = true;
+      });
+      tutup();
+    }
+    inp.addEventListener('input', saring);
+    if (window.MutationObserver) new MutationObserver(saring).observe(tb, { childList: true });
+  });
+})();
+</script>
+<script id="payload" type="application/json">{"kind":"climate-outlook","init_label":"Des 2026","leads":[{"lead":1,"valid":"2026-12","label":"Des 2026"},{"lead":2,"valid":"2027-01","label":"Jan 2027"},{"lead":3,"valid":"2027-02","label":"Feb 2027"},{"lead":4,"valid":"2027-03","label":"Mar 2027"},{"lead":5,"valid":"2027-04","label":"Apr 2027"},{"lead":6,"valid":"2027-05","label":"Mei 2027"}],"thresholds":{"el_nino":0.5,"la_nina":-0.5,"iod_positive":0.4,"iod_negative":-0.4},"nino34":{"mean":[3.283,3.415,3.142,2.609,2.091,1.676],"p10":[3.22,3.322,2.994,2.364,1.804,1.539],"p90":[3.338,3.519,3.317,2.846,2.35,1.886],"raw":[3.882,4.055,3.816,3.311,3.059,2.921],"members":[[3.268,3.334,3.141,2.846,2.362,1.759],[3.332,3.492,3.129,2.621,2.119,1.677],[3.304,3.345,3.059,2.342,1.939,1.811],[3.294,3.484,3.259,2.881,2.357,1.968],[3.28,3.455,3.196,2.862,2.281,1.886],[3.287,3.394,3.227,2.766,2.258,1.301],[3.304,3.477,3.078,2.503,1.91,1.64],[3.25,3.233,3.034,2.425,1.798,1.405],[3.285,3.358,3.092,2.725,2.35,2.127],[3.276,3.456,3.222,2.945,2.284,1.825],[3.274,3.501,3.358,2.849,2.328,1.681],[3.277,3.246,2.947,2.319,1.979,1.7],[3.252,3.321,3.16,2.62,2.171,1.755],[3.206,3.369,3.101,2.808,2.388,1.934],[3.29,3.48,3.079,2.455,1.923,1.621],[3.268,3.479,3.341,2.738,2.269,1.73],[3.311,3.565,3.327,2.751,2.012,1.59],[3.22,3.348,3.155,2.422,1.674,1.415],[3.281,3.401,3.162,2.552,2.074,1.615],[3.215,3.453,3.328,2.796,2.349,1.902],[3.328,3.355,3.227,2.821,2.323,1.646],[3.268,3.397,3.326,2.775,2.35,2.096],[3.333,3.365,3.201,2.775,1.818,1.539],[3.272,3.482,3.243,2.628,2.073,1.724],[3.338,3.356,2.665,2.144,1.841,1.648],[3.344,3.519,3.317,2.713,2.157,1.644],[3.29,3.54,3.218,2.627,2.094,1.547],[3.205,3.398,3.035,2.505,2.093,1.665],[3.304,3.478,3.278,2.433,1.739,1.566],[3.29,3.399,3.229,2.671,1.917,1.584],[3.244,3.322,3.157,2.716,2.164,1.758],[3.309,3.354,2.968,2.803,2.315,1.555],[3.338,3.409,3.101,2.437,1.922,1.688],[3.271,3.428,3.143,2.473,1.804,1.649],[3.343,3.545,3.236,2.74,2.354,1.73],[3.256,3.23,2.961,2.498,1.93,1.559],[3.33,3.418,2.843,2.294,1.803,1.651],[3.316,3.532,3.205,2.402,2.062,1.445],[3.299,3.461,3.126,2.364,2.093,1.692],[3.246,3.399,3.232,2.448,1.655,1.585],[3.296,3.392,3.097,2.441,2.056,1.763],[3.351,3.46,3.13,2.899,2.282,1.855],[3.209,3.293,3.033,2.672,2.058,1.571],[3.196,3.475,3.182,2.675,2.287,1.776],[3.309,3.558,2.995,2.322,1.941,1.561],[3.254,3.362,3.209,2.588,2.151,1.657],[3.343,3.438,3.223,2.697,2.165,1.553],[3.265,3.412,3.107,2.467,2.035,1.759],[3.242,3.329,2.994,2.526,2.208,1.671],[3.301,3.408,3.017,2.512,1.876,1.407],[3.286,3.439,3.144,2.777,2.261,1.57]]},"dmi":{"mean":[0.105,0.029,-0.055,-0.22,-0.166,0.165],"p10":[0.024,-0.117,-0.147,-0.343,-0.606,-0.057],"p90":[0.209,0.166,0.057,-0.059,0.253,0.424],"raw":[0.188,0.071,-0.213,-0.428,-0.14,0.326],"members":[[0.065,0.041,-0.09,-0.097,0.025,0.214],[0.058,0.011,-0.095,-0.31,-0.5,0.0],[0.078,0.08,0.008,-0.21,-0.123,0.014],[0.104,0.004,-0.076,-0.304,-0.026,0.043],[0.089,0.078,-0.09,-0.228,-0.368,0.043],[0.023,-0.118,-0.098,-0.312,-0.576,0.189],[0.041,0.006,-0.072,-0.207,0.002,0.263],[0.095,0.012,0.004,-0.174,0.007,0.064],[0.082,0.043,-0.094,-0.336,-0.695,-0.025],[0.151,-0.081,-0.062,-0.257,-0.209,0.205],[0.011,-0.051,-0.098,-0.302,-0.101,0.346],[0.156,0.13,0.071,-0.129,-0.08,-0.263],[0.107,0.023,-0.174,-0.306,-0.228,0.139],[0.079,-0.055,-0.073,-0.055,-0.256,0.212],[0.218,0.1,-0.084,-0.289,-0.375,0.228],[0.106,0.106,-0.108,-0.454,-0.426,0.008],[0.209,0.087,-0.052,-0.229,-0.686,0.128],[0.163,0.229,0.057,-0.146,0.254,0.536],[-0.061,-0.162,-0.093,-0.336,-0.1,0.501],[0.097,0.166,0.085,-0.059,0.077,0.409],[0.082,0.081,0.048,-0.12,-0.606,0.01],[0.054,0.079,0.043,-0.282,-0.242,0.089],[0.086,-0.024,-0.08,-0.26,0.323,0.288],[0.097,0.092,-0.047,-0.266,-0.359,0.055],[0.129,-0.011,0.026,-0.071,0.168,-0.057],[0.066,0.033,-0.092,-0.362,-0.385,0.194],[0.139,-0.013,-0.023,-0.111,-0.119,-0.033],[0.078,-0.028,-0.085,-0.266,-0.314,-0.004],[0.284,0.249,0.021,-0.054,0.464,0.761],[0.13,-0.066,-0.144,-0.042,0.29,0.226],[0.129,-0.117,-0.125,-0.199,0.055,0.213],[0.149,0.04,-0.154,-0.343,-0.006,0.777],[0.102,0.183,-0.008,-0.182,0.253,0.351],[0.086,0.181,-0.038,-0.121,0.252,0.158],[0.262,0.109,-0.082,-0.14,-0.023,0.424],[0.084,-0.062,-0.158,-0.347,-0.545,-0.094],[0.233,0.118,0.015,0.058,-0.054,-0.033],[-0.022,0.057,0.11,-0.183,0.166,0.456],[0.105,0.075,-0.075,-0.251,0.049,0.274],[0.067,-0.13,-0.104,-0.245,-0.174,-0.085],[0.168,-0.026,-0.105,-0.132,0.258,0.168],[0.186,0.215,0.061,-0.149,-0.211,0.211],[-0.046,0.029,-0.03,-0.239,-0.135,0.055],[0.057,0.128,-0.026,-0.262,-0.609,-0.076],[0.211,0.006,-0.172,-0.429,-0.627,0.248],[0.082,-0.047,0.064,-0.214,-0.426,0.226],[0.024,-0.155,-0.175,-0.464,-0.906,-0.077],[0.159,-0.026,-0.147,-0.234,-0.043,0.19],[0.029,0.023,-0.014,-0.032,-0.052,0.114],[0.153,-0.129,-0.106,-0.266,-0.18,0.107],[0.142,-0.053,-0.066,-0.268,-0.33,0.051]]},"enso":{"la_nina":[0.0,0.0,0.0,0.0,0.0,0.0],"neutral":[0.0,0.0,0.0,0.0,0.0,0.0],"el_nino":[1.0,1.0,1.0,1.0,1.0,1.0]},"iod":{"negative":[0.0,0.0,0.0,0.059,0.216,0.0],"neutral":[1.0,1.0,1.0,0.941,0.765,0.863],"positive":[0.0,0.0,0.0,0.0,0.02,0.137]},"observed":{"valid":["2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"label":["Jun 2026","Jul 2026","Agu 2026","Sep 2026","Okt 2026","Nov 2026"],"oni":[1.39,1.8,2.16,2.51,2.73,null],"dmi":[null,null,null,null,null,null]},"map":{"lat":[9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,8.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,7.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,6.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-2.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-3.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-4.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-5.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-6.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-7.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-8.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-9.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-10.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-11.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-12.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-13.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5,-14.5],"lon":[90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5,90.5,91.5,92.5,93.5,94.5,95.5,96.5,97.5,98.5,99.5,100.5,101.5,102.5,103.5,104.5,105.5,106.5,107.5,108.5,109.5,110.5,111.5,112.5,113.5,114.5,115.5,116.5,117.5,118.5,119.5,120.5,121.5,122.5,123.5,124.5,125.5,126.5,127.5,128.5,129.5,130.5,131.5,132.5,133.5,134.5,135.5,136.5,137.5,138.5,139.5,140.5,141.5,142.5,143.5,144.5],"bounds":{"north":10,"west":90,"south":-15,"east":145},"urls":["https://data.heslab-uper.com/portal/assets/data/climate/202612/map_2026-12.json","https://data.heslab-uper.com/portal/assets/data/climate/202612/map_2027-01.json","https://data.heslab-uper.com/portal/assets/data/climate/202612/map_2027-02.json","https://data.heslab-uper.com/portal/assets/data/climate/202612/map_2027-03.json","https://data.heslab-uper.com/portal/assets/data/climate/202612/map_2027-04.json","https://data.heslab-uper.com/portal/assets/data/climate/202612/map_2027-05.json"],"layers":[{"k":"sst_anom","label":"Anomali SST","unit":"°C","classes":[{"min":null,"max":-2,"color":"#053061","legend":"< −2 °C"},{"min":-2,"max":-1.5,"color":"#2166AC","legend":"−2 s.d. −1,5 °C"},{"min":-1.5,"max":-1,"color":"#4393C3","legend":"−1,5 s.d. −1 °C"},{"min":-1,"max":-0.5,"color":"#92C5DE","legend":"−1 s.d. −0,5 °C"},{"min":-0.5,"max":-0.25,"color":"#D1E5F0","legend":"−0,5 s.d. −0,25 °C"},{"min":-0.25,"max":0.25,"color":"#F7F7F7","legend":"−0,25 s.d. 0,25 °C"},{"min":0.25,"max":0.5,"color":"#FDDBC7","legend":"0,25 s.d. 0,5 °C"},{"min":0.5,"max":1,"color":"#F4A582","legend":"0,5 s.d. 1 °C"},{"min":1,"max":1.5,"color":"#D6604D","legend":"1 s.d. 1,5 °C"},{"min":1.5,"max":2,"color":"#B2182B","legend":"1,5 s.d. 2 °C"},{"min":2,"max":null,"color":"#67001F","legend":"≥ 2 °C"}]}],"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"height":{"min":280,"max":720},"opacity":0.82},"rain":{"url":"https://data.heslab-uper.com/portal/assets/data/climate/202612/rain_regions.json","geojson_url":"../../assets/geo/kabupaten.geojson","featureidkey":"properties.kab_id","classes":[{"min":null,"max":-0.7,"color":"#8C4A12","legend":"Bawah normal ≥ 70%"},{"min":-0.7,"max":-0.6,"color":"#B8661D","legend":"Bawah normal 60–70%"},{"min":-0.6,"max":-0.5,"color":"#D9822B","legend":"Bawah normal 50–60%"},{"min":-0.5,"max":-0.4,"color":"#EFC08F","legend":"Bawah normal 40–50%"},{"min":-0.4,"max":0.4,"color":"#E3E7E9","legend":"Normal, atau peluang terbesar < 40%"},{"min":0.4,"max":0.5,"color":"#9CC3E3","legend":"Atas normal 40–50%"},{"min":0.5,"max":0.6,"color":"#2B7BB9","legend":"Atas normal 50–60%"},{"min":0.6,"max":0.7,"color":"#1D5F91","legend":"Atas normal 60–70%"},{"min":0.7,"max":null,"color":"#103E62","legend":"Atas normal ≥ 70%"}],"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5},"height":{"min":280,"max":720}},"history":{"url":"https://data.heslab-uper.com/portal/assets/data/climate/202612/observed_history.json","months":["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"]}}</script>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js" integrity="sha384-7TVmlZWH60iKX5Uk7lSvQhjtcgw2tkFjuwLcXoRSR4zXTyWFJRm9aPAguMh7CIra" crossorigin="anonymous" charset="utf-8"></script>
+<script>/* ==========================================================================
+   Utilitas bersama HESLab Portal.
+   Semua berkas JS di-inline oleh rendering.py; tidak ada modul ES eksternal.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  var H = {};
+
+  /* Ambil payload data yang ditanam di HTML sebagai <script type="application/json">. */
+  H.payload = function (elementId) {
+    var el = document.getElementById(elementId || "payload");
+    if (!el) throw new Error("Payload '" + elementId + "' tidak ditemukan.");
+    return JSON.parse(el.textContent);
+  };
+
+  /* Escape teks sebelum disisipkan lewat innerHTML. */
+  H.esc = function (s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  /* Format angka dengan konvensi Indonesia: koma desimal, titik ribuan. */
+  H.num = function (v, dec) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    return Number(v).toLocaleString("id-ID", {
+      minimumFractionDigits: dec === undefined ? 1 : dec,
+      maximumFractionDigits: dec === undefined ? 1 : dec
+    });
+  };
+
+  /* Cari kelas intensitas untuk sebuah nilai. Kelas terakhir bersifat terbuka. */
+  H.classify = function (classes, v) {
+    if (v === null || v === undefined || isNaN(v)) return null;
+    for (var i = 0; i < classes.length; i++) {
+      var c = classes[i];
+      if (v >= c.min && (c.max === null || v < c.max)) return c;
+    }
+    return classes[classes.length - 1];
+  };
+
+  H.colorOf = function (classes, v) {
+    var c = H.classify(classes, v);
+    return c ? c.color : "#ffffff";
+  };
+
+  H.labelOf = function (classes, v) {
+    var c = H.classify(classes, v);
+    return c ? c.label : "Tidak tersedia";
+  };
+
+  /* Batas atas skala warna: sedikit di atas ambang kelas terakhir. */
+  H.zmax = function (classes) {
+    var last = classes[classes.length - 1];
+    return last.max !== null ? last.max : last.min * 1.5;
+  };
+
+  /*
+   * Colorscale diskret untuk Plotly.
+   * Plotly hanya menerima skala kontinu 0..1, jadi setiap kelas ditulis sebagai
+   * dua titik henti dengan warna sama agar transisinya bertingkat, bukan gradual.
+   */
+  H.discreteColorscale = function (classes) {
+    var zmax = H.zmax(classes);
+    var scale = [];
+    classes.forEach(function (c, i) {
+      var lo = c.min / zmax;
+      var hi = (c.max === null ? zmax : Math.min(c.max, zmax)) / zmax;
+      scale.push([Math.max(0, Math.min(1, lo)), c.color]);
+      scale.push([Math.max(0, Math.min(1, hi)), c.color]);
+      if (i === classes.length - 1) scale[scale.length - 1][0] = 1;
+    });
+    return scale;
+  };
+
+  /* Legenda HTML dari daftar kelas, ditutup entri "tidak ada data". */
+  H.renderLegend = function (container, classes, unit, nodata) {
+    if (!container) return;
+    var html = classes.map(function (c) {
+      // c.legend (opsional) menggantikan teks rentang otomatis, mis. kelas
+      // sifat hujan yang batasnya [31, 51) tetapi ditulis "31–50%".
+      if (c.legend) {
+        return '<li><i style="background:' + c.color + '"></i><span>' + c.legend + "</span></li>";
+      }
+      // Desimal secukupnya: 5 -> "5", 0,5 -> "0,5", 0,02 -> "0,02".
+      var dec = function (x) { return x % 1 === 0 ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2); };
+      var range = c.max === null
+        ? "≥ " + H.num(c.min, dec(c.min))
+        : H.num(c.min, dec(c.min)) + "–" + H.num(c.max, dec(c.max));
+      return '<li><i style="background:' + c.color + '"></i>' +
+             '<span>' + range + " " + unit + "</span></li>";
+    }).join("");
+
+    // Wilayah tanpa data harus punya kunci warnanya sendiri. Tanpa ini,
+    // pembaca akan menyimpulkan abu-abu berarti "tidak hujan".
+    //
+    // Contoh warnanya dibuat setransparan tampilan di peta, dengan latar
+    // seterang basemap. Legenda yang menampilkan abu-abu pekat sementara
+    // petanya tembus pandang akan membuat pembaca mencari warna yang salah.
+    if (nodata) {
+      var op = nodata.opacity === undefined ? 1 : nodata.opacity;
+      html += '<li style="margin-left:.5rem">' +
+              '<i style="background:#F2F2F2;position:relative;overflow:hidden">' +
+                '<span style="position:absolute;inset:0;background:' + nodata.color +
+                ';opacity:' + op + '"></span>' +
+              '</i><span>' + nodata.label + "</span></li>";
+    }
+    container.innerHTML = html;
+  };
+
+  /* Daftar wilayah yang nilainya tidak tersedia pada satu langkah waktu. */
+  H.missingIds = function (ids, values) {
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var v = values[i];
+      if (v === null || v === undefined || isNaN(v)) out.push(ids[i]);
+    }
+    return out;
+  };
+
+  /*
+   * Lapisan terpisah untuk wilayah tanpa data.
+   *
+   * Plotly tidak dapat mewarnai nilai z yang null — poligonnya dibiarkan
+   * transparan sehingga menyerupai basemap dan tak terbedakan dari wilayah
+   * yang benar-benar tidak hujan. Karena itu wilayah tanpa data digambar
+   * sebagai trace kedua dengan satu warna tetap.
+   *
+   * Tingkat transparansinya diatur lewat config.NODATA.opacity. Garis tepi
+   * sengaja diberi warna sendiri: ketika isian dibuat tembus pandang, garis
+   * tepilah yang menjaga poligon tetap terbaca sebagai wilayah, bukan sebagai
+   * lubang pada peta.
+   */
+  H.nodataTrace = function (geo, featureidkey, ids, nodata) {
+    return {
+      type: "choroplethmapbox",
+      geojson: geo,
+      featureidkey: featureidkey,
+      locations: ids,
+      z: ids.map(function () { return 0; }),
+      colorscale: [[0, nodata.color], [1, nodata.color]],
+      zmin: 0,
+      zmax: 1,
+      opacity: nodata.opacity === undefined ? 1 : nodata.opacity,
+      showscale: false,
+      hoverinfo: "text",
+      text: ids.map(function () { return nodata.label; }),
+      marker: {
+        line: {
+          width: nodata.line_width === undefined ? 0.6 : nodata.line_width,
+          color: nodata.line_color || "rgba(255,255,255,0.65)"
+        }
+      }
+    };
+  };
+
+  /*
+   * Ambil dan simpan cache satu URL JSON. Dipakai untuk geometri kabupaten
+   * maupun untuk data dasarian per provinsi yang diambil sesuai permintaan —
+   * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
+   */
+  var jsonCache = {};
+  H.fetchJSON = function (url) {
+    if (!jsonCache[url]) {
+      jsonCache[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("Gagal memuat " + url + " (" + r.status + ")");
+        return r.json();
+      }).catch(function (err) {
+        delete jsonCache[url];     // gangguan sesaat tidak boleh menetap sampai muat ulang
+        throw err;
+      });
+    }
+    return jsonCache[url];
+  };
+
+  /* Muat GeoJSON sekali, lalu simpan di cache promise. */
+  H.loadGeoJSON = function (url) {
+    return H.fetchJSON(url);
+  };
+
+  /* Tampilkan pesan galat di dalam wadah plot, bukan hanya di konsol. */
+  H.fail = function (container, message, hint) {
+    container.innerHTML =
+      '<div class="awaiting"><h3>Peta tidak dapat ditampilkan</h3>' +
+      '<p>' + message + '</p>' +
+      (hint ? '<p><code>' + hint + '</code></p>' : '') + '</div>';
+  };
+
+  H.reducedMotion = function () {
+    return global.matchMedia &&
+           global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+
+  /* Layar sempit (ponsel); batas sama dengan @media (max-width: 560px) di portal.css.
+     Dibaca saat grafik digambar (pemilik 2026-11-29, M1). */
+  H.NARROW_PX = 560;
+  H.narrow = function () {
+    return !!(global.matchMedia && global.matchMedia("(max-width: " + H.NARROW_PX + "px)").matches);
+  };
+
+  /* Tanda sumbu-x deret dasarian (36 per tahun): satu per bulan pada dasarian I,
+     di ponsel satu per dua bulan agar label tidak bertumpuk (M1). Label lengkap
+     "Jan I/II/III" tetap tampil saat grafik disentuh/kursor diarahkan. */
+  H.monthTicks = function (labels) {
+    var step = H.narrow() ? 6 : 3;
+    var vals = labels.filter(function (_, i) { return i % step === 0; });
+    return { tickmode: "array", tickvals: vals,
+             ticktext: vals.map(function (l) { return l.split(" ")[0]; }) };
+  };
+
+  /* Konfigurasi Plotly yang seragam di seluruh portal.
+     kind "chart" = grafik bersumbu: di ponsel bilah alat disembunyikan karena di layar
+     sentuh selalu tampil dan menutupi judul/plot (M1); ketuk dua kali tetap
+     mengembalikan tampilan. Peta (kind kosong) tetap berbilah alat: tombol +/- adalah
+     cara zoom-nya. */
+  H.plotConfig = function (filename, kind) {
+    return {
+      displaylogo: false,
+      displayModeBar: kind === "chart" && H.narrow() ? false : "hover",
+      responsive: true,
+      // Roda mouse menggulir halaman, bukan memperbesar peta/grafik; zoom
+      // tetap tersedia lewat tombol +/- di bilah alat.
+      scrollZoom: false,
+      toImageButtonOptions: { format: "png", filename: filename, scale: 2 },
+      modeBarButtonsToRemove: ["lasso2d", "select2d", "toggleSpikelines"]
+    };
+  };
+
+  H.mapLayout = function (map, bounds) {
+    var layout = {
+      mapbox: {
+        style: map.style,
+        center: { lat: map.center.lat, lon: map.center.lon },
+        zoom: map.zoom,
+        /* Lapisan basemap raster (Esri Light Gray Canvas). Bila kosong,
+           mapbox memakai gaya bawaan saja — peta tetap tampil. */
+        layers: map.layers || []
+      },
+      margin: { r: 0, t: 0, l: 0, b: 0 },
+      paper_bgcolor: "rgba(0,0,0,0)",
+      font: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" },
+      dragmode: "pan"
+    };
+
+    /* Batasi geseran peta agar tidak keluar dari cakupan data. Bila versi
+       plotly.js yang dipakai belum mengenal properti ini, ia diabaikan
+       tanpa menimbulkan galat. */
+    if (bounds) {
+      layout.mapbox.bounds = {
+        west: bounds.west, east: bounds.east,
+        south: bounds.south, north: bounds.north
+      };
+    }
+    return layout;
+  };
+
+  /*
+   * Hitung tingkat zoom terkecil yang masih menampilkan seluruh cakupan data.
+   *
+   * Web Mercator: pada zoom z, lebar dunia = 512 * 2^z piksel. Zoom yang pas
+   * mengisi lebar wadah dihitung dari perbandingan rentang bujur terhadap
+   * 360 derajat; hal serupa untuk lintang, memakai proyeksi Mercator.
+   *
+   * Diambil nilai TERKECIL dari keduanya, karena itulah zoom saat seluruh
+   * data baru muat di layar. Zoom di bawahnya akan menampilkan wilayah di
+   * luar cakupan data — persis yang ingin dicegah.
+   */
+  function mercatorY(lat) {
+    var r = lat * Math.PI / 180;
+    return Math.log(Math.tan(Math.PI / 4 + r / 2));
+  }
+
+  /*
+   * Perluas kotak pembatas ke utara-selatan agar rasio-nya sama dengan wadah.
+   *
+   * mapbox.bounds tidak mengizinkan tampilan keluar dari kotak. Kotak
+   * Indonesia jauh lebih lebar daripada tingginya; pada wadah yang relatif
+   * lebih tinggi, zoom terkecil yang diizinkan ditentukan oleh TINGGI kotak,
+   * sehingga ujung barat (Aceh) dan timur (Papua) terpotong. Dengan menambah
+   * lintang di atas dan bawah sampai rasionya pas, lebar kotaklah yang
+   * menentukan, dan seluruh Indonesia selalu terlihat.
+   */
+  function mercatorLat(y) {
+    return (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
+  }
+
+  H.fitBounds = function (el, bounds) {
+    var lebar = el.clientWidth || 800;
+    var tinggi = el.clientHeight || 460;
+    var spanX = Math.abs(bounds.east - bounds.west) * Math.PI / 180;
+    var yN = mercatorY(bounds.north), yS = mercatorY(bounds.south);
+    var perlu = spanX * tinggi / lebar;
+    if (perlu <= yN - yS) return bounds;
+    var tambah = (perlu - (yN - yS)) / 2;
+    return {
+      west: bounds.west, east: bounds.east,
+      north: Math.min(85, mercatorLat(yN + tambah)),
+      south: Math.max(-85, mercatorLat(yS - tambah))
+    };
+  };
+
+  H.zoomMinimum = function (el, bounds) {
+    var lebar = el.clientWidth || 800;
+    var tinggi = el.clientHeight || 460;
+
+    var spanLon = Math.abs(bounds.east - bounds.west);
+    var zLebar = Math.log2(lebar * 360 / (512 * spanLon));
+
+    var spanY = Math.abs(mercatorY(bounds.north) - mercatorY(bounds.south));
+    var zTinggi = Math.log2(tinggi * (2 * Math.PI) / (512 * spanY));
+
+    return Math.min(zLebar, zTinggi);
+  };
+
+  /*
+   * Kunci zoom agar tidak bisa diperkecil melampaui cakupan data.
+   *
+   * plotly.js tidak menyediakan pengaturan zoom minimum, sehingga dipakai
+   * pendekatan koreksi: setiap kali peta selesai digeser atau di-zoom,
+   * nilai zoom diperiksa dan dikembalikan bila terlalu kecil.
+   *
+   * `sedangKoreksi` mencegah relayout korektif memicu dirinya sendiri.
+   * Batas dihitung ulang saat ukuran jendela berubah, karena zoom minimum
+   * bergantung pada lebar wadah peta.
+   */
+  H.kunciZoomKeBatas = function (el, bounds) {
+    var minZoom = H.zoomMinimum(el, bounds);
+    var sedangKoreksi = false;
+
+    function koreksi(ev) {
+      if (sedangKoreksi) return;
+      var z = ev && ev["mapbox.zoom"];
+      if (typeof z !== "number" || z >= minZoom - 1e-3) return;
+      sedangKoreksi = true;
+      Plotly.relayout(el, { "mapbox.zoom": minZoom }).then(function () {
+        sedangKoreksi = false;
+      });
+    }
+
+    el.on("plotly_relayout", koreksi);
+
+    /*
+     * Hitung ulang batas zoom karena ukuran wadah berubah.
+     *
+     * Dipanggil dari event resize jendela DAN dari luar (masuk/keluar layar
+     * penuh). Layar penuh tidak selalu memicu resize jendela, dan kalaupun
+     * memicu, ukuran wadahnya belum tentu sudah final saat event itu menyala.
+     */
+    function hitungUlang() {
+      minZoom = H.zoomMinimum(el, bounds);
+      var kini = el._fullLayout && el._fullLayout.mapbox && el._fullLayout.mapbox.zoom;
+      if (typeof kini === "number" && kini < minZoom) {
+        Plotly.relayout(el, { "mapbox.zoom": minZoom });
+      }
+      return minZoom;
+    }
+
+    global.addEventListener("resize", hitungUlang);
+
+    /* Mengembalikan objek, bukan angka: pemanggil butuh nilai awal untuk
+       menyetel tampilan pertama, dan butuh cara memaksa hitung ulang. */
+    return { awal: minZoom, refresh: hitungUlang };
+  };
+
+  /* ------------------------------------------------------------ layar penuh --
+
+     Layar penuh dipasang pada WADAH, bukan pada elemen petanya. Kalau hanya
+     elemen peta yang dijadikan layar penuh, tombol putar, penggeser waktu,
+     dan legenda ikut hilang dari layar.
+
+     Peramban yang tidak mendukung Fullscreen API untuk elemen sembarang
+     (antara lain Safari di iPhone) tidak diberi jalur khusus: tombolnya
+     disembunyikan, bukan dibiarkan gagal saat diklik.
+  */
+
+  function elemenFullscreen() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  H.fullscreenDidukung = function (el) {
+    return !!(el && (el.requestFullscreen || el.webkitRequestFullscreen));
+  };
+
+  /*
+   * Pasang tombol layar penuh pada sebuah wadah.
+   *
+   *   opts.wadah   elemen yang dijadikan layar penuh
+   *   opts.tombol  tombol pemicu
+   *   opts.kelas   kelas CSS yang dipasang pada wadah selama layar penuh
+   *                (bawaan "is-fullscreen"); dipakai agar CSS tidak perlu
+   *                bergantung pada pseudo-class :fullscreen yang penulisan
+   *                berprefiksnya berbeda antar peramban
+   *   opts.label   { masuk, keluar } teks tombol pada kedua keadaan
+   *   opts.onUbah  dipanggil dengan (aktif: boolean) SETELAH ukuran wadah
+   *                stabil — tempat memanggil ulang penyesuaian ukuran plot
+   */
+  H.pasangFullscreen = function (opts) {
+    var wadah = opts.wadah;
+    var tombol = opts.tombol;
+    var kelas = opts.kelas || "is-fullscreen";
+    var label = opts.label || { masuk: "\u2921 Layar penuh", keluar: "\u2922 Keluar" };
+    if (!wadah || !tombol) return;
+
+    if (!H.fullscreenDidukung(wadah)) { tombol.hidden = true; return; }
+
+    tombol.addEventListener("click", function () {
+      var janji;
+      if (elemenFullscreen() === wadah) {
+        janji = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        janji = (wadah.requestFullscreen || wadah.webkitRequestFullscreen).call(wadah);
+      }
+      /* Permintaan layar penuh dapat ditolak peramban (mis. kebijakan izin).
+         Penolakan diabaikan diam-diam: halaman tetap berfungsi seperti biasa. */
+      if (janji && janji.catch) janji.catch(function () {});
+    });
+
+    function berubah() {
+      var aktif = elemenFullscreen() === wadah;
+      if (aktif) wadah.classList.add(kelas); else wadah.classList.remove(kelas);
+      tombol.setAttribute("aria-pressed", aktif ? "true" : "false");
+      tombol.textContent = aktif ? label.keluar : label.masuk;
+
+      /* Dua rangka tunda: ukuran wadah baru final setelah peramban selesai
+         menata ulang, bukan pada saat fullscreenchange menyala. */
+      global.requestAnimationFrame(function () {
+        global.requestAnimationFrame(function () {
+          if (opts.onUbah) opts.onUbah(aktif);
+        });
+      });
+    }
+
+    /* Tombol Esc keluar dari layar penuh tanpa melewati tombol di atas;
+       event inilah satu-satunya penanda keadaan yang dapat dipercaya. */
+    document.addEventListener("fullscreenchange", berubah);
+    document.addEventListener("webkitfullscreenchange", berubah);
+  };
+
+  /* Baris tabel Wilayah sungai per pulau (pemilik 2026-10-31), sama dengan sitemap.island_groups di builder:
+     urut `islands`, urutan baris di dalam pulau dipertahankan. Pulau tanpa WS tidak diberi baris; namanya
+     disebut sekali di bawah tabel (templat, pemilik 2026-11-28, I1). */
+  H.islandRows = function (basins, islands, cols, rowHtml) {
+    return islands.map(function (name) {
+      var rows = basins.filter(function (b) { return b.island === name; });
+      if (!rows.length) return "";
+      return '<tr class="ws-island"><th colspan="' + cols + '" scope="colgroup">' + H.esc(name) + "</th></tr>" +
+        rows.map(rowHtml).join("");
+    }).join("");
+  };
+
+  /* Tautan "Peta sungai" kecil di bawah nama WS; hanya tampil di ponsel, saat kolom Peta sungai disembunyikan
+     (portal.css .ws-peta, pemilik 2026-11-28, I1). Sama dengan templat fews.html.j2 / streamflow.html.j2. */
+  H.wsMapLink = function (url) {
+    return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
+  };
+
+  global.HES = H;
+})(window);
+
+/* ==========================================================================
+   Climate Outlook: plume Niño3.4/DMI, peluang kelas, tabel, dan peta SEAS5.
+   Payload: heslab/builders/climate_outlook.py. Kelas peta: config.py 9e.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var P = HES.payload("payload");
+  var GRID = "#ECEAE6";
+  var FONT = { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" };
+
+  /* Indeks dan kelasnya. Warna sama dengan plume.png buletin. */
+  var IDX = {
+    nino34: { name: "Niño3.4", obsKey: "oni", obsName: "ONI teramati", probKey: "enso",
+              lo: P.thresholds.la_nina, hi: P.thresholds.el_nino,
+              loName: "La Niña", hiName: "El Niño",
+              cls: [["la_nina", "La Niña", "#2C7BB6"], ["neutral", "Netral", "#9AA5AB"],
+                    ["el_nino", "El Niño", "#D8792B"]] },
+    dmi: { name: "DMI", obsKey: "dmi", obsName: "DMI teramati", probKey: "iod",
+           lo: P.thresholds.iod_negative, hi: P.thresholds.iod_positive,
+           loName: "IOD−", hiName: "IOD+",
+           cls: [["negative", "IOD−", "#2C7BB6"], ["neutral", "Netral", "#9AA5AB"],
+                 ["positive", "IOD+", "#D8792B"]] }
+  };
+
+  /* Bulan prakiraan yang sudah lewat menurut jam pengunjung: halaman bisa
+     dibuka lama setelah run terbit. */
+  var now = new Date();
+  var thisMonth = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2);
+  function isPast(valid) { return valid < thisMonth; }
+
+  var state = { index: "nino34", layer: P.map ? P.map.layers[0].k : null, lead: 0 };
+
+  function pct(v) { return v === null || v === undefined ? "–" : Math.round(v * 100) + "%"; }
+  function deg(v) { return v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + HES.num(v, 2); }
+
+  /* ------------------------------------------------------------- plume -- */
+  function renderPlume() {
+    var I = IDX[state.index], D = P[state.index];
+    var leadX = P.leads.map(function (l) { return l.valid; });
+    var obs = P.observed;
+    var allX = obs.valid.concat(leadX.filter(function (v) { return obs.valid.indexOf(v) < 0; }));
+    var label = {};
+    obs.valid.forEach(function (v, i) { label[v] = obs.label[i]; });
+    P.leads.forEach(function (l) { label[l.valid] = l.label; });
+
+    var traces = D.members.map(function (row, i) {
+      return { x: leadX, y: row, type: "scatter", mode: "lines", hoverinfo: "skip",
+               line: { color: "rgba(120,135,142,0.35)", width: 0.8 },
+               name: "Member (" + D.members.length + ")", legendgroup: "m", showlegend: i === 0 };
+    });
+    traces.push({ x: leadX, y: D.p10, type: "scatter", mode: "lines", line: { width: 0 },
+                  hoverinfo: "skip", showlegend: false });
+    traces.push({ x: leadX, y: D.p90, type: "scatter", mode: "lines", line: { width: 0 },
+                  fill: "tonexty", fillcolor: "rgba(44,123,182,0.18)", name: "P10–P90 member",
+                  hoverinfo: "skip" });
+    traces.push({ x: leadX, y: D.raw, type: "scatter", mode: "lines",
+                  line: { color: "#231F20", dash: "dot", width: 1.4 }, name: "Rerata SEAS5 (raw)",
+                  hovertemplate: "Raw %{y:.2f} °C<extra></extra>" });
+    traces.push({ x: leadX, y: D.mean, type: "scatter", mode: "lines+markers",
+                  line: { color: "#2C7BB6", width: 3 }, marker: { size: 7 },
+                  name: "Rerata ensemble (terkalibrasi)",
+                  customdata: D.p10.map(function (v, i) { return [v, D.p90[i]]; }),
+                  hovertemplate: "Rerata %{y:.2f} °C<br>P10–P90 %{customdata[0]:.2f} s.d. %{customdata[1]:.2f}<extra></extra>" });
+    traces.push({ x: obs.valid, y: obs[I.obsKey], type: "scatter", mode: "lines+markers",
+                  connectgaps: false, line: { color: "#231F20", width: 2.2 },
+                  marker: { symbol: "square", size: 7 }, name: I.obsName,
+                  hovertemplate: I.obsName + " %{y:.2f} °C<extra></extra>" });
+
+    var shapes = [
+      { type: "line", xref: "paper", x0: 0, x1: 1, y0: I.hi, y1: I.hi, line: { color: "#D8792B", dash: "dash", width: 1.2 } },
+      { type: "line", xref: "paper", x0: 0, x1: 1, y0: I.lo, y1: I.lo, line: { color: "#2C7BB6", dash: "dash", width: 1.2 } },
+      { type: "line", xref: "paper", x0: 0, x1: 1, y0: 0, y1: 0, line: { color: "#9AA5AB", width: 1 } }
+    ];
+    var past = leadX.filter(isPast);
+    if (past.length) {
+      shapes.push({ type: "rect", xref: "x", yref: "paper", x0: allX.indexOf(past[0]) - 0.5,
+                    x1: allX.indexOf(past[past.length - 1]) + 0.5, y0: 0, y1: 1,
+                    fillcolor: "rgba(154,165,171,0.15)", line: { width: 0 }, layer: "below" });
+    }
+    var ann = [
+      { xref: "paper", x: 1, y: I.hi, text: I.hiName + " ≥ " + deg(I.hi), showarrow: false,
+        xanchor: "right", yanchor: "bottom", font: { size: 11, color: "#B4531B" } },
+      { xref: "paper", x: 1, y: I.lo, text: I.loName + " ≤ " + deg(I.lo), showarrow: false,
+        xanchor: "right", yanchor: "top", font: { size: 11, color: "#2C7BB6" } }
+    ];
+    if (past.length) {
+      ann.push({ x: past[0], yref: "paper", y: 1, text: "sudah lewat", showarrow: false,
+                 xanchor: "left", yanchor: "top", font: { size: 10, color: "#73675A" } });
+    }
+
+    /* Label sumbu: desktop semua bulan "Mei<br>2026"; ponsel per dua bulan, tahun
+       hanya di label pertama dan Januari, agar tidak bertumpuk (pemilik 2026-11-29, M1). */
+    var narrow = HES.narrow();
+    var ticks = narrow ? allX.filter(function (_, i) { return i % 2 === 0; }) : allX;
+    function tickText(v, i) {
+      var parts = label[v].split(" ");
+      return !narrow || i === 0 || v.slice(5, 7) === "01" ? parts.join("<br>") : parts[0];
+    }
+
+    var el = document.getElementById("plot-co-plume");
+    Plotly.react(el, traces, {
+      margin: { t: 30, r: 10, b: 40, l: 55 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+      font: FONT, hovermode: "x unified", shapes: shapes, annotations: ann,
+      title: { text: I.name + ", anomali °C · run " + P.init_label, font: { size: 14 }, x: 0, xanchor: "left" },
+      xaxis: { type: "category", categoryorder: "array", categoryarray: allX,
+               tickvals: ticks, ticktext: ticks.map(tickText), tickangle: 0,
+               gridcolor: GRID },
+      yaxis: { title: { text: "°C" }, gridcolor: GRID, zeroline: false },
+      legend: { orientation: "h", y: -0.22, font: { size: 11 } }
+    }, HES.plotConfig("heslab_plume_" + state.index, "chart"));
+
+    var kosong = obs[I.obsKey].filter(function (v) { return v === null; }).length;
+    document.getElementById("co-plume-note").textContent =
+      "Garis hitam: pengamatan" + (kosong ? " (" + kosong + " bulan belum terbit)" : "") +
+      ". Nilai terkalibrasi = anomali SEAS5 yang disesuaikan ke skala " +
+      (state.index === "nino34" ? "ONI" : "DMI") + " teramati; rerata SEAS5 (raw) ditampilkan sebagai pembanding.";
+  }
+
+  /* ------------------------------------------------------ peluang kelas -- */
+  function renderProb() {
+    var I = IDX[state.index], pr = P[I.probKey];
+    var x = P.leads.map(function (l) { return l.label + (isPast(l.valid) ? "*" : ""); });
+    var traces = I.cls.map(function (c) {
+      var y = pr[c[0]].map(function (v) { return v === null ? null : Math.round(v * 100); });
+      return { x: x, y: y, type: "bar", name: c[1], marker: { color: c[2] },
+               text: y.map(function (v) { return v >= 10 ? v + "%" : ""; }), textposition: "inside",
+               insidetextanchor: "middle", hovertemplate: c[1] + " %{y}%<extra></extra>" };
+    });
+    Plotly.react(document.getElementById("plot-co-prob"), traces, {
+      barmode: "stack", margin: { t: 30, r: 10, b: 40, l: 55 }, font: FONT,
+      paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+      title: { text: "Peluang kelas per bulan (% member)", font: { size: 14 }, x: 0, xanchor: "left" },
+      // ponsel: label mendatar dua baris "Nov<br>2026" (M1); desktop seperti dulu
+      xaxis: HES.narrow() ? { tickvals: x, ticktext: x.map(function (v) { return v.replace(" ", "<br>"); }),
+                              tickangle: 0 } : {},
+      yaxis: { range: [0, 100], ticksuffix: "%", gridcolor: GRID },
+      legend: { orientation: "h", y: -0.18, traceorder: "normal" }
+    }, HES.plotConfig("heslab_peluang_" + I.probKey, "chart"));
+  }
+
+  /* ------------------------------------------- riwayat teramati penuh -- */
+  /* Batang per bulan, warnanya kelas indeks; mengikuti tombol Niño3.4/DMI.
+     Berkas diambil sekali (ONI sejak 1950, DMI sejak 1870). */
+  var histEl = document.getElementById("plot-co-history"), histData = null;
+
+  function monthLabel(valid) {
+    return P.history.months[+valid.slice(5, 7) - 1] + " " + valid.slice(0, 4);
+  }
+
+  function drawHistory() {
+    var I = IDX[state.index], x = [], y = [], color = [], text = [];
+    var col = { lo: I.cls[0][2], mid: I.cls[1][2], hi: I.cls[2][2] };
+    histData.valid.forEach(function (v, i) {
+      var value = histData[I.obsKey][i];
+      if (value === null) return;                     // belum terbit: tidak digambar, bukan nol
+      x.push(v + "-15");
+      y.push(value);
+      color.push(value >= I.hi ? col.hi : value <= I.lo ? col.lo : col.mid);
+      text.push(monthLabel(v) + "<br>" + I.obsName + " " + deg(value) + " °C");
+    });
+    var line = function (v, c, dash) {
+      return { type: "line", xref: "paper", x0: 0, x1: 1, y0: v, y1: v, line: { color: c, dash: dash, width: 1 } };
+    };
+    Plotly.react(histEl, [{
+      x: x, y: y, type: "bar", text: text, hoverinfo: "text", textposition: "none",
+      marker: { color: color, line: { width: 0 } }
+    }], {
+      margin: { t: 64, r: 10, b: 30, l: 55 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+      font: FONT, bargap: 0, shapes: [line(I.hi, col.hi, "dash"), line(I.lo, col.lo, "dash")],
+      xaxis: { type: "date", gridcolor: GRID, rangeslider: { visible: true, thickness: 0.1 },
+               rangeselector: { x: 0, xanchor: "left", y: 1.02, yanchor: "bottom", buttons: [
+                 { count: 10, step: "year", stepmode: "backward", label: "10 th" },
+                 { count: 30, step: "year", stepmode: "backward", label: "30 th" },
+                 { step: "all", label: "Semua" }] } },
+      yaxis: { title: { text: I.obsName + ", °C" }, gridcolor: GRID, zeroline: true, zerolinecolor: "#9AA5AB",
+               fixedrange: true }
+    }, HES.plotConfig("heslab_riwayat_" + state.index, "chart"));
+
+    var first = x[0].slice(0, 7), last = x[x.length - 1].slice(0, 7);
+    document.getElementById("co-history-note").textContent =
+      monthLabel(first) + " – " + monthLabel(last) + ". " + (state.index === "nino34"
+        ? "ONI, NOAA CPC: rerata tiga bulan, ditempatkan di bulan tengahnya."
+        : "DMI, NOAA PSL (HadISST): nilai bulanan; terbit terlambat beberapa bulan, bulan sesudahnya belum tersedia. " +
+          "Rerata DMI lama lebih rendah (−0,38 °C pada 1870–1899, sekitar 0 pada 1990–2025), jadi warna IOD− pada " +
+          "tahun-tahun lama tidak setara dengan masa kini.") +
+      " Warna: " + I.hiName + ", " + I.loName + ", dan abu-abu untuk netral, menurut batas garis putus-putus. Grafik ini" +
+      " hanya pengamatan, tanpa prakiraan.";
+  }
+
+  function renderHistory() {
+    if (!P.history || !histEl) return;
+    if (histData) { drawHistory(); return; }
+    HES.fetchJSON(P.history.url).then(function (d) {
+      histData = d;
+      drawHistory();
+    }).catch(function (err) {
+      HES.fail(histEl, "Data riwayat tidak dapat dimuat.", String(err && err.message || err));
+    });
+  }
+
+  function renderTable() {
+    var rows = P.leads.map(function (l, i) {
+      var n = P.nino34, d = P.dmi;
+      function trio(o, keys) { return keys.map(function (k) { return pct(o[k][i]); }).join(" / "); }
+      return "<tr" + (isPast(l.valid) ? ' class="is-past"' : "") + "><td>" + HES.esc(l.label) +
+        (isPast(l.valid) ? " <small>(sudah lewat)</small>" : "") + "</td><td>" + l.lead + "</td>" +
+        "<td>" + deg(n.mean[i]) + " <small>(" + deg(n.p10[i]) + " s.d. " + deg(n.p90[i]) + ")</small></td>" +
+        "<td>" + trio(P.enso, ["la_nina", "neutral", "el_nino"]) + "</td>" +
+        "<td>" + deg(d.mean[i]) + " <small>(" + deg(d.p10[i]) + " s.d. " + deg(d.p90[i]) + ")</small></td>" +
+        "<td>" + trio(P.iod, ["negative", "neutral", "positive"]) + "</td></tr>";
+    });
+    document.getElementById("co-tbody").innerHTML = rows.join("");
+  }
+
+  /* --------------------------------------------------------------- peta -- */
+  var M = P.map, mapEl = document.getElementById("plot-co-map");
+  var GEO = null, IDS = null, B = null, vista = null, antrean = Promise.resolve();
+
+  function cellsGeoJSON() {
+    IDS = M.lat.map(function (_, i) { return String(i); });
+    return { type: "FeatureCollection", features: M.lat.map(function (la, i) {
+      var lo = M.lon[i];
+      return { type: "Feature", id: IDS[i], properties: {},
+               geometry: { type: "Polygon", coordinates: [[[lo - 0.5, la - 0.5], [lo + 0.5, la - 0.5],
+                 [lo + 0.5, la + 0.5], [lo - 0.5, la + 0.5], [lo - 0.5, la - 0.5]]] } };
+    }) };
+  }
+
+  function layerSpec() {
+    for (var i = 0; i < M.layers.length; i++) if (M.layers[i].k === state.layer) return M.layers[i];
+    return M.layers[0];
+  }
+
+  /* Warna berurutan + fungsi indeks kelas per sel (null = darat, tidak digambar).
+     Kelas bisa bernilai negatif, jadi warnanya lewat indeks kelas, bukan nilai. */
+  function scheme(L) {
+    return { colors: L.classes.map(function (c) { return c.color; }), index: function (V, i) {
+      var v = V[L.k][i];
+      if (v === null) return null;
+      for (var j = 0; j < L.classes.length; j++) {
+        var c = L.classes[j];
+        if ((c.min === null || v >= c.min) && (c.max === null || v < c.max)) return j;
+      }
+      return null;
+    } };
+  }
+
+  function colorscale(colors) {
+    var n = colors.length, out = [];
+    colors.forEach(function (c, i) { out.push([i / n, c]); out.push([(i + 1) / n, c]); });
+    return out;
+  }
+
+  function cellLabel(i) {
+    return HES.num(Math.abs(M.lat[i]), 1) + (M.lat[i] < 0 ? "° LS, " : "° LU, ") + HES.num(M.lon[i], 1) + "° BT";
+  }
+
+  function hoverText(V, i, L) {
+    return cellLabel(i) + "<br>" + L.label + ": " + deg(V[L.k][i]) + " " + L.unit;
+  }
+
+  function renderLegend(L) {
+    document.getElementById("co-legend-title").textContent = L.label + ", " + L.unit;
+    document.getElementById("co-legend").innerHTML = L.classes.map(function (c) {
+      return '<li><i style="background:' + c.color + '"></i><span>' + c.legend + "</span></li>";
+    }).join("");
+    document.getElementById("co-map-note").textContent =
+      "Anomali rerata ensemble terhadap klimatologi SEAS5 1991–2020. Daratan tidak diwarnai.";
+  }
+
+  function detail(V, i) {
+    var lead = P.leads[state.lead];
+    var v = V.sst_anom[i];
+    document.getElementById("co-detail").innerHTML =
+      '<p class="detail__title">' + HES.esc(lead.label) + "</p>" +
+      '<p class="detail__prov">sel 1° · ' + cellLabel(i) + "</p>" +
+      "<dl><dt>Anomali SST</dt><dd>" + (v === null ? "daratan" : deg(v) + " °C") + "</dd></dl>";
+  }
+
+  var V = null;
+  function renderMap() {
+    var lead = P.leads[state.lead];
+    document.getElementById("co-stamp").textContent = lead.label + " · lead " + lead.lead +
+      (isPast(lead.valid) ? " (sudah lewat)" : "");
+    antrean = antrean.then(function () { return HES.fetchJSON(M.urls[state.lead]); }).then(function (data) {
+      V = data.values;
+      var L = layerSpec(), sc = scheme(L);
+      var ids = [], z = [], txt = [];
+      IDS.forEach(function (id, i) {
+        var k = sc.index(V, i);
+        if (k === null) return;                       // darat: dibiarkan transparan
+        ids.push(id); z.push(k); txt.push(hoverText(V, i, L));
+      });
+      var traces = [{
+        type: "choroplethmapbox", geojson: GEO, locations: ids, z: z, text: txt, hoverinfo: "text",
+        zmin: 0, zmax: sc.colors.length, colorscale: colorscale(sc.colors), showscale: false,
+        marker: { opacity: M.opacity, line: { width: 0 } }
+      }];
+      renderLegend(L);
+      var Lay = HES.mapLayout(M.map, B);
+      Lay.mapbox.zoom = vista.zoom;
+      Lay.mapbox.center = vista.center;
+      return Plotly.react(mapEl, traces, Lay, HES.plotConfig("heslab_musiman_" + L.k + "_" + lead.valid));
+    }).catch(function (err) {
+      HES.fail(mapEl, "Data peta bulan ini tidak dapat dimuat.", String(err && err.message || err));
+    });
+    return antrean;
+  }
+
+  function sizeMap() {
+    function mercY(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); }
+    var D = M.bounds;
+    var ratio = (mercY(D.north) - mercY(D.south)) / ((D.east - D.west) * Math.PI / 180);
+    mapEl.style.minHeight = "0";
+    mapEl.style.height = Math.max(M.height.min, Math.min(M.height.max, Math.round(mapEl.clientWidth * ratio))) + "px";
+  }
+
+  /* ------------------------------------------------------------ kendali -- */
+  function syncSeg() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var key = seg.getAttribute("data-key");
+      seg.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-v") === state[key] ? "true" : "false");
+      });
+    });
+  }
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    var key = seg.getAttribute("data-key");
+    seg.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      state[key] = b.getAttribute("data-v");
+      syncSeg();
+      if (key === "index") { renderPlume(); renderProb(); renderHistory(); } else { renderMap(); }
+    });
+  });
+
+  syncSeg();
+  renderPlume();
+  renderProb();
+  renderTable();
+  renderHistory();
+
+  if (M && mapEl) {
+    var slider = document.getElementById("co-slider");
+    slider.max = String(P.leads.length - 1);
+    /* Mulai dari bulan prakiraan pertama yang belum lewat. */
+    for (var i = 0; i < P.leads.length; i++) { if (!isPast(P.leads[i].valid)) { state.lead = i; break; } }
+    slider.value = String(state.lead);
+    var go = function (i) {
+      state.lead = Math.max(0, Math.min(P.leads.length - 1, i));
+      slider.value = String(state.lead);
+      renderMap();
+    };
+    slider.addEventListener("input", function () { go(+slider.value); });
+    document.getElementById("co-prev").addEventListener("click", function () { go(state.lead - 1); });
+    document.getElementById("co-next").addEventListener("click", function () { go(state.lead + 1); });
+
+    GEO = cellsGeoJSON();
+    sizeMap();
+    B = HES.fitBounds(mapEl, M.bounds);
+    vista = { zoom: HES.zoomMinimum(mapEl, B),
+              center: { lat: (B.north + B.south) / 2, lon: (B.west + B.east) / 2 } };
+    renderMap().then(function () {
+      var kunci = HES.kunciZoomKeBatas(mapEl, B);
+      mapEl.on("plotly_relayout", function () {
+        var mb = mapEl._fullLayout.mapbox;
+        vista = { zoom: mb.zoom, center: { lat: mb.center.lat, lon: mb.center.lon } };
+      });
+      mapEl.on("plotly_click", function (ev) {
+        var pt = ev.points && ev.points[0];
+        if (pt && V && pt.location !== undefined) detail(V, +pt.location);
+      });
+      window.addEventListener("resize", function () {
+        sizeMap();
+        B = HES.fitBounds(mapEl, M.bounds);
+        Plotly.relayout(mapEl, { "mapbox.bounds": { west: B.west, east: B.east, south: B.south, north: B.north } })
+          .then(function () { return Plotly.Plots.resize(mapEl); })
+          .then(function () { kunci.refresh(); });
+      });
+    });
+  }
+})();
+
+/* ==========================================================================
+   Climate Outlook: peluang kategori hujan bulanan per kabupaten/kota.
+   Payload `rain`: heslab/builders/climate_outlook.py. Kelas: config.py 9e.
+   Warna wilayah = kategori terkuat dan peluangnya, sama dengan
+   map_rain_tercile.png buletin. Klik atau cari wilayah untuk rincian enam bulan.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var P = HES.payload("payload");
+  var R = P.rain, mapEl = document.getElementById("plot-cr-map");
+  if (!R || !mapEl) return;
+
+  var CAT = { "-1": "Bawah normal", "0": "Normal", "1": "Atas normal" };
+  var now = new Date();
+  var thisMonth = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2);
+  function isPast(valid) { return valid < thisMonth; }
+
+  var D = null, lead = 0, shown = null, ready = false, B = null;
+  var slider = document.getElementById("cr-slider");
+  var search = document.getElementById("cr-search");
+
+  function pct(v) { return v === null || v === undefined ? "–" : Math.round(v * 100) + "%"; }
+  function mm(v) { return v === null || v === undefined ? "–" : HES.num(v, 0); }
+  function anom(v) { return v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + HES.num(v, 0) + "%"; }
+
+  /* Peluang kategori terkuat bertanda: negatif = bawah normal, 0 = normal. */
+  function signed(L, i) {
+    var c = L.category[i];
+    return c === 1 ? L.p_above[i] : c === -1 ? -L.p_below[i] : 0;
+  }
+
+  /* Kelas bisa bernilai negatif, jadi warnanya lewat indeks kelas, bukan nilai. */
+  function classIndex(v) {
+    for (var j = 0; j < R.classes.length; j++) {
+      var c = R.classes[j];
+      if ((c.min === null || v >= c.min) && (c.max === null || v < c.max)) return j;
+    }
+    return R.classes.length - 1;
+  }
+
+  function colorscale() {
+    var n = R.classes.length, out = [];
+    R.classes.forEach(function (c, i) { out.push([i / n, c.color]); out.push([(i + 1) / n, c.color]); });
+    return out;
+  }
+
+  function hover(L) {
+    return D.ids.map(function (_, i) {
+      return "<b>" + HES.esc(D.names[i]) + "</b><br>" + HES.esc(D.provinces[i]) +
+             "<br>" + CAT[String(L.category[i])] +
+             "<br>Bawah " + pct(L.p_below[i]) + " · Normal " + pct(L.p_normal[i]) +
+             " · Atas " + pct(L.p_above[i]) + "<br><i>klik untuk rincian</i>";
+    });
+  }
+
+  function zValues(L) { return D.ids.map(function (_, i) { return classIndex(signed(L, i)); }); }
+
+  function stamp() {
+    var L = D.leads[lead];
+    document.getElementById("cr-stamp").textContent = L.label + " · lead " + L.lead +
+      (isPast(L.valid) ? " (sudah lewat)" : "");
+  }
+
+  function setLead(i) {
+    lead = Math.max(0, Math.min(D.leads.length - 1, i));
+    slider.value = String(lead);
+    stamp();
+    if (ready) {
+      var L = D.leads[lead];
+      Plotly.restyle(mapEl, { z: [zValues(L)], text: [hover(L)] }, [0]);
+    }
+    if (shown !== null) detail(shown);
+  }
+
+  function detail(i) {
+    shown = i;
+    var rows = D.leads.map(function (L, k) {
+      return "<tr" + (k === lead ? ' class="is-current"' : "") + "><td>" + HES.esc(L.label) + "</td>" +
+        '<td class="num">' + pct(L.p_below[i]) + '</td><td class="num">' + pct(L.p_normal[i]) +
+        '</td><td class="num">' + pct(L.p_above[i]) + '</td><td class="num">' + mm(L.rain_mm[i]) +
+        '</td><td class="num">' + mm(L.rain_clim_mm[i]) + '</td><td class="num">' + anom(L.rain_anom_pct[i]) +
+        "</td></tr>";
+    }).join("");
+    document.getElementById("cr-detail").innerHTML =
+      '<p class="detail__title">' + HES.esc(D.names[i]) + "</p>" +
+      '<p class="detail__prov">' + HES.esc(D.provinces[i]) + "</p>" +
+      '<div class="tablewrap"><table class="data"><thead><tr><th>Bulan</th>' +
+      '<th class="num">Bawah</th><th class="num">Normal</th><th class="num">Atas</th>' +
+      '<th class="num">Hujan (mm)</th><th class="num">Klimatologi (mm)</th><th class="num">Anomali</th>' +
+      "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+  }
+
+  function sizeMap() {
+    function mercY(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); }
+    var E = R.bounds;
+    var ratio = (mercY(E.north) - mercY(E.south)) / ((E.east - E.west) * Math.PI / 180);
+    mapEl.style.minHeight = "0";
+    mapEl.style.height = Math.max(R.height.min, Math.min(R.height.max, Math.round(mapEl.clientWidth * ratio))) + "px";
+  }
+
+  document.getElementById("cr-legend").innerHTML = R.classes.map(function (c) {
+    return '<li><i style="background:' + c.color + '"></i><span>' + HES.esc(c.legend) + "</span></li>";
+  }).join("");
+
+  Promise.all([HES.fetchJSON(R.url), HES.loadGeoJSON(R.geojson_url)]).then(function (res) {
+    D = res[0];
+    var geo = res[1];
+
+    slider.max = String(D.leads.length - 1);
+    /* Mulai dari bulan prakiraan pertama yang belum lewat. */
+    for (var i = 0; i < D.leads.length; i++) { if (!isPast(D.leads[i].valid)) { lead = i; break; } }
+    slider.value = String(lead);
+    stamp();
+    slider.addEventListener("input", function () { setLead(+slider.value); });
+    document.getElementById("cr-prev").addEventListener("click", function () { setLead(lead - 1); });
+    document.getElementById("cr-next").addEventListener("click", function () { setLead(lead + 1); });
+
+    var labels = D.ids.map(function (_, k) { return D.names[k] + ", " + D.provinces[k]; });
+    document.getElementById("cr-list").innerHTML = labels.map(function (s) {
+      return '<option value="' + HES.esc(s) + '"></option>';
+    }).join("");
+    search.disabled = false;
+    search.addEventListener("input", function () {
+      var k = labels.indexOf(search.value);
+      if (k >= 0) detail(k);
+    });
+
+    sizeMap();
+    B = HES.fitBounds(mapEl, R.bounds);
+    var L = D.leads[lead];
+    var trace = {
+      type: "choroplethmapbox", geojson: geo, featureidkey: R.featureidkey, locations: D.ids,
+      z: zValues(L), text: hover(L), hoverinfo: "text", zmin: 0, zmax: R.classes.length,
+      colorscale: colorscale(), showscale: false,
+      marker: { line: { width: 0.4, color: "rgba(90,110,120,0.45)" } }
+    };
+    return Plotly.newPlot(mapEl, [trace], HES.mapLayout(R.map, B), HES.plotConfig("heslab_peluang_hujan"));
+  }).then(function () {
+    ready = true;
+    var kunci = HES.kunciZoomKeBatas(mapEl, B);
+    Plotly.relayout(mapEl, {
+      "mapbox.zoom": kunci.awal,
+      "mapbox.center": { lat: (B.north + B.south) / 2, lon: (B.west + B.east) / 2 }
+    });
+    mapEl.on("plotly_click", function (ev) {
+      var pt = ev.points && ev.points[0];
+      if (pt) detail(D.ids.indexOf(pt.location));
+    });
+    window.addEventListener("resize", function () {
+      sizeMap();
+      B = HES.fitBounds(mapEl, R.bounds);
+      Plotly.relayout(mapEl, { "mapbox.bounds": { west: B.west, east: B.east, south: B.south, north: B.north } })
+        .then(function () { return Plotly.Plots.resize(mapEl); })
+        .then(function () { kunci.refresh(); });
+    });
+  }).catch(function (err) {
+    HES.fail(mapEl, "Data peluang hujan tidak dapat dimuat.", String(err && err.message || err));
+  });
+})();
+</script>
+</body>
+</html>
+<!-- heslab-content: 130dfecfa69a02a0 -->
