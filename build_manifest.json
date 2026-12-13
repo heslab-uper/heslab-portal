@@ -42,7 +42,7 @@
       "note": "produk=semua"
     },
     "rainfall-dasarian": {
-      "last_build_wib": "2026-12-13T11:21:46+07:00",
+      "last_build_wib": "2026-12-13T12:00:35+07:00",
       "pages": [
         "rainfall-dasarian-now",
         "rainfall-dasarian-nrt",
@@ -51,7 +51,7 @@
         "rainfall-dasarian-standard-v9",
         "rainfall-dasarian"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-forecast": {
       "last_build_wib": "2026-12-13T11:37:03+07:00",
