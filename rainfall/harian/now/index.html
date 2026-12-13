@@ -1258,7 +1258,8 @@ aria-current="true">Rainfall Monitoring</a>
         </div>
         <div class="field field--cari">
           <label for="daily-cari">Cari kabupaten/kota</label>
-          <input id="daily-cari" type="search" list="daily-cari-list" placeholder="mis. Bekasi"
+          <input id="daily-cari" type="search" list="daily-cari-list" placeholder="mis. Bekasi, atau -7.09, 110.92"
+                 title="Nama kabupaten/kota, atau lintang, bujur dalam derajat desimal (lintang selatan negatif), lalu Enter"
                  autocomplete="off" enterkeyhint="search" disabled>
           <datalist id="daily-cari-list"></datalist>
         </div>
@@ -1413,7 +1414,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 12-12-2026 11:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 13-12-2026 10:42 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1913,6 +1914,63 @@ aria-current="true">Rainfall Monitoring</a>
 
   /* Tautan "Peta sungai" kecil di bawah nama WS; hanya tampil di ponsel, saat kolom Peta sungai disembunyikan
      (portal.css .ws-peta, pemilik 2026-11-28, I1). Sama dengan templat fews.html.j2 / streamflow.html.j2. */
+  /* Cari lokasi "lintang, bujur" di peta (pemilik 2026-12-13): derajat desimal, lintang selatan negatif
+     (mis. -7.09, 110.92); "bujur, lintang" juga diterima bila angka pertama lebih dari 90. null bila bukan
+     koordinat. */
+  H.parseLatLon = function (s) {
+    var m = String(s || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m) return null;
+    var a = +m[1], b = +m[2], lat = a, lon = b;
+    if (Math.abs(a) > 90 && Math.abs(b) <= 90) { lat = b; lon = a; }
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+    return { lat: lat, lon: lon };
+  };
+
+  H.latLonText = function (pt) {
+    return "lintang " + pt.lat.toFixed(4) + ", bujur " + pt.lon.toFixed(4);
+  };
+
+  function inRings(rings, x, y) {          // genap-ganjil atas semua cincin satu poligon (lubang ikut)
+    var c = false;
+    rings.forEach(function (g) {
+      for (var i = 0, j = g.length - 1; i < g.length; j = i++) {
+        var xi = g[i][0], yi = g[i][1], xj = g[j][0], yj = g[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+      }
+    });
+    return c;
+  }
+
+  /* Fitur GeoJSON (Polygon/MultiPolygon, lon/lat) pertama yang memuat titik, atau null. */
+  H.featureAt = function (features, lon, lat) {
+    for (var i = 0; i < features.length; i++) {
+      var f = features[i], g = f && f.geometry;
+      if (!g) continue;
+      var polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+      for (var k = 0; k < polys.length; k++) if (inRings(polys[k], lon, lat)) return f;
+    }
+    return null;
+  };
+
+  /* Penanda titik yang dicari: satu jejak scattermapbox di akhir (diganti pada cari berikutnya). Lingkaran gelap
+     dengan isi putih, karena penanda mapbox tidak punya garis tepi. */
+  H.markPoint = function (el, pt) {
+    var tr = {
+      type: "scattermapbox", lat: [pt.lat, pt.lat], lon: [pt.lon, pt.lon], mode: "markers",
+      marker: { size: [17, 9], color: ["#231F20", "#ffffff"] },
+      text: [H.latLonText(pt), H.latLonText(pt)], hoverinfo: "text", showlegend: false
+    };
+    var del = el._hesTitik != null && el.data[el._hesTitik] ? Plotly.deleteTraces(el, el._hesTitik) : Promise.resolve();
+    return del.then(function () { return Plotly.addTraces(el, tr); }).then(function () { el._hesTitik = el.data.length - 1; });
+  };
+
+  /* Perbesar ke titik: zoom dulu, baru pusat (peta dikunci ke batas Indonesia, lihat map_daily.js zoomTo). */
+  H.zoomToPoint = function (el, pt, zoom) {
+    return Plotly.relayout(el, { "mapbox.zoom": zoom || 8 }).then(function () {
+      return Plotly.relayout(el, { "mapbox.center": { lon: pt.lon, lat: pt.lat } });
+    });
+  };
+
   H.wsMapLink = function (url) {
     return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
   };
@@ -2179,7 +2237,7 @@ aria-current="true">Rainfall Monitoring</a>
     highlight(null);
     setHash(null);
     detail.innerHTML = '<p class="detail__empty">Klik salah satu kabupaten/kota ' +
-      'pada peta, atau cari namanya di kotak <b>Cari kabupaten/kota</b>, untuk ' +
+      'pada peta, atau cari nama atau lintang, bujurnya di kotak <b>Cari kabupaten/kota</b>, untuk ' +
       'melihat rincian curah hujannya.</p>';
   }
 
@@ -2282,9 +2340,31 @@ aria-current="true">Rainfall Monitoring</a>
   /* Dipanggil saat saran dipilih (change) atau Enter. Label persis -> langsung;
      satu yang cocok -> langsung; nama inti sama persis -> itu; selebihnya
      daftar tombol pilihan (paling banyak 8). */
+  /* Lintang, bujur (pemilik 2026-12-13): kabupaten/kota yang memuat titik dipilih seperti hasil cari nama, dan
+     titiknya ditandai di peta. */
+  var geoKab = null;
+  function cariTitik(pt, q) {
+    if (!geoKab || !ready) { tampilInfo("Peta belum siap; tekan Enter lagi sebentar lagi."); return; }
+    var key = P.featureidkey.replace(/^properties\./, "");
+    var f = HES.featureAt(geoKab.features, pt.lon, pt.lat);
+    var id = f && f.properties ? f.properties[key] : null;
+    if (id != null && labelOf[id]) {
+      pilih(id);
+      cariEl.value = q;
+      tampilInfo("Titik " + HES.esc(HES.latLonText(pt)) + " berada di <b>" + HES.esc(labelOf[id]) + "</b>.");
+    } else {
+      HES.zoomToPoint(plotEl, pt, 7);
+      tampilInfo("Titik " + HES.esc(HES.latLonText(pt)) + " di luar batas kabupaten/kota (laut atau di luar " +
+                 "Indonesia). Periksa urutannya: lintang dulu, lintang selatan negatif (mis. -7.09, 110.92).");
+    }
+    HES.markPoint(plotEl, pt);
+  }
+
   function cari() {
     var q = cariEl.value.trim();
     if (!q) { tampilInfo(""); return; }
+    var pt = HES.parseLatLon(q);
+    if (pt) { cariTitik(pt, q); return; }
     if (idOfLabel[q]) { pilih(idOfLabel[q]); return; }
     var ids = cocok(q);
     if (ids.length === 1) { pilih(ids[0]); return; }
@@ -2480,6 +2560,7 @@ aria-current="true">Rainfall Monitoring</a>
   });
 
   HES.loadGeoJSON(P.geojson_url).then(function (geo) {
+    geoKab = geo;
     var vals = values(current);
     var trace = {
       type: "choroplethmapbox",
@@ -2561,4 +2642,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 2221d764cdd053ad -->
+<!-- heslab-content: bfc75d0109e7747b -->
