@@ -1202,7 +1202,7 @@ aria-current="true">Rainfall Monitoring</a>
 </div>
 
 <main id="main">
-<!-- heslab-sidik: 5f9ee71b6b5c002d -->
+<!-- heslab-sidik: f0e86a54bb81197a -->
 <div class="wrap">
 
   <section class="pagehead">
@@ -1394,7 +1394,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 14-12-2026 21:36 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 14-12-2026 22:06 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1604,6 +1604,19 @@ aria-current="true">Rainfall Monitoring</a>
    * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
    */
   var jsonCache = {};
+  /* Plotly yang dimuat async (<script id="plotly-js" async>, halaman /fews/ sejak 2026-12-14): angka dan tabel tidak
+     menunggu ±3,5 MB Plotly pada kunjungan pertama; hanya peta yang menunggu. Halaman dengan tag biasa: Plotly sudah
+     ada, langsung selesai. */
+  H.whenPlotly = function () {
+    if (global.Plotly) return Promise.resolve(global.Plotly);
+    var s = document.getElementById("plotly-js");
+    if (!s) return Promise.reject(new Error("Plotly tidak dimuat (tag plotly-js tidak ada)"));
+    return new Promise(function (resolve, reject) {
+      s.addEventListener("load", function () { resolve(global.Plotly); });
+      s.addEventListener("error", function () { reject(new Error("Gagal memuat Plotly")); });
+    });
+  };
+
   H.fetchJSON = function (url) {
     if (!jsonCache[url]) {
       jsonCache[url] = fetch(url).then(function (r) {
@@ -2352,4 +2365,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 4acd6e187a22c3e7 -->
+<!-- heslab-content: 6646a0d8ec8a0f29 -->

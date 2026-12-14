@@ -1227,6 +1227,7 @@ Cisadane, Cikarang Bekasi Laut (CBL), Bekasi Lama, Cengkareng Drain, Cimanceuri,
 
   <div class="note">
     <p class="note__gangguan" id="source-notice" role="status" hidden><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</p>
+    <p style="margin:0 0 .6rem"><strong>Hujan isian.</strong> Hujan satelit 20 November–9 Desember 2026 tidak tersedia dari sumber yang biasa dipakai. Jam yang hilang diisi GSMaP Standard bila ada, selebihnya dianggap tanpa hujan (sebagian besar 20–29 November). Karena itu kondisi awal model bisa lebih kering dari kenyataan dan debit di halaman ini bisa lebih rendah.</p>
     <p style="margin-bottom:0"><strong>Bukan peringatan resmi.</strong> Tingkat waspada, siaga, dan awas di halaman
     ini adalah hasil model untuk riset dan pemantauan. Untuk peringatan banjir resmi, acu instansi berwenang: BNPB
     dan BPBD setempat, BMKG, serta BBWS/BWS WS Ciliwung-Cisadane.</p>
@@ -1330,7 +1331,7 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 14-12-2026 21:37 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 14-12-2026 22:07 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1539,6 +1540,19 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
    * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
    */
   var jsonCache = {};
+  /* Plotly yang dimuat async (<script id="plotly-js" async>, halaman /fews/ sejak 2026-12-14): angka dan tabel tidak
+     menunggu ±3,5 MB Plotly pada kunjungan pertama; hanya peta yang menunggu. Halaman dengan tag biasa: Plotly sudah
+     ada, langsung selesai. */
+  H.whenPlotly = function () {
+    if (global.Plotly) return Promise.resolve(global.Plotly);
+    var s = document.getElementById("plotly-js");
+    if (!s) return Promise.reject(new Error("Plotly tidak dimuat (tag plotly-js tidak ada)"));
+    return new Promise(function (resolve, reject) {
+      s.addEventListener("load", function () { resolve(global.Plotly); });
+      s.addEventListener("error", function () { reject(new Error("Gagal memuat Plotly")); });
+    });
+  };
+
   H.fetchJSON = function (url) {
     if (!jsonCache[url]) {
       jsonCache[url] = fetch(url).then(function (r) {
@@ -1990,4 +2004,4 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
 </script>
 </body>
 </html>
-<!-- heslab-content: 0836cbe354b6ca0e -->
+<!-- heslab-content: 0eb6598aa32a87c5 -->

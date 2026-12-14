@@ -1218,6 +1218,7 @@ aria-current="true">FEWS</a>
 
   <div class="note">
     <p class="note__gangguan" id="source-notice" role="status" hidden><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</p>
+    <p style="margin:0 0 .6rem"><strong>Hujan isian.</strong> Hujan satelit 20 November–9 Desember 2026 tidak tersedia dari sumber yang biasa dipakai. Jam yang hilang diisi GSMaP Standard bila ada, selebihnya dianggap tanpa hujan (sebagian besar 20–29 November). Karena itu kondisi awal model bisa lebih kering dari kenyataan dan debit di halaman ini bisa lebih rendah.</p>
     <p style="margin-bottom:0"><strong>Bukan peringatan resmi.</strong> Tingkat waspada, siaga, dan awas di halaman
     ini adalah hasil model untuk riset dan pemantauan. Untuk peringatan banjir resmi, acu instansi berwenang: BNPB
     dan BPBD setempat, BMKG, serta BBWS/BWS wilayah sungai terkait.</p>
@@ -1332,7 +1333,7 @@ aria-current="true">FEWS</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 14-12-2026 21:37 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 14-12-2026 22:07 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1378,7 +1379,7 @@ aria-current="true">FEWS</a>
 })();
 </script>
 <script id="payload" type="application/json">{"index_url":"https://data.heslab-uper.com/portal/assets/fews/index.json","levels":["normal","waspada","siaga","awas"],"colors":{"normal":"#2f5fb3","waspada":"#d4a017","siaga":"#e8740c","awas":"#c0392b"},"islands":["Sumatera","Jawa","Bali–Nusa Tenggara","Kalimantan","Sulawesi","Maluku","Papua"],"max_age_hours":3,"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5}}</script>
-<script src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
+<script id="plotly-js" async src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
 <script>/* ==========================================================================
    Utilitas bersama HESLab Portal.
    Semua berkas JS di-inline oleh rendering.py; tidak ada modul ES eksternal.
@@ -1542,6 +1543,19 @@ aria-current="true">FEWS</a>
    * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
    */
   var jsonCache = {};
+  /* Plotly yang dimuat async (<script id="plotly-js" async>, halaman /fews/ sejak 2026-12-14): angka dan tabel tidak
+     menunggu ±3,5 MB Plotly pada kunjungan pertama; hanya peta yang menunggu. Halaman dengan tag biasa: Plotly sudah
+     ada, langsung selesai. */
+  H.whenPlotly = function () {
+    if (global.Plotly) return Promise.resolve(global.Plotly);
+    var s = document.getElementById("plotly-js");
+    if (!s) return Promise.reject(new Error("Plotly tidak dimuat (tag plotly-js tidak ada)"));
+    return new Promise(function (resolve, reject) {
+      s.addEventListener("load", function () { resolve(global.Plotly); });
+      s.addEventListener("error", function () { reject(new Error("Gagal memuat Plotly")); });
+    });
+  };
+
   H.fetchJSON = function (url) {
     if (!jsonCache[url]) {
       jsonCache[url] = fetch(url).then(function (r) {
@@ -2076,7 +2090,9 @@ aria-current="true">FEWS</a>
     renderTable(basins);
     return Promise.all(basins.map(function (b) {
       return b.outline_url ? HES.fetchJSON(b.outline_url).catch(function () { return null; }) : Promise.resolve(null);
-    })).then(function (shapes) { return renderMap(basins, shapes); });
+    })).then(function (shapes) {
+      return HES.whenPlotly().then(function () { return renderMap(basins, shapes); });   // Plotly async
+    });
   }).catch(function (err) {
     tbody.innerHTML = '<tr><td colspan="8">Data FEWS belum tersedia.</td></tr>';
     HES.fail(plotEl, err.message, P.index_url);
@@ -2085,4 +2101,4 @@ aria-current="true">FEWS</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 0f657e6b88e2ee7f -->
+<!-- heslab-content: c6c3607956693e69 -->
