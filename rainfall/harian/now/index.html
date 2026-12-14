@@ -1415,7 +1415,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 14-12-2026 12:53 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 14-12-2026 23:45 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1625,6 +1625,19 @@ aria-current="true">Rainfall Monitoring</a>
    * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
    */
   var jsonCache = {};
+  /* Plotly yang dimuat async (<script id="plotly-js" async>, halaman /fews/ sejak 2026-12-14): angka dan tabel tidak
+     menunggu ±3,5 MB Plotly pada kunjungan pertama; hanya peta yang menunggu. Halaman dengan tag biasa: Plotly sudah
+     ada, langsung selesai. */
+  H.whenPlotly = function () {
+    if (global.Plotly) return Promise.resolve(global.Plotly);
+    var s = document.getElementById("plotly-js");
+    if (!s) return Promise.reject(new Error("Plotly tidak dimuat (tag plotly-js tidak ada)"));
+    return new Promise(function (resolve, reject) {
+      s.addEventListener("load", function () { resolve(global.Plotly); });
+      s.addEventListener("error", function () { reject(new Error("Gagal memuat Plotly")); });
+    });
+  };
+
   H.fetchJSON = function (url) {
     if (!jsonCache[url]) {
       jsonCache[url] = fetch(url).then(function (r) {
@@ -1970,6 +1983,26 @@ aria-current="true">Rainfall Monitoring</a>
     return Plotly.relayout(el, { "mapbox.zoom": zoom || 8 }).then(function () {
       return Plotly.relayout(el, { "mapbox.center": { lon: pt.lon, lat: pt.lat } });
     });
+  };
+
+  /* Tampilan awal peta nasional pada WS yang tersedia (pemilik 2026-12-14, "tampilan 4": tiga WS di Jawa Barat
+     tampak sebesar titik di peta seluruh Indonesia). boxes: [barat, selatan, timur, utara] tiap WS (bbox di
+     index.json); kotak gabungannya diperbesar dengan ruang di sekeliling (-0.6) dan zoom paling dekat 7.5 agar
+     wilayah sekitarnya ikut terlihat; tidak pernah lebih jauh dari minZoom (seluruh Indonesia). Hanya menghitung
+     {zoom, center} untuk layout SEBELUM newPlot (relayout sesudahnya, sebelum gaya peta dasar selesai dimuat,
+     gagal "reading 'version'", diuji 2026-12-14; lihat map_forecast.js). null = tampilan seluruh Indonesia. */
+  H.vistaKotak = function (el, boxes, minZoom) {
+    var b = (boxes || []).filter(function (x) { return x && x.length === 4; });
+    if (!b.length) return null;
+    var u = {
+      west: Math.min.apply(null, b.map(function (x) { return x[0]; })),
+      south: Math.min.apply(null, b.map(function (x) { return x[1]; })),
+      east: Math.max.apply(null, b.map(function (x) { return x[2]; })),
+      north: Math.max.apply(null, b.map(function (x) { return x[3]; }))
+    };
+    var z = Math.min(7.5, H.zoomMinimum(el, u) - 0.6);
+    if (!(z > minZoom)) return null;
+    return { zoom: z, center: { lon: (u.west + u.east) / 2, lat: (u.south + u.north) / 2 } };
   };
 
   H.wsMapLink = function (url) {
@@ -2643,4 +2676,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: b7c8e7106e1b4371 -->
+<!-- heslab-content: a56cbe840120fbbb -->
