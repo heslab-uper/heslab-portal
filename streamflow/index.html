@@ -1262,7 +1262,7 @@ aria-current="true">Streamflow Forecast</a>
 <th>Bawah Normal</th><th>Normal</th><th>Atas Normal</th><th>Ruas</th><th>Peta sungai</th></tr></thead>
         <tbody>
           <tr class="ws-island"><th colspan="9" scope="colgroup">Jawa</th></tr>
-          <tr><td><a href="ciliwung-cisadane/">WS Ciliwung-Cisadane</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/streamflow/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>11/2026</td><td>17/11/2026</td>
+          <tr><td><a href="ciliwung-cisadane/">WS Ciliwung-Cisadane</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/streamflow/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>12/2026</td><td>12/12/2026</td>
             <td>memuat…</td><td>–</td><td>–</td><td>–</td><td>1641</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/streamflow/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Buka peta →</a></td></tr>
         </tbody>
@@ -1323,7 +1323,7 @@ aria-current="true">Streamflow Forecast</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 14-12-2026 13:01 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 14-12-2026 21:37 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1880,6 +1880,26 @@ aria-current="true">Streamflow Forecast</a>
     });
   };
 
+  /* Tampilan awal peta nasional pada WS yang tersedia (pemilik 2026-12-14, "tampilan 4": tiga WS di Jawa Barat
+     tampak sebesar titik di peta seluruh Indonesia). boxes: [barat, selatan, timur, utara] tiap WS (bbox di
+     index.json); kotak gabungannya diperbesar dengan ruang di sekeliling (-0.6) dan zoom paling dekat 7.5 agar
+     wilayah sekitarnya ikut terlihat; tidak pernah lebih jauh dari minZoom (seluruh Indonesia). Hanya menghitung
+     {zoom, center} untuk layout SEBELUM newPlot (relayout sesudahnya, sebelum gaya peta dasar selesai dimuat,
+     gagal "reading 'version'", diuji 2026-12-14; lihat map_forecast.js). null = tampilan seluruh Indonesia. */
+  H.vistaKotak = function (el, boxes, minZoom) {
+    var b = (boxes || []).filter(function (x) { return x && x.length === 4; });
+    if (!b.length) return null;
+    var u = {
+      west: Math.min.apply(null, b.map(function (x) { return x[0]; })),
+      south: Math.min.apply(null, b.map(function (x) { return x[1]; })),
+      east: Math.max.apply(null, b.map(function (x) { return x[2]; })),
+      north: Math.max.apply(null, b.map(function (x) { return x[3]; }))
+    };
+    var z = Math.min(7.5, H.zoomMinimum(el, u) - 0.6);
+    if (!(z > minZoom)) return null;
+    return { zoom: z, center: { lon: (u.west + u.east) / 2, lat: (u.south + u.north) / 2 } };
+  };
+
   H.wsMapLink = function (url) {
     return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
   };
@@ -2002,14 +2022,17 @@ aria-current="true">Streamflow Forecast</a>
   function renderMap(label) {
     if (drawn) return Plotly.react(plotEl, traces(label), plotEl.layout);
     bounds = HES.fitBounds(plotEl, P.bounds);
-    return Plotly.newPlot(plotEl, traces(label), HES.mapLayout(P.map, bounds), HES.plotConfig("heslab_streamflow"))
+    // Tampilan awal sebelum peta pertama digambar (lihat fews_map.js renderMap): WS tersedia, tanpa WS = Indonesia.
+    var minZ = HES.zoomMinimum(plotEl, bounds);
+    var v = HES.vistaKotak(plotEl, basins.map(function (b) { return b.bbox; }), minZ) ||
+            { zoom: minZ, center: { lat: (bounds.north + bounds.south) / 2, lon: (bounds.west + bounds.east) / 2 } };
+    var L = HES.mapLayout(P.map, bounds);
+    L.mapbox.zoom = v.zoom;
+    L.mapbox.center = v.center;
+    return Plotly.newPlot(plotEl, traces(label), L, HES.plotConfig("heslab_streamflow"))
       .then(function () {
         drawn = true;
-        var kunci = HES.kunciZoomKeBatas(plotEl, bounds);
-        Plotly.relayout(plotEl, {
-          "mapbox.zoom": kunci.awal,
-          "mapbox.center": { lat: (bounds.north + bounds.south) / 2, lon: (bounds.west + bounds.east) / 2 }
-        });
+        HES.kunciZoomKeBatas(plotEl, bounds);
         plotEl.on("plotly_click", function (ev) {
           var p = ev.points && ev.points[0];
           if (p && p.customdata) window.open(p.customdata, "_blank", "noopener");
@@ -2051,4 +2074,4 @@ aria-current="true">Streamflow Forecast</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: b32e0d1b34f10963 -->
+<!-- heslab-content: bd9a42da33f863b8 -->

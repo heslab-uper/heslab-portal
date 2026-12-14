@@ -1324,7 +1324,7 @@ Weir 2, Waduk 1.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 14-12-2026 13:01 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 14-12-2026 21:37 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1880,6 +1880,26 @@ Weir 2, Waduk 1.</p>
     });
   };
 
+  /* Tampilan awal peta nasional pada WS yang tersedia (pemilik 2026-12-14, "tampilan 4": tiga WS di Jawa Barat
+     tampak sebesar titik di peta seluruh Indonesia). boxes: [barat, selatan, timur, utara] tiap WS (bbox di
+     index.json); kotak gabungannya diperbesar dengan ruang di sekeliling (-0.6) dan zoom paling dekat 7.5 agar
+     wilayah sekitarnya ikut terlihat; tidak pernah lebih jauh dari minZoom (seluruh Indonesia). Hanya menghitung
+     {zoom, center} untuk layout SEBELUM newPlot (relayout sesudahnya, sebelum gaya peta dasar selesai dimuat,
+     gagal "reading 'version'", diuji 2026-12-14; lihat map_forecast.js). null = tampilan seluruh Indonesia. */
+  H.vistaKotak = function (el, boxes, minZoom) {
+    var b = (boxes || []).filter(function (x) { return x && x.length === 4; });
+    if (!b.length) return null;
+    var u = {
+      west: Math.min.apply(null, b.map(function (x) { return x[0]; })),
+      south: Math.min.apply(null, b.map(function (x) { return x[1]; })),
+      east: Math.max.apply(null, b.map(function (x) { return x[2]; })),
+      north: Math.max.apply(null, b.map(function (x) { return x[3]; }))
+    };
+    var z = Math.min(7.5, H.zoomMinimum(el, u) - 0.6);
+    if (!(z > minZoom)) return null;
+    return { zoom: z, center: { lon: (u.west + u.east) / 2, lat: (u.south + u.north) / 2 } };
+  };
+
   H.wsMapLink = function (url) {
     return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
   };
@@ -1964,4 +1984,4 @@ Weir 2, Waduk 1.</p>
 </script>
 </body>
 </html>
-<!-- heslab-content: 625df00023fa61c3 -->
+<!-- heslab-content: 693042860b2ed113 -->
