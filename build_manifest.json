@@ -1,7 +1,7 @@
 {
   "targets": {
     "shell": {
-      "last_build_wib": "2026-12-14T12:53:25+07:00",
+      "last_build_wib": "2026-12-14T17:45:31+07:00",
       "pages": [
         "home",
         "rainfall-daily",
@@ -20,7 +20,7 @@
         "rainfall-daily-standard-v9",
         "rainfall-dasarian-standard-v9"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-animation": {
       "last_build_wib": "2026-12-14T17:37:53+07:00",
@@ -30,7 +30,7 @@
       "note": "produk=semua"
     },
     "rainfall-daily": {
-      "last_build_wib": "2026-12-14T12:53:29+07:00",
+      "last_build_wib": "2026-12-14T17:46:03+07:00",
       "pages": [
         "rainfall-daily-now",
         "rainfall-daily-nrt",
@@ -39,7 +39,7 @@
         "rainfall-daily-standard-v9",
         "rainfall-daily"
       ],
-      "note": "dijalankan dari jalankan.py"
+      "note": "produk=semua"
     },
     "rainfall-dasarian": {
       "last_build_wib": "2026-12-14T12:53:43+07:00",
@@ -99,7 +99,7 @@
       "note": "produk=semua"
     },
     "drought": {
-      "last_build_wib": "2026-12-14T13:01:52+07:00",
+      "last_build_wib": "2026-12-14T17:45:47+07:00",
       "pages": [
         "drought"
       ],
