@@ -70,11 +70,11 @@
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/streamflow/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/drought/</loc>
@@ -114,18 +114,26 @@
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/streamflow/ciliwung-cisadane/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://portal.heslab-uper.com/streamflow/citanduy/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://portal.heslab-uper.com/streamflow/citarum/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/ciliwung-cisadane/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/citanduy/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/citarum/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
