@@ -1,7 +1,7 @@
 {
   "targets": {
     "shell": {
-      "last_build_wib": "2026-12-19T11:46:07+07:00",
+      "last_build_wib": "2026-12-21T11:46:14+07:00",
       "pages": [
         "home",
         "rainfall-daily",
@@ -23,14 +23,14 @@
       "note": "produk=semua"
     },
     "rainfall-animation": {
-      "last_build_wib": "2026-12-21T11:08:11+07:00",
+      "last_build_wib": "2026-12-21T12:09:14+07:00",
       "pages": [
         "rainfall"
       ],
       "note": "produk=semua"
     },
     "rainfall-daily": {
-      "last_build_wib": "2026-12-19T11:47:00+07:00",
+      "last_build_wib": "2026-12-21T11:47:31+07:00",
       "pages": [
         "rainfall-daily-now",
         "rainfall-daily-nrt",
@@ -42,7 +42,7 @@
       "note": "produk=semua"
     },
     "rainfall-dasarian": {
-      "last_build_wib": "2026-12-18T12:00:32+07:00",
+      "last_build_wib": "2026-12-21T12:01:04+07:00",
       "pages": [
         "rainfall-dasarian-now",
         "rainfall-dasarian-nrt",
@@ -54,7 +54,7 @@
       "note": "produk=semua"
     },
     "rainfall-forecast": {
-      "last_build_wib": "2026-12-21T11:06:52+07:00",
+      "last_build_wib": "2026-12-21T12:07:02+07:00",
       "pages": [
         "rainfall-forecast"
       ],
@@ -71,7 +71,7 @@
       "note": "produk=semua"
     },
     "fews": {
-      "last_build_wib": "2026-12-21T11:07:11+07:00",
+      "last_build_wib": "2026-12-21T12:07:34+07:00",
       "pages": [
         "fews",
         "fews-ws_ciliwung_cisadane",
@@ -81,7 +81,7 @@
       "note": "produk=semua"
     },
     "streamflow": {
-      "last_build_wib": "2026-12-21T11:07:31+07:00",
+      "last_build_wib": "2026-12-21T12:08:04+07:00",
       "pages": [
         "streamflow",
         "streamflow-ws_ciliwung_cisadane",
@@ -91,7 +91,7 @@
       "note": "produk=semua"
     },
     "historis": {
-      "last_build_wib": "2026-12-21T11:07:49+07:00",
+      "last_build_wib": "2026-12-21T12:08:37+07:00",
       "pages": [
         "historis",
         "historis-ws_ciliwung_cisadane",
@@ -101,7 +101,7 @@
       "note": "produk=semua"
     },
     "drought": {
-      "last_build_wib": "2026-12-19T11:46:38+07:00",
+      "last_build_wib": "2026-12-21T11:46:51+07:00",
       "pages": [
         "drought"
       ],
