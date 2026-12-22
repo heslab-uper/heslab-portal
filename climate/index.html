@@ -1126,10 +1126,14 @@ gtag('config', 'G-Z0TXGDFW5L');
           <a href="../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>
         </div>
       </div>
-      <div class="mainnav__item">
+      <div class="mainnav__item mainnav__item--sub">
         <a href="../climate/index.html"
            data-status="live"
 aria-current="true">Climate Outlook</a>
+        <div class="mainnav__sub">
+          <a href="../climate/index.html" aria-current="page">Climate Outlook</a>
+          <a href="../climate/normal/index.html">Iklim normal</a>
+        </div>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../fews/index.html"
@@ -1149,6 +1153,8 @@ aria-current="true">Climate Outlook</a>
         <div class="mainnav__sub">
           <a href="../streamflow/index.html">Semua wilayah sungai</a>
           <a href="../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../streamflow/citanduy/index.html">Citanduy</a>
+          <a href="../streamflow/citarum/index.html">Citarum</a>
         </div>
       </div>
       <div class="mainnav__item">
@@ -1190,6 +1196,8 @@ aria-current="true">Climate Outlook</a>
         <a href="../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
         <span>Climate Outlook</span>
   </nav>
+  <nav class="subnav" aria-label="Halaman lain di modul ini">
+<a href="../climate/index.html" aria-current="page">Climate Outlook</a><a href="../climate/normal/index.html">Iklim normal</a>  </nav>
   <div class="note" id="stale-note" role="status" hidden
        data-end="2026-12-06T00:00+07:00" data-max-age-h="4320">
     Kajian ini membahas run SEAS5 Des 2026 (diolah 6 Des 2026, <span data-age></span> yang lalu). Run yang lebih baru belum dikaji; bulan-bulan prakiraan yang sudah lewat ditandai pada grafik.
@@ -1430,6 +1438,7 @@ aria-current="true">Climate Outlook</a>
           <li><a href="https://www.heslab-uper.com" target="_blank" rel="noopener">Website laboratorium ↗</a></li>
           <li><a href="https://heslab-uper.com/tentang/" target="_blank" rel="noopener">Tentang ↗</a></li>
           <li><a href="https://heslab-uper.com/kontak/" target="_blank" rel="noopener">Kontak ↗</a></li>
+          <li><a href="https://heslab-uper.com/lapor-banjir/" target="_blank" rel="noopener">Lapor Banjir ↗</a></li>
           <li><a href="https://heslab-uper.com/kebijakan-privasi/" target="_blank" rel="noopener">Kebijakan Privasi ↗</a></li>
         </ul>
       </div>
@@ -1441,7 +1450,7 @@ aria-current="true">Climate Outlook</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 06-12-2026 21:17 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 22-12-2026 12:40 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1651,6 +1660,19 @@ aria-current="true">Climate Outlook</a>
    * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
    */
   var jsonCache = {};
+  /* Plotly yang dimuat async (<script id="plotly-js" async>, halaman /fews/ sejak 2026-12-14): angka dan tabel tidak
+     menunggu ±3,5 MB Plotly pada kunjungan pertama; hanya peta yang menunggu. Halaman dengan tag biasa: Plotly sudah
+     ada, langsung selesai. */
+  H.whenPlotly = function () {
+    if (global.Plotly) return Promise.resolve(global.Plotly);
+    var s = document.getElementById("plotly-js");
+    if (!s) return Promise.reject(new Error("Plotly tidak dimuat (tag plotly-js tidak ada)"));
+    return new Promise(function (resolve, reject) {
+      s.addEventListener("load", function () { resolve(global.Plotly); });
+      s.addEventListener("error", function () { reject(new Error("Gagal memuat Plotly")); });
+    });
+  };
+
   H.fetchJSON = function (url) {
     if (!jsonCache[url]) {
       jsonCache[url] = fetch(url).then(function (r) {
@@ -1941,6 +1963,83 @@ aria-current="true">Climate Outlook</a>
 
   /* Tautan "Peta sungai" kecil di bawah nama WS; hanya tampil di ponsel, saat kolom Peta sungai disembunyikan
      (portal.css .ws-peta, pemilik 2026-11-28, I1). Sama dengan templat fews.html.j2 / streamflow.html.j2. */
+  /* Cari lokasi "lintang, bujur" di peta (pemilik 2026-12-13): derajat desimal, lintang selatan negatif
+     (mis. -7.09, 110.92); "bujur, lintang" juga diterima bila angka pertama lebih dari 90. null bila bukan
+     koordinat. */
+  H.parseLatLon = function (s) {
+    var m = String(s || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m) return null;
+    var a = +m[1], b = +m[2], lat = a, lon = b;
+    if (Math.abs(a) > 90 && Math.abs(b) <= 90) { lat = b; lon = a; }
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+    return { lat: lat, lon: lon };
+  };
+
+  H.latLonText = function (pt) {
+    return "lintang " + pt.lat.toFixed(4) + ", bujur " + pt.lon.toFixed(4);
+  };
+
+  function inRings(rings, x, y) {          // genap-ganjil atas semua cincin satu poligon (lubang ikut)
+    var c = false;
+    rings.forEach(function (g) {
+      for (var i = 0, j = g.length - 1; i < g.length; j = i++) {
+        var xi = g[i][0], yi = g[i][1], xj = g[j][0], yj = g[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+      }
+    });
+    return c;
+  }
+
+  /* Fitur GeoJSON (Polygon/MultiPolygon, lon/lat) pertama yang memuat titik, atau null. */
+  H.featureAt = function (features, lon, lat) {
+    for (var i = 0; i < features.length; i++) {
+      var f = features[i], g = f && f.geometry;
+      if (!g) continue;
+      var polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+      for (var k = 0; k < polys.length; k++) if (inRings(polys[k], lon, lat)) return f;
+    }
+    return null;
+  };
+
+  /* Penanda titik yang dicari: satu jejak scattermapbox di akhir (diganti pada cari berikutnya). Lingkaran gelap
+     dengan isi putih, karena penanda mapbox tidak punya garis tepi. */
+  H.markPoint = function (el, pt) {
+    var tr = {
+      type: "scattermapbox", lat: [pt.lat, pt.lat], lon: [pt.lon, pt.lon], mode: "markers",
+      marker: { size: [17, 9], color: ["#231F20", "#ffffff"] },
+      text: [H.latLonText(pt), H.latLonText(pt)], hoverinfo: "text", showlegend: false
+    };
+    var del = el._hesTitik != null && el.data[el._hesTitik] ? Plotly.deleteTraces(el, el._hesTitik) : Promise.resolve();
+    return del.then(function () { return Plotly.addTraces(el, tr); }).then(function () { el._hesTitik = el.data.length - 1; });
+  };
+
+  /* Perbesar ke titik: zoom dulu, baru pusat (peta dikunci ke batas Indonesia, lihat map_daily.js zoomTo). */
+  H.zoomToPoint = function (el, pt, zoom) {
+    return Plotly.relayout(el, { "mapbox.zoom": zoom || 8 }).then(function () {
+      return Plotly.relayout(el, { "mapbox.center": { lon: pt.lon, lat: pt.lat } });
+    });
+  };
+
+  /* Tampilan awal peta nasional pada WS yang tersedia (pemilik 2026-12-14, "tampilan 4": tiga WS di Jawa Barat
+     tampak sebesar titik di peta seluruh Indonesia). boxes: [barat, selatan, timur, utara] tiap WS (bbox di
+     index.json); kotak gabungannya diperbesar dengan ruang di sekeliling (-0.6) dan zoom paling dekat 7.5 agar
+     wilayah sekitarnya ikut terlihat; tidak pernah lebih jauh dari minZoom (seluruh Indonesia). Hanya menghitung
+     {zoom, center} untuk layout SEBELUM newPlot (relayout sesudahnya, sebelum gaya peta dasar selesai dimuat,
+     gagal "reading 'version'", diuji 2026-12-14; lihat map_forecast.js). null = tampilan seluruh Indonesia. */
+  H.vistaKotak = function (el, boxes, minZoom) {
+    var b = (boxes || []).filter(function (x) { return x && x.length === 4; });
+    if (!b.length) return null;
+    var u = {
+      west: Math.min.apply(null, b.map(function (x) { return x[0]; })),
+      south: Math.min.apply(null, b.map(function (x) { return x[1]; })),
+      east: Math.max.apply(null, b.map(function (x) { return x[2]; })),
+      north: Math.max.apply(null, b.map(function (x) { return x[3]; }))
+    };
+    var z = Math.min(7.5, H.zoomMinimum(el, u) - 0.6);
+    if (!(z > minZoom)) return null;
+    return { zoom: z, center: { lon: (u.west + u.east) / 2, lat: (u.south + u.north) / 2 } };
+  };
+
   H.wsMapLink = function (url) {
     return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
   };
@@ -2516,4 +2615,4 @@ aria-current="true">Climate Outlook</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 5c434aaade83acd5 -->
+<!-- heslab-content: ada2a115d0fb9433 -->
