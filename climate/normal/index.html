@@ -1249,12 +1249,25 @@ aria-current="true">Climate Outlook</a>
         </select>
       </div>
       <div class="field">
+        <label for="cn-year">Bandingkan tahun</label>
+        <select id="cn-year">
+          <option value="">Normal saja</option>
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="cn-search">Cari kabupaten/kota</label>
         <input id="cn-search" type="search" list="cn-list" autocomplete="off" disabled
                placeholder="Ketik nama wilayah" style="width:100%;box-sizing:border-box;min-height:38px">
         <datalist id="cn-list"></datalist>
       </div>
     </div>
+    <p class="fc-small" id="cn-search-msg" role="status" hidden></p>
 
     <div class="playbar">
       <button class="btn" id="cn-prev" type="button" aria-label="Bulan sebelumnya">◀</button>
@@ -1265,7 +1278,9 @@ aria-current="true">Climate Outlook</a>
 
     <div class="plot" id="plot-cn-map" role="img"
          aria-label="Peta normal bulanan per kabupaten/kota"></div>
+    <p class="fc-legend-title" id="cn-legend-title" style="margin-top:var(--sp-3)" hidden></p>
     <ul class="legend" id="cn-legend"></ul>
+    <p class="fc-small" id="cn-partial" role="status" hidden></p>
     <p class="fc-small">Kelas warna sama untuk semua bulan, jadi antarbulan bisa dibandingkan langsung.
 Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
       terlalu kecil.</p>
@@ -1283,6 +1298,9 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
       <p id="cn-nodata" hidden>Data tidak tersedia: porsi daratnya di grid 0,1° terlalu kecil.</p>
     </div>
     <div id="cn-values" hidden>
+      <p class="fc-small" id="cn-key" hidden>Garis penuh: <strong data-year></strong>. Garis putus-putus: normal
+        1991–2020. Pita abu-abu: variasi biasa antartahun (±1 simpangan baku). Nilai di dalam pita masih
+        termasuk variasi biasa.</p>
       <div style="display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
         <div class="plot" id="plot-cn-temperature" style="min-height:0;height:260px;min-width:0" role="img"
              aria-label="Grafik 12 bulan: Suhu maksimum dan Suhu minimum"></div>
@@ -1310,6 +1328,21 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
           <tbody id="cn-tbody"></tbody>
         </table>
       </div>
+      <div class="tablewrap" id="cn-diff" style="margin-top:var(--sp-4)" hidden>
+        <table class="data">
+          <caption>Selisih <span data-year></span> terhadap normal 1991–2020</caption>
+          <thead><tr>
+            <th scope="col">Bulan</th>
+            <th scope="col" class="num">Tmax <span style="text-transform:none">(°C)</span></th>
+            <th scope="col" class="num">Tmin <span style="text-transform:none">(°C)</span></th>
+            <th scope="col" class="num">RH <span style="text-transform:none">(poin %)</span></th>
+            <th scope="col" class="num">Angin 2 m <span style="text-transform:none">(m/s)</span></th>
+            <th scope="col" class="num">Radiasi <span style="text-transform:none">(MJ/m²/hari)</span></th>
+            <th scope="col" class="num">ETo <span style="text-transform:none">(mm/hari)</span></th>
+          </tr></thead>
+          <tbody id="cn-diff-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -1328,7 +1361,7 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
       <dt>Produk</dt>
       <dd>Data harian reanalysis pada grid 0,1° (sekitar 11 km), diturunkan dari ERA5.</dd>
       <dt>Pengolahan</dt>
-      <dd>Diolah HESLab: nilai harian per sel dirata-rata per kabupaten/kota menurut luas sel daratnya, lalu dirata-rata per bulan kalender selama periode normal. Kelembapan relatif dihitung dari suhu titik embun dan suhu maksimum-minimum, dan angin 2 m dari angin 10 m, keduanya menurut FAO-56. ETo adalah Penman-Monteith FAO-56 dari AgERA5.</dd>
+      <dd>Diolah HESLab: nilai harian per sel dirata-rata per kabupaten/kota menurut luas sel daratnya, lalu dirata-rata per bulan kalender selama periode normal. Kelembapan relatif dihitung dari suhu titik embun dan suhu maksimum-minimum, dan angin 2 m dari angin 10 m, keduanya menurut FAO-56. ETo adalah Penman-Monteith FAO-56 dari AgERA5. Pembanding tahun: rerata harian bulan itu dikurangi normalnya, hanya untuk bulan yang datanya penuh; variasi biasa antartahun adalah satu simpangan baku rerata bulanan selama periode normal.</dd>
       <dt>Lisensi</dt>
       <dd>Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Data asli berlisensi
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0 ↗</a>.</dd>
@@ -1397,7 +1430,7 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 22-12-2026 12:40 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 22-12-2026 14:25 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1442,7 +1475,7 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
   });
 })();
 </script>
-<script id="payload" type="application/json">{"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/regions.json","geojson_url":"../../assets/geo/kabupaten.geojson","featureidkey":"properties.kab_id","period":"1991–2020","months":["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],"variables":[{"k":"tmax","label":"Suhu maksimum","short":"Tmax","unit":"°C","source_unit":"degC","decimals":1,"chart":"temperature","color":"#C8452B","classes":[{"min":null,"max":22,"color":"#FFFFB2","legend":"< 22 °C"},{"min":22,"max":24,"color":"#FED976","legend":"22–24 °C"},{"min":24,"max":26,"color":"#FEB24C","legend":"24–26 °C"},{"min":26,"max":28,"color":"#FD8D3C","legend":"26–28 °C"},{"min":28,"max":30,"color":"#FC4E2A","legend":"28–30 °C"},{"min":30,"max":32,"color":"#E31A1C","legend":"30–32 °C"},{"min":32,"max":null,"color":"#B10026","legend":"≥ 32 °C"}]},{"k":"tmin","label":"Suhu minimum","short":"Tmin","unit":"°C","source_unit":"degC","decimals":1,"chart":"temperature","color":"#2C7BB6","classes":[{"min":null,"max":16,"color":"#FFFFB2","legend":"< 16 °C"},{"min":16,"max":18,"color":"#FED976","legend":"16–18 °C"},{"min":18,"max":20,"color":"#FEB24C","legend":"18–20 °C"},{"min":20,"max":22,"color":"#FD8D3C","legend":"20–22 °C"},{"min":22,"max":24,"color":"#FC4E2A","legend":"22–24 °C"},{"min":24,"max":26,"color":"#E31A1C","legend":"24–26 °C"},{"min":26,"max":null,"color":"#B10026","legend":"≥ 26 °C"}]},{"k":"rh","label":"Kelembapan relatif","short":"RH","unit":"%","source_unit":"%","decimals":0,"chart":"rh","color":"#1B7F79","classes":[{"min":null,"max":65,"color":"#F0F9E8","legend":"< 65 %"},{"min":65,"max":70,"color":"#CCEBC5","legend":"65–70 %"},{"min":70,"max":75,"color":"#A8DDB5","legend":"70–75 %"},{"min":75,"max":80,"color":"#7BCCC4","legend":"75–80 %"},{"min":80,"max":85,"color":"#43A2CA","legend":"80–85 %"},{"min":85,"max":null,"color":"#0868AC","legend":"≥ 85 %"}]},{"k":"wind2m","label":"Kecepatan angin 2 m","short":"Angin 2 m","unit":"m/s","source_unit":"m s-1","decimals":1,"chart":"wind2m","color":"#6A51A3","classes":[{"min":null,"max":1,"color":"#F2F0F7","legend":"< 1 m/s"},{"min":1,"max":1.5,"color":"#DADAEB","legend":"1–1,5 m/s"},{"min":1.5,"max":2,"color":"#BCBDDC","legend":"1,5–2 m/s"},{"min":2,"max":2.5,"color":"#9E9AC8","legend":"2–2,5 m/s"},{"min":2.5,"max":3,"color":"#756BB1","legend":"2,5–3 m/s"},{"min":3,"max":null,"color":"#54278F","legend":"≥ 3 m/s"}]},{"k":"radiation","label":"Radiasi matahari","short":"Radiasi","unit":"MJ/m²/hari","source_unit":"MJ m-2 d-1","decimals":1,"chart":"radiation","color":"#B8661D","classes":[{"min":null,"max":14,"color":"#FFFFD4","legend":"< 14 MJ/m²/hari"},{"min":14,"max":16,"color":"#FEE391","legend":"14–16 MJ/m²/hari"},{"min":16,"max":18,"color":"#FEC44F","legend":"16–18 MJ/m²/hari"},{"min":18,"max":20,"color":"#FE9929","legend":"18–20 MJ/m²/hari"},{"min":20,"max":22,"color":"#D95F0E","legend":"20–22 MJ/m²/hari"},{"min":22,"max":null,"color":"#993404","legend":"≥ 22 MJ/m²/hari"}]},{"k":"eto","label":"Evapotranspirasi acuan (ETo)","short":"ETo","unit":"mm/hari","source_unit":"mm d-1","decimals":1,"chart":"eto","color":"#2E7D32","classes":[{"min":null,"max":3,"color":"#FFFFCC","legend":"< 3 mm/hari"},{"min":3,"max":3.5,"color":"#D9F0A3","legend":"3–3,5 mm/hari"},{"min":3.5,"max":4,"color":"#ADDD8E","legend":"3,5–4 mm/hari"},{"min":4,"max":4.5,"color":"#78C679","legend":"4–4,5 mm/hari"},{"min":4.5,"max":5,"color":"#31A354","legend":"4,5–5 mm/hari"},{"min":5,"max":null,"color":"#006837","legend":"≥ 5 mm/hari"}]}],"nodata":{"label":"Data tidak tersedia: porsi daratnya di grid 0,1° terlalu kecil","color":"#AEB9BE","opacity":0.45,"line_color":"#8C999F","line_width":0.6,"note":"Wilayah abu-abu berarti nilainya tidak tersedia, bukan berarti tidak hujan. Penyebab yang mungkin: retrieval satelit gagal, wilayah di luar cakupan produk, atau berkas belum lengkap saat halaman dibangun."},"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5},"height":{"min":280,"max":720}}</script>
+<script id="payload" type="application/json">{"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/regions.json","spread_url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/spread.json","years":[{"year":2021,"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/year_2021.json","partial":[]},{"year":2022,"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/year_2022.json","partial":[]},{"year":2023,"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/year_2023.json","partial":[]},{"year":2024,"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/year_2024.json","partial":[]},{"year":2025,"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/year_2025.json","partial":[]},{"year":2026,"url":"https://data.heslab-uper.com/portal/assets/data/climate-normal/year_2026.json","partial":[11]}],"geojson_url":"../../assets/geo/kabupaten.geojson","featureidkey":"properties.kab_id","period":"1991–2020","months":["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],"variables":[{"k":"tmax","label":"Suhu maksimum","short":"Tmax","unit":"°C","source_unit":"degC","decimals":1,"chart":"temperature","color":"#C8452B","classes":[{"min":null,"max":22,"color":"#FFFFB2","legend":"< 22 °C"},{"min":22,"max":24,"color":"#FED976","legend":"22–24 °C"},{"min":24,"max":26,"color":"#FEB24C","legend":"24–26 °C"},{"min":26,"max":28,"color":"#FD8D3C","legend":"26–28 °C"},{"min":28,"max":30,"color":"#FC4E2A","legend":"28–30 °C"},{"min":30,"max":32,"color":"#E31A1C","legend":"30–32 °C"},{"min":32,"max":null,"color":"#B10026","legend":"≥ 32 °C"}],"diff_decimals":1,"diff_unit":"°C","diff_classes":[{"min":null,"max":-1.5,"color":"#2166AC","legend":"< −1,5 °C"},{"min":-1.5,"max":-1,"color":"#4393C3","legend":"−1,5 s.d. −1 °C"},{"min":-1,"max":-0.5,"color":"#92C5DE","legend":"−1 s.d. −0,5 °C"},{"min":-0.5,"max":-0.25,"color":"#D1E5F0","legend":"−0,5 s.d. −0,25 °C"},{"min":-0.25,"max":0.25,"color":"#F7F7F7","legend":"−0,25 s.d. 0,25 °C"},{"min":0.25,"max":0.5,"color":"#FDDBC7","legend":"0,25 s.d. 0,5 °C"},{"min":0.5,"max":1,"color":"#F4A582","legend":"0,5 s.d. 1 °C"},{"min":1,"max":1.5,"color":"#D6604D","legend":"1 s.d. 1,5 °C"},{"min":1.5,"max":null,"color":"#B2182B","legend":"≥ 1,5 °C"}]},{"k":"tmin","label":"Suhu minimum","short":"Tmin","unit":"°C","source_unit":"degC","decimals":1,"chart":"temperature","color":"#2C7BB6","classes":[{"min":null,"max":16,"color":"#FFFFB2","legend":"< 16 °C"},{"min":16,"max":18,"color":"#FED976","legend":"16–18 °C"},{"min":18,"max":20,"color":"#FEB24C","legend":"18–20 °C"},{"min":20,"max":22,"color":"#FD8D3C","legend":"20–22 °C"},{"min":22,"max":24,"color":"#FC4E2A","legend":"22–24 °C"},{"min":24,"max":26,"color":"#E31A1C","legend":"24–26 °C"},{"min":26,"max":null,"color":"#B10026","legend":"≥ 26 °C"}],"diff_decimals":1,"diff_unit":"°C","diff_classes":[{"min":null,"max":-1.5,"color":"#2166AC","legend":"< −1,5 °C"},{"min":-1.5,"max":-1,"color":"#4393C3","legend":"−1,5 s.d. −1 °C"},{"min":-1,"max":-0.5,"color":"#92C5DE","legend":"−1 s.d. −0,5 °C"},{"min":-0.5,"max":-0.25,"color":"#D1E5F0","legend":"−0,5 s.d. −0,25 °C"},{"min":-0.25,"max":0.25,"color":"#F7F7F7","legend":"−0,25 s.d. 0,25 °C"},{"min":0.25,"max":0.5,"color":"#FDDBC7","legend":"0,25 s.d. 0,5 °C"},{"min":0.5,"max":1,"color":"#F4A582","legend":"0,5 s.d. 1 °C"},{"min":1,"max":1.5,"color":"#D6604D","legend":"1 s.d. 1,5 °C"},{"min":1.5,"max":null,"color":"#B2182B","legend":"≥ 1,5 °C"}]},{"k":"rh","label":"Kelembapan relatif","short":"RH","unit":"%","source_unit":"%","decimals":0,"chart":"rh","color":"#1B7F79","classes":[{"min":null,"max":65,"color":"#F0F9E8","legend":"< 65 %"},{"min":65,"max":70,"color":"#CCEBC5","legend":"65–70 %"},{"min":70,"max":75,"color":"#A8DDB5","legend":"70–75 %"},{"min":75,"max":80,"color":"#7BCCC4","legend":"75–80 %"},{"min":80,"max":85,"color":"#43A2CA","legend":"80–85 %"},{"min":85,"max":null,"color":"#0868AC","legend":"≥ 85 %"}],"diff_decimals":1,"diff_unit":"poin %","diff_classes":[{"min":null,"max":-6,"color":"#8C510A","legend":"< −6 poin %"},{"min":-6,"max":-4,"color":"#BF812D","legend":"−6 s.d. −4 poin %"},{"min":-4,"max":-2,"color":"#DFC27D","legend":"−4 s.d. −2 poin %"},{"min":-2,"max":-1,"color":"#F6E8C3","legend":"−2 s.d. −1 poin %"},{"min":-1,"max":1,"color":"#F5F5F5","legend":"−1 s.d. 1 poin %"},{"min":1,"max":2,"color":"#C7EAE5","legend":"1 s.d. 2 poin %"},{"min":2,"max":4,"color":"#80CDC1","legend":"2 s.d. 4 poin %"},{"min":4,"max":6,"color":"#35978F","legend":"4 s.d. 6 poin %"},{"min":6,"max":null,"color":"#01665E","legend":"≥ 6 poin %"}]},{"k":"wind2m","label":"Kecepatan angin 2 m","short":"Angin 2 m","unit":"m/s","source_unit":"m s-1","decimals":1,"chart":"wind2m","color":"#6A51A3","classes":[{"min":null,"max":1,"color":"#F2F0F7","legend":"< 1 m/s"},{"min":1,"max":1.5,"color":"#DADAEB","legend":"1–1,5 m/s"},{"min":1.5,"max":2,"color":"#BCBDDC","legend":"1,5–2 m/s"},{"min":2,"max":2.5,"color":"#9E9AC8","legend":"2–2,5 m/s"},{"min":2.5,"max":3,"color":"#756BB1","legend":"2,5–3 m/s"},{"min":3,"max":null,"color":"#54278F","legend":"≥ 3 m/s"}],"diff_decimals":2,"diff_unit":"m/s","diff_classes":[{"min":null,"max":-0.5,"color":"#542788","legend":"< −0,5 m/s"},{"min":-0.5,"max":-0.3,"color":"#8073AC","legend":"−0,5 s.d. −0,3 m/s"},{"min":-0.3,"max":-0.2,"color":"#B2ABD2","legend":"−0,3 s.d. −0,2 m/s"},{"min":-0.2,"max":-0.1,"color":"#D8DAEB","legend":"−0,2 s.d. −0,1 m/s"},{"min":-0.1,"max":0.1,"color":"#F7F7F7","legend":"−0,1 s.d. 0,1 m/s"},{"min":0.1,"max":0.2,"color":"#FEE0B6","legend":"0,1 s.d. 0,2 m/s"},{"min":0.2,"max":0.3,"color":"#FDB863","legend":"0,2 s.d. 0,3 m/s"},{"min":0.3,"max":0.5,"color":"#E08214","legend":"0,3 s.d. 0,5 m/s"},{"min":0.5,"max":null,"color":"#B35806","legend":"≥ 0,5 m/s"}]},{"k":"radiation","label":"Radiasi matahari","short":"Radiasi","unit":"MJ/m²/hari","source_unit":"MJ m-2 d-1","decimals":1,"chart":"radiation","color":"#B8661D","classes":[{"min":null,"max":14,"color":"#FFFFD4","legend":"< 14 MJ/m²/hari"},{"min":14,"max":16,"color":"#FEE391","legend":"14–16 MJ/m²/hari"},{"min":16,"max":18,"color":"#FEC44F","legend":"16–18 MJ/m²/hari"},{"min":18,"max":20,"color":"#FE9929","legend":"18–20 MJ/m²/hari"},{"min":20,"max":22,"color":"#D95F0E","legend":"20–22 MJ/m²/hari"},{"min":22,"max":null,"color":"#993404","legend":"≥ 22 MJ/m²/hari"}],"diff_decimals":1,"diff_unit":"MJ/m²/hari","diff_classes":[{"min":null,"max":-3,"color":"#542788","legend":"< −3 MJ/m²/hari"},{"min":-3,"max":-2,"color":"#8073AC","legend":"−3 s.d. −2 MJ/m²/hari"},{"min":-2,"max":-1,"color":"#B2ABD2","legend":"−2 s.d. −1 MJ/m²/hari"},{"min":-1,"max":-0.5,"color":"#D8DAEB","legend":"−1 s.d. −0,5 MJ/m²/hari"},{"min":-0.5,"max":0.5,"color":"#F7F7F7","legend":"−0,5 s.d. 0,5 MJ/m²/hari"},{"min":0.5,"max":1,"color":"#FEE0B6","legend":"0,5 s.d. 1 MJ/m²/hari"},{"min":1,"max":2,"color":"#FDB863","legend":"1 s.d. 2 MJ/m²/hari"},{"min":2,"max":3,"color":"#E08214","legend":"2 s.d. 3 MJ/m²/hari"},{"min":3,"max":null,"color":"#B35806","legend":"≥ 3 MJ/m²/hari"}]},{"k":"eto","label":"Evapotranspirasi acuan (ETo)","short":"ETo","unit":"mm/hari","source_unit":"mm d-1","decimals":1,"chart":"eto","color":"#2E7D32","classes":[{"min":null,"max":3,"color":"#FFFFCC","legend":"< 3 mm/hari"},{"min":3,"max":3.5,"color":"#D9F0A3","legend":"3–3,5 mm/hari"},{"min":3.5,"max":4,"color":"#ADDD8E","legend":"3,5–4 mm/hari"},{"min":4,"max":4.5,"color":"#78C679","legend":"4–4,5 mm/hari"},{"min":4.5,"max":5,"color":"#31A354","legend":"4,5–5 mm/hari"},{"min":5,"max":null,"color":"#006837","legend":"≥ 5 mm/hari"}],"diff_decimals":2,"diff_unit":"mm/hari","diff_classes":[{"min":null,"max":-0.75,"color":"#542788","legend":"< −0,75 mm/hari"},{"min":-0.75,"max":-0.5,"color":"#8073AC","legend":"−0,75 s.d. −0,5 mm/hari"},{"min":-0.5,"max":-0.25,"color":"#B2ABD2","legend":"−0,5 s.d. −0,25 mm/hari"},{"min":-0.25,"max":-0.1,"color":"#D8DAEB","legend":"−0,25 s.d. −0,1 mm/hari"},{"min":-0.1,"max":0.1,"color":"#F7F7F7","legend":"−0,1 s.d. 0,1 mm/hari"},{"min":0.1,"max":0.25,"color":"#FEE0B6","legend":"0,1 s.d. 0,25 mm/hari"},{"min":0.25,"max":0.5,"color":"#FDB863","legend":"0,25 s.d. 0,5 mm/hari"},{"min":0.5,"max":0.75,"color":"#E08214","legend":"0,5 s.d. 0,75 mm/hari"},{"min":0.75,"max":null,"color":"#B35806","legend":"≥ 0,75 mm/hari"}]}],"nodata":{"label":"Data tidak tersedia: porsi daratnya di grid 0,1° terlalu kecil","color":"#AEB9BE","opacity":0.45,"line_color":"#8C999F","line_width":0.6,"note":"Wilayah abu-abu berarti nilainya tidak tersedia, bukan berarti tidak hujan. Penyebab yang mungkin: retrieval satelit gagal, wilayah di luar cakupan produk, atau berkas belum lengkap saat halaman dibangun."},"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5},"height":{"min":280,"max":720}}</script>
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" integrity="sha384-7TVmlZWH60iKX5Uk7lSvQhjtcgw2tkFjuwLcXoRSR4zXTyWFJRm9aPAguMh7CIra" crossorigin="anonymous" charset="utf-8"></script>
 <script>/* ==========================================================================
    Utilitas bersama HESLab Portal.
@@ -2009,7 +2042,25 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
   /* Dibuka pada variabel pertama dan bulan berjalan menurut jam pengunjung. */
   var D = null, cur = V[0], month = new Date().getMonth(), shown = null, ready = false, B = null;
 
+  /* Tahun pembanding: year = butir P.years atau null (normal saja); Y dan S = isi year_<YYYY>.json dan spread.json. */
+  var year = null, Y = null, S = null;
+
   function value(v, i, m) { var row = D.values[v.k][i]; return row === null ? null : row[m]; }
+
+  /* Selisih tahun terpilih terhadap normal; null bila bulan belum penuh atau wilayah tanpa data. */
+  function diff(v, i, m) {
+    var row = Y.values[v.k][i], n = value(v, i, m);
+    return row === null || row[m] === null || n === null ? null : row[m] - n;
+  }
+
+  function signed(x, dec) {
+    if (x === null) return "–";
+    var s = HES.num(Math.abs(x), dec);
+    return /[1-9]/.test(s) ? (x > 0 ? "+" : "−") + s : s;      // yang dibulatkan ke nol tanpa tanda
+  }
+
+  function isPartial(m) { return !!year && year.partial.indexOf(m) >= 0; }
+  function monthHasData(m) { return D.ids.some(function (_, i) { return diff(cur, i, m) !== null; }); }
 
   function classIndex(classes, x) {
     for (var j = 0; j < classes.length; j++) {
@@ -2026,34 +2077,79 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
 
   function title(i) { return "<b>" + HES.esc(D.names[i]) + "</b><br>" + HES.esc(D.provinces[i]) + "<br>"; }
 
+  function classes() { return year ? cur.diff_classes : cur.classes; }
+
   /* Data satu tampilan peta; wilayah tanpa nilai z = null, digambar jejak kedua (nodataTrace). */
   function mapData() {
+    var x = D.ids.map(function (_, i) { return year ? diff(cur, i, month) : value(cur, i, month); });
+    var empty = D.ids.filter(function (_, i) { return x[i] === null; });
     return {
-      z: D.ids.map(function (_, i) {
-        var x = value(cur, i, month);
-        return x === null ? null : classIndex(cur.classes, x);
+      z: x.map(function (v) { return v === null ? null : classIndex(classes(), v); }),
+      text: x.map(function (v, i) {
+        var t = title(i) + cur.label + ": ";
+        t += year
+          ? HES.num(v === null ? null : Y.values[cur.k][i][month], cur.decimals) + " " + cur.unit + " (" + year.year +
+            ")<br>Selisih: " + signed(v, cur.diff_decimals) + " " + cur.diff_unit
+          : HES.num(v, cur.decimals) + " " + cur.unit;
+        return t + "<br><i>klik untuk 12 bulan</i>";
       }),
-      text: D.ids.map(function (_, i) {
-        return title(i) + cur.label + ": " + HES.num(value(cur, i, month), cur.decimals) + " " + cur.unit +
-          "<br><i>klik untuk 12 bulan</i>";
+      empty: empty,
+      emptyText: empty.map(function (id) {
+        var i = D.ids.indexOf(id);
+        return title(i) + (value(cur, i, month) === null ? P.nodata.label : "Data bulan ini " + (isPartial(month) ? "belum lengkap" : "belum tersedia"));
       })
     };
   }
 
   function labels() {
-    $("cn-stamp").textContent = P.months[month] + " · " + P.period;
+    $("cn-stamp").textContent = P.months[month] + " · " + (year ? year.year + " − normal" : P.period);
     slider.value = String(month);
-    HES.renderLegend($("cn-legend"), cur.classes, cur.unit, P.nodata);
+    var gap = !!year && !monthHasData(month), why = isPartial(month) ? "belum lengkap" : "belum tersedia";
+    HES.renderLegend($("cn-legend"), classes(), cur.unit, !gap ? P.nodata
+      : { color: P.nodata.color, opacity: P.nodata.opacity, label: "Data bulan ini " + why });
+    $("cn-legend-title").hidden = !year;
+    if (year) $("cn-legend-title").textContent = "Selisih " + year.year + " terhadap normal " + P.period;
+    $("cn-partial").hidden = !gap;
+    if (gap) {
+      $("cn-partial").textContent = "Data " + P.months[month] + " " + year.year +
+        " " + why + ", jadi selisihnya tidak dihitung.";
+    }
   }
 
   function redraw() {
     labels();
     if (ready) {
       var d = mapData();
-      Plotly.restyle(mapEl, { z: [d.z], text: [d.text], zmax: cur.classes.length,
-                              colorscale: [colorscale(cur.classes)] }, [0]);
+      Plotly.restyle(mapEl, { z: [d.z], text: [d.text], zmax: classes().length,
+                              colorscale: [colorscale(classes())] }, [0]);
+      Plotly.restyle(mapEl, { locations: [d.empty], z: [d.empty.map(function () { return 0; })],
+                              text: [d.emptyText] }, [1]);
     }
     if (shown !== null) table(shown);
+  }
+
+  /* Pilihan tahun; berkasnya diambil sekali. Jawaban yang datang sesudah pilihan berganti diabaikan. */
+  function setYear(text) {
+    var pick = P.years.filter(function (y) { return String(y.year) === text; })[0] || null;
+    function apply(y, s) {
+      if ($("cn-year").value !== text) return;
+      year = pick; Y = y; S = s || S;
+      /* Bulan yang belum penuh: pindah ke bulan penuh terakhir tahun itu. */
+      if (year && !monthHasData(month)) {
+        for (var m = 11; m >= 0; m--) { if (monthHasData(m)) { month = m; break; } }
+      }
+      redraw();
+      if (shown !== null) detail(shown);
+    }
+    if (!pick) { apply(null); return; }
+    Promise.all([HES.fetchJSON(pick.url), HES.fetchJSON(P.spread_url)]).then(function (r) {
+      apply(r[0], r[1]);
+    }).catch(function () {
+      if ($("cn-year").value !== text) return;
+      $("cn-year").value = year ? String(year.year) : "";       // tetap pada tampilan sebelumnya
+      $("cn-partial").hidden = false;
+      $("cn-partial").textContent = "Data " + text + " tidak dapat dimuat. Coba pilih lagi.";
+    });
   }
 
   function setMonth(m) { month = (m + 12) % 12; redraw(); }
@@ -2065,6 +2161,36 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
         V.map(function (v) { return '<td class="num">' + HES.num(value(v, i, m), v.decimals) + "</td>"; }).join("") +
         "</tr>";
     }).join("");
+    if (year) diffTable(i);
+  }
+
+  function diffTable(i) {
+    $("cn-diff-tbody").innerHTML = P.months.map(function (name, m) {
+      return "<tr" + (m === month ? ' class="is-current"' : "") + "><td>" + HES.esc(name) +
+        (isPartial(m) ? " (belum lengkap)" : "") + "</td>" + V.map(function (v) {
+          return '<td class="num">' + signed(diff(v, i, m), v.diff_decimals) + "</td>";
+        }).join("") + "</tr>";
+    }).join("");
+  }
+
+  /* Jejak satu variabel: normal saja, atau pita ±1 simpangan baku + normal putus-putus + tahun terpilih. */
+  function traces(v, i) {
+    var normal = D.values[v.k][i];
+    function line(y, name, style, legend) {
+      return { x: P.months, y: y, type: "scatter", mode: "lines+markers", name: v.label, showlegend: legend,
+               line: { color: v.color, width: style.width, dash: style.dash }, marker: { size: style.size },
+               hovertemplate: v.short + name + " %{y:." + v.decimals + "f} " + v.unit + "<extra></extra>" };
+    }
+    if (!year) return [line(normal, "", { width: 2.2, dash: "solid", size: 6 }, true)];
+    var sd = S.values[v.k][i];
+    function edge(sign, fill) {
+      return { x: P.months, y: normal.map(function (n, m) { return n + sign * sd[m]; }), type: "scatter",
+               mode: "lines", line: { width: 0 }, fill: fill, fillcolor: "rgba(90,100,110,0.18)",
+               hoverinfo: "skip", showlegend: false };
+    }
+    return [edge(-1, "none"), edge(1, "tonexty"),
+            line(normal, " normal", { width: 1.5, dash: "dash", size: 3 }, false),
+            line(Y.values[v.k][i], " " + year.year, { width: 2.4, dash: "solid", size: 6 }, true)];
   }
 
   function charts(i) {
@@ -2075,15 +2201,13 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
     });
     order.forEach(function (key) {
       var g = groups[key], many = g.length > 1;
-      Plotly.react($("plot-cn-" + key), g.map(function (v) {
-        return { x: P.months, y: D.values[v.k][i], type: "scatter", mode: "lines+markers", name: v.label,
-                 line: { color: v.color, width: 2.2 }, marker: { size: 6 },
-                 hovertemplate: v.short + " %{y:." + v.decimals + "f} " + v.unit + "<extra></extra>" };
-      }), {
+      var data = [];
+      g.forEach(function (v) { data = data.concat(traces(v, i)); });
+      Plotly.react($("plot-cn-" + key), data, {
         title: { text: (many ? "Suhu maksimum dan minimum" : g[0].label) + " (" + g[0].unit + ")",
                  font: { size: 13 }, x: 0, xanchor: "left" },
         margin: { t: 34, r: 10, b: many ? 48 : 28, l: 40 }, font: FONT, showlegend: many, separators: ",.",
-        legend: { orientation: "h", y: -0.16, font: { size: 11 } }, hovermode: "x unified",
+        legend: { orientation: "h", y: -0.16, font: { size: 11 }, traceorder: "normal" }, hovermode: "x unified",
         paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
         xaxis: { type: "category", gridcolor: GRID, tickangle: 0, fixedrange: true,
                  tickvals: HES.narrow() ? P.months.filter(function (_, m) { return m % 2 === 0; }) : P.months },
@@ -2101,6 +2225,13 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
     $("cn-prov").textContent = D.provinces[i];
     $("cn-nodata").hidden = has;
     $("cn-values").hidden = !has;
+    $("cn-search-msg").hidden = true;
+    $("cn-key").hidden = $("cn-diff").hidden = !year;
+    if (year) {
+      [].forEach.call(document.querySelectorAll("#cn-values [data-year]"), function (el) {
+        el.textContent = year.year;
+      });
+    }
     if (has) { table(i); charts(i); }
   }
 
@@ -2131,20 +2262,40 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
     $("cn-list").innerHTML = names.map(function (s) { return '<option value="' + HES.esc(s) + '"></option>'; }).join("");
     search.disabled = false;
     search.addEventListener("input", function () {
+      $("cn-search-msg").hidden = true;
       var k = names.indexOf(search.value);
       if (k >= 0) detail(k);
     });
+    /* Enter: satu wilayah cocok langsung dibuka; lebih dari satu atau tidak ada diberi pesan (pemilik 2026-12-22). */
+    search.addEventListener("keydown", function (ev) {
+      var q = search.value.trim().toLowerCase();
+      if (ev.key !== "Enter" || !q) return;
+      var hits = names.map(function (_, k) { return k; }).filter(function (k) {
+        return names[k].toLowerCase().indexOf(q) >= 0;
+      });
+      var exact = hits.filter(function (k) { return names[k].toLowerCase() === q; });
+      if (exact.length === 1) hits = exact;                  // "Bandung, Jawa Barat" juga ada di "Kota Bandung, ..."
+      if (hits.length === 1) {
+        search.value = names[hits[0]];
+        detail(hits[0]);
+        $("cn-detail-h").scrollIntoView({ behavior: HES.reducedMotion() ? "auto" : "smooth" });
+        return;
+      }
+      $("cn-search-msg").textContent = hits.length
+        ? hits.length + " wilayah cocok, pilih dari daftar." : "Wilayah tidak ditemukan.";
+      $("cn-search-msg").hidden = false;
+    });
+    $("cn-year").addEventListener("change", function () { setYear(this.value); });
 
     sizeMap();
     B = HES.fitBounds(mapEl, P.bounds);
     var d = mapData();
-    var empty = D.ids.filter(function (_, i) { return D.values[V[0].k][i] === null; });
-    var none = HES.nodataTrace(geo, P.featureidkey, empty, P.nodata);
-    none.text = empty.map(function (id) { return title(D.ids.indexOf(id)) + P.nodata.label; });
+    var none = HES.nodataTrace(geo, P.featureidkey, d.empty, P.nodata);
+    none.text = d.emptyText;
     return Plotly.newPlot(mapEl, [{
       type: "choroplethmapbox", geojson: geo, featureidkey: P.featureidkey, locations: D.ids,
-      z: d.z, text: d.text, hoverinfo: "text", zmin: 0, zmax: cur.classes.length,
-      colorscale: colorscale(cur.classes), showscale: false,
+      z: d.z, text: d.text, hoverinfo: "text", zmin: 0, zmax: classes().length,
+      colorscale: colorscale(classes()), showscale: false,
       marker: { line: { width: 0.4, color: "rgba(90,110,120,0.45)" } }
     }, none], HES.mapLayout(P.map, B), HES.plotConfig("heslab_iklim_normal"));
   }).then(function () {
@@ -2173,4 +2324,4 @@ Tanpa data: Adm. Kep. Seribu, karena porsi daratnya di grid 0,1°
 </script>
 </body>
 </html>
-<!-- heslab-content: c08bdeceb843c2e6 -->
+<!-- heslab-content: b83e5cb66d60d31f -->
