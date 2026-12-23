@@ -498,7 +498,7 @@ a:hover { color: var(--current); }
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
 .kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-a.kondisi__item {
+.kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
   border-radius: var(--radius); padding: var(--sp-3) var(--sp-4);
@@ -523,7 +523,7 @@ a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
 }
 @media (max-width: 560px) {               /* ponsel: isi sama, jarak lebih rapat */
   .kondisi__grid { gap: var(--sp-2); }
-  a.kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
+  .kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
   .kondisi__value { font-size: var(--step-1); }
 }
 
@@ -1132,6 +1132,42 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
 
+/* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
+   hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
+.kondisi__item--fews { border-left-color: #64798c; }
+.kondisi__item--fews .kondisi__value, .dk-status {
+  margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
+}
+.kondisi__item--fews .kondisi__value.is-tinggi {
+  font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; text-transform: capitalize;
+}
+.fews-catatan {
+  margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
+  font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
+}
+.fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
+.fews-resmi li { margin: 0; }
+.fews-resmi small { display: block; color: var(--muted); }
+.fews-bawah { margin: 0 0 var(--sp-5); }
+.kondisi__buka { font-size: var(--step--1); font-weight: 600; }
+.readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
+.readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
+
+/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
+.daerah-utama {
+  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
+  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+}
+.daerah-utama strong { display: block; font-size: var(--step-1); }
+.daerah-utama span { color: var(--ink-700); }
+.daerah-utama:hover { background: var(--current-soft); }
+.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* Tujuh butir menu tetap satu baris di layar sedang */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .mainnav { column-gap: var(--sp-3); }
+  .mainnav a { font-size: 0.8125rem; }
+}
+
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
@@ -1163,6 +1199,7 @@ gtag('config', 'G-Z0TXGDFW5L');
               aria-label="Buka menu" hidden>☰</button>
     </div>
     <nav class="mainnav" id="menu-utama" aria-label="Navigasi utama">
+      <div class="mainnav__item"><a href="daerah/index.html">Kondisi Daerah Saya</a></div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="rainfall/index.html"
            data-status="live"
@@ -1255,28 +1292,37 @@ gtag('config', 'G-Z0TXGDFW5L');
     </p>
   </section>
 
+  <a class="daerah-utama" href="daerah/index.html">
+    <strong>Kondisi daerah saya →</strong>
+    <span>Hujan, prakiraan, dan status sungai di kabupaten/kota Anda</span>
+  </a>
+
   <section class="kondisi" aria-labelledby="kondisi-h">
     <h2 id="kondisi-h" class="eyebrow">Kondisi terkini</h2>
-    <p class="kondisi__notice" role="status" hidden>Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</p>
     <div class="kondisi__grid">
       <a class="kondisi__item" href="rainfall/harian/nrt/index.html"
-         data-end="2026-12-22T07:00+07:00" data-max-age-h="30" data-gsmap>
+         data-end="2026-12-23T07:00+07:00" data-max-age-h="30" data-gsmap>
         <span class="kondisi__label">Hujan harian · GSMaP NRT v8</span>
-        <span class="kondisi__value">127,6 <small>mm</small></span>
-        <span class="kondisi__text">tertinggi, di Tanah Bumbu; 416 dari 516
+        <span class="kondisi__value">93,8 <small>mm</small></span>
+        <span class="kondisi__text">tertinggi, di Kota Kupang; 313 dari 516
           kabupaten/kota berhujan</span>
-        <span class="kondisi__time">Laporan Selasa, 22 Desember 2026</span>
+        <span class="kondisi__time">Laporan Rabu, 23 Desember 2026</span>
         <span class="kondisi__stale" hidden>Data belum diperbarui</span>
       </a>
-      <a class="kondisi__item" href="fews/index.html" id="kondisi-fews" data-gsmap>
+      <div class="kondisi__item kondisi__item--fews" id="kondisi-fews" data-gsmap>
         <span class="kondisi__label">Peringatan dini banjir · FEWS</span>
-        <span class="kondisi__value" data-k="value">–</span>
-        <span class="kondisi__text" data-k="text">Memuat status wilayah sungai…<noscript> Buka halaman FEWS untuk
-          melihat status terkini.</noscript></span>
+        <span class="kondisi__value" data-k="value">Memuat status…</span>
+        <p class="fews-catatan">Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
+        <span class="kondisi__text" data-k="text"><noscript>Buka halaman FEWS untuk melihat hasil model.</noscript></span>
+        <ul class="fews-resmi">
+  <li><a href="https://bpbd.jakarta.go.id/waterlevel" target="_blank" rel="noopener">Muka air resmi Ciliwung dan Jakarta (BPBD DKI Jakarta)&nbsp;↗</a> <small>Kali Bekasi dan Cisadane: ikuti BPBD setempat.</small></li>
+  <li><a href="https://siagacitarum.com/" target="_blank" rel="noopener">Muka air resmi Citarum Hulu (SIAGA CITARUM)&nbsp;↗</a> <small>Di luar Citarum Hulu: ikuti BPBD setempat.</small></li>
+  <li><a href="https://sda.pu.go.id/balai/bbwscitanduy/monitor-tma" target="_blank" rel="noopener">Muka air resmi Citanduy (BBWS Citanduy)&nbsp;↗</a></li>
+</ul>
+
         <span class="kondisi__time" data-k="time"></span>
-        <span class="kondisi__stale" hidden>Data belum diperbarui</span>
-        <span class="kondisi__fine">Hasil model riset, bukan peringatan resmi.</span>
-      </a>
+        <a class="kondisi__buka" href="fews/index.html">Buka FEWS →</a>
+      </div>
       <a class="kondisi__item" href="climate/index.html">
         <span class="kondisi__label">ENSO · prakiraan SEAS5</span>
         <span class="kondisi__value">El Niño <small>100 %</small></span>
@@ -1285,14 +1331,12 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
         <span class="kondisi__time">Run ECMWF SEAS5 Des 2026</span>
       </a>
     </div>
-    <script type="application/json" id="kondisi-payload">{"url":"fews/","index_url":"https://data.heslab-uper.com/portal/assets/fews/index.json","max_age_hours":3,"levels":["normal","waspada","siaga","awas"],"colors":{"normal":"#2f5fb3","waspada":"#d4a017","siaga":"#e8740c","awas":"#c0392b"},"timeout_s":10,"last":{"time":"23/12 11.00 WIB","text":"tidak ada ruas yang mencapai waspada di 3 wilayah sungai"}}</script>
+    <script type="application/json" id="kondisi-payload">{"url":"fews/","index_url":"https://data.heslab-uper.com/portal/assets/fews/index.json","max_age_hours":3,"levels":["normal","waspada","siaga","awas"],"colors":{"normal":"#64798c","waspada":"#d4a017","siaga":"#e8740c","awas":"#c0392b"},"text_colors":{"waspada":"#8a6500","siaga":"#b4540a","awas":"#b32d20"},"normal_status":"Di bawah ambang waspada menurut model","unavailable":"Status tidak tersedia","official":[{"label":"Muka air resmi Ciliwung dan Jakarta (BPBD DKI Jakarta)","url":"https://bpbd.jakarta.go.id/waterlevel","note":"Kali Bekasi dan Cisadane: ikuti BPBD setempat."},{"label":"Muka air resmi Citarum Hulu (SIAGA CITARUM)","url":"https://siagacitarum.com/","note":"Di luar Citarum Hulu: ikuti BPBD setempat."},{"label":"Muka air resmi Citanduy (BBWS Citanduy)","url":"https://sda.pu.go.id/balai/bbwscitanduy/monitor-tma","note":""}],"timeout_s":10}</script>
   </section>
 
   <section class="pintasan" aria-labelledby="pintasan-h">
     <h2 id="pintasan-h" class="eyebrow">Mau melihat apa?</h2>
     <ul class="pintasan__list">
-      <li><a href="daerah/index.html"><span class="pintasan__q">Bagaimana kondisi daerah saya?</span>
-        <span class="pintasan__to">Kondisi Daerah Saya →</span></a></li>
       <li><a href="rainfall/harian/index.html"><span class="pintasan__q">Berapa hujan kemarin di kabupaten/kota saya?</span>
         <span class="pintasan__to">Laporan Hujan Harian →</span></a></li>
       <li><a href="rainfall/dasarian/index.html"><span class="pintasan__q">Bagaimana hujan 10 hari terakhir dibanding normalnya?</span>
@@ -1447,12 +1491,11 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
    Markup: templates/home.html.j2; data: heslab/builders/shell.home_summary.
    - Kotak ber-data-end: diberi tanda "Data belum diperbarui" bila umur data
      (jam PENGUNJUNG, seperti freshness.js) melewati data-max-age-h.
-   - Kotak FEWS: diisi dari fews/index.json dengan aturan yang sama dengan
-     /fews/ (fews_map.js): T0 "2026-10-28T20" = akhir jam WIB; WS yang T0-nya
-     lebih tua dari max_age_hours dianggap data lama dan tidak ikut dihitung.
-     Gagal atau lewat timeout_s: "Tidak diketahui" + status terakhir dari build
-     beranda (P.last) dan jamnya, tidak pernah "normal" (pemilik 2026-12-23).
-     Data yang datang terlambat tetap menggantikannya.
+   - Kotak FEWS: diisi dari fews/index.json dengan aturan yang sama dengan /fews/ (fews_map.js): T0
+     "2026-10-28T20" = akhir jam WIB; WS yang T0-nya lebih tua dari max_age_hours tidak ikut dihitung.
+     Status bukan jaminan aman (pemilik 2026-12-23): tingkat "normal" ditulis P.normal_status dengan huruf
+     biasa; data terlambat, gagal, atau lewat timeout_s ditulis P.unavailable, tanpa status terakhir. Catatan
+     dan tautan resmi sudah ada di HTML. Data yang datang terlambat tetap menggantikan pesan gagal.
    - Catatan gangguan sumber (.kondisi__notice) tampil bila kotak hujan atau
      FEWS (keduanya memakai GSMaP, data-gsmap) sudah lama. */
 (function () {
@@ -1492,59 +1535,48 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
   }
   function angka(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 
-  function gagal() {
-    var v = box.querySelector('[data-k="value"]');
-    v.textContent = "Tidak diketahui";
-    v.style.color = "var(--muted)";
-    set("text", "Status terkini tidak dapat dimuat." + (P.last
-      ? " Status terakhir yang tersimpan, " + P.last.time + ": " + P.last.text + ". Keadaan sekarang bisa sudah berubah."
-      : " Ini tidak berarti aman; coba muat ulang halaman."));
-    set("time", "");
+  /* tingkat = indeks P.levels (0 = normal); -1 = status tidak tersedia */
+  function tulis(tingkat, text, time) {
+    var v = box.querySelector('[data-k="value"]'), nama = P.levels[tingkat], naik = tingkat > 0;
+    v.textContent = naik ? nama : tingkat === 0 ? P.normal_status : P.unavailable;
+    v.classList.toggle("is-tinggi", naik);
+    v.style.color = naik ? P.text_colors[nama] : "";
+    box.style.borderLeftColor = naik ? P.colors[nama] : "";
+    set("text", text);
+    set("time", time || "");
   }
+  function gagal() { tulis(-1, "Data model tidak dapat dimuat. Ini tidak berarti aman."); }
   var tunggu = setTimeout(gagal, P.timeout_s * 1000);
 
   fetch(P.index_url).then(function (r) {
     if (!r.ok) throw new Error(r.status);
     return r.json();
   }).then(function (idx) {
-    var basins = idx.basins || [];
+    var basins = (idx.basins || []).filter(function (b) { return P.levels.indexOf(b.highest) >= 0; });
     clearTimeout(tunggu);
-    box.querySelector('[data-k="value"]').textContent = "–";   // bersihkan tulisan gagal bila data datang terlambat
-    if (!basins.length) { set("text", "Belum ada wilayah sungai yang dipantau."); return; }
+    if (!basins.length) { tulis(-1, "Belum ada hasil model."); return; }
     var fresh = basins.filter(function (b) { return !isStale(b); });
-    var t0s = basins.map(function (b) { return String(b.t0_wib); }).sort();
-    set("time", "Awal prediksi " + t0Label(t0s[t0s.length - 1]));
     if (!fresh.length) {
-      // Angka utama = jumlah WS dipantau, bukan "data lama" (pemilik 2026-11-28, G2);
-      // tanda lama tetap dari tandaiLama() di bawah.
-      var val = box.querySelector('[data-k="value"]');
-      val.textContent = basins.length + " ";
-      var unit = document.createElement("small");
-      unit.textContent = "wilayah sungai";
-      val.appendChild(unit);
-      set("text", "Dipantau; status terkini belum tersedia.");
-      tandaiLama(box);
+      tulis(-1, "Data model terlambat diperbarui. Ini tidak berarti aman.");
+      if (notice) notice.hidden = false;
       return;
     }
+    var t0s = fresh.map(function (b) { return String(b.t0_wib); }).sort();
     var top = fresh.reduce(function (m, b) { return Math.max(m, P.levels.indexOf(b.highest)); }, 0);
-    var sum = function (k) { return fresh.reduce(function (s, b) { return s + (b.levels[k] || 0); }, 0); };
-    var ruas = fresh.reduce(function (s, b) { return s + (b.reaches || 0); }, 0);
-    var v = box.querySelector('[data-k="value"]');
-    v.textContent = P.levels[top];
-    v.style.color = P.colors[P.levels[top]];
+    var sum = function (k) { return fresh.reduce(function (s, b) { return s + ((b.levels || {})[k] || 0); }, 0); };
+    var ruas = fresh.reduce(function (s, b) { return s + (b.reaches || 0); }, 0), text;
     if (top === 0) {
-      set("text", "Semua " + angka(ruas) + " ruas sungai normal di " + fresh.length + " wilayah sungai.");
+      text = angka(ruas) + " ruas sungai dihitung di " + fresh.map(function (b) { return b.label; }).join(", ") + ".";
     } else {
-      var parts = P.levels.slice(1).filter(function (k) { return sum(k) > 0; })
-        .map(function (k) { return sum(k) + " ruas " + k; });
-      var ws = fresh.filter(function (b) { return P.levels.indexOf(b.highest) > 0; })
-        .map(function (b) { return b.label; });
-      set("text", parts.join(", ") + " di " + ws.join(", ") + ".");
+      text = P.levels.slice(1).filter(function (k) { return sum(k) > 0; })
+        .map(function (k) { return angka(sum(k)) + " ruas " + k; }).join(", ") + " di " +
+        fresh.filter(function (b) { return P.levels.indexOf(b.highest) > 0; }).map(function (b) { return b.label; }).join(", ") + ".";
     }
-    if (fresh.length < basins.length) {                  // sebagian WS lama: disebut, tidak menandai kotak
-      var t = box.querySelector('[data-k="text"]');
-      t.textContent += " " + (basins.length - fresh.length) + " wilayah sungai lain datanya belum diperbarui.";
+    if (fresh.length < basins.length) {
+      text += " Status tidak tersedia untuk " +
+        basins.filter(isStale).map(function (b) { return b.label; }).join(", ") + ".";
     }
+    tulis(top, text, "Awal prediksi " + t0Label(t0s[t0s.length - 1]));
   }).catch(function () {
     clearTimeout(tunggu);
     gagal();
@@ -1558,6 +1590,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
       <div>
         <h4>Portal</h4>
         <ul>
+          <li><a href="daerah/index.html">Kondisi Daerah Saya</a></li>
           <li><a href="rainfall/index.html">Rainfall Monitoring</a></li>
           <li><a href="climate/index.html">Climate Outlook</a></li>
           <li><a href="fews/index.html">FEWS</a></li>
@@ -1599,7 +1632,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 11:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 17:45 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1646,4 +1679,4 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
 </script>
 </body>
 </html>
-<!-- heslab-content: 3d77788de7ccc0aa -->
+<!-- heslab-content: 08e374b425b6ff2e -->

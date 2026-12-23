@@ -498,7 +498,7 @@ a:hover { color: var(--current); }
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
 .kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-a.kondisi__item {
+.kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
   border-radius: var(--radius); padding: var(--sp-3) var(--sp-4);
@@ -523,7 +523,7 @@ a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
 }
 @media (max-width: 560px) {               /* ponsel: isi sama, jarak lebih rapat */
   .kondisi__grid { gap: var(--sp-2); }
-  a.kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
+  .kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
   .kondisi__value { font-size: var(--step-1); }
 }
 
@@ -1132,6 +1132,42 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
 
+/* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
+   hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
+.kondisi__item--fews { border-left-color: #64798c; }
+.kondisi__item--fews .kondisi__value, .dk-status {
+  margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
+}
+.kondisi__item--fews .kondisi__value.is-tinggi {
+  font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; text-transform: capitalize;
+}
+.fews-catatan {
+  margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
+  font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
+}
+.fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
+.fews-resmi li { margin: 0; }
+.fews-resmi small { display: block; color: var(--muted); }
+.fews-bawah { margin: 0 0 var(--sp-5); }
+.kondisi__buka { font-size: var(--step--1); font-weight: 600; }
+.readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
+.readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
+
+/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
+.daerah-utama {
+  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
+  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+}
+.daerah-utama strong { display: block; font-size: var(--step-1); }
+.daerah-utama span { color: var(--ink-700); }
+.daerah-utama:hover { background: var(--current-soft); }
+.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* Tujuh butir menu tetap satu baris di layar sedang */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .mainnav { column-gap: var(--sp-3); }
+  .mainnav a { font-size: 0.8125rem; }
+}
+
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
@@ -1163,6 +1199,7 @@ gtag('config', 'G-Z0TXGDFW5L');
               aria-label="Buka menu" hidden>☰</button>
     </div>
     <nav class="mainnav" id="menu-utama" aria-label="Navigasi utama">
+      <div class="mainnav__item"><a href="../../daerah/index.html">Kondisi Daerah Saya</a></div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../../rainfall/index.html"
            data-status="live"
@@ -1286,31 +1323,31 @@ aria-current="true">Rainfall Monitoring</a>
         <span class="card__num">01</span>
         <h3>GSMaP NOW</h3>
         <p>Estimasi hujan seketika (latensi 0 jam menurut JAXA). Pendekatan nowcasting: ekstrapolasi citra satelit terkini tanpa koreksi data penakar hujan permukaan.</p>
-        <span class="card__foot">Data terakhir: Selasa, 22 Desember 2026</span>
+        <span class="card__foot">Data terakhir: Rabu, 23 Desember 2026</span>
       </a>
       <a class="card" href="../../rainfall/harian/nrt/index.html">
         <span class="card__num">02</span>
         <h3>GSMaP NRT v8</h3>
         <p>Tersedia sekitar 4 jam setelah kejadian hujan. Pendekatan pemrosesan cepat data multi-satelit; belum dikoreksi dengan penakar hujan permukaan.</p>
-        <span class="card__foot">Data terakhir: Selasa, 22 Desember 2026</span>
+        <span class="card__foot">Data terakhir: Rabu, 23 Desember 2026</span>
       </a>
       <a class="card" href="../../rainfall/harian/nrt-v9/index.html">
         <span class="card__num">03</span>
         <h3>GSMaP NRT v9</h3>
         <p>Versi algoritma 9 yang dirilis JAXA pada 19 Oktober 2026, tersedia sekitar 4 jam setelah kejadian hujan dan belum dikoreksi dengan penakar hujan permukaan. Arsipnya baru dimulai Oktober 2026, sehingga belum bisa dibandingkan dengan tahun-tahun sebelumnya.</p>
-        <span class="card__foot">Data terakhir: Selasa, 22 Desember 2026</span>
+        <span class="card__foot">Data terakhir: Rabu, 23 Desember 2026</span>
       </a>
       <a class="card" href="../../rainfall/harian/standard/index.html">
         <span class="card__num">04</span>
         <h3>GSMaP Standard v8</h3>
         <p>Tersedia sekitar 3 hari setelah kejadian hujan. Produk Standard (MVK versi 8): pemrosesan penuh gabungan multi-satelit gelombang mikro dan inframerah dengan penapisan Kalman, tanpa koreksi penakar hujan permukaan.</p>
-        <span class="card__foot">Data terakhir: Minggu, 20 Desember 2026</span>
+        <span class="card__foot">Data terakhir: Senin, 21 Desember 2026</span>
       </a>
       <a class="card" href="../../rainfall/harian/standard-v9/index.html">
         <span class="card__num">05</span>
         <h3>GSMaP Standard v9</h3>
         <p>Produk Standard (MVK) versi algoritma 9 yang dirilis JAXA pada 19 Oktober 2026, tersedia sekitar 3 hari setelah kejadian hujan, tanpa koreksi penakar hujan permukaan. JAXA berencana memproses ulang data sejak 1998; sampai saat itu arsipnya baru dimulai Oktober 2026.</p>
-        <span class="card__foot">Data terakhir: Minggu, 20 Desember 2026</span>
+        <span class="card__foot">Data terakhir: Senin, 21 Desember 2026</span>
       </a>
     </div>
   </section>
@@ -1388,6 +1425,7 @@ aria-current="true">Rainfall Monitoring</a>
       <div>
         <h4>Portal</h4>
         <ul>
+          <li><a href="../../daerah/index.html">Kondisi Daerah Saya</a></li>
           <li><a href="../../rainfall/index.html">Rainfall Monitoring</a></li>
           <li><a href="../../climate/index.html">Climate Outlook</a></li>
           <li><a href="../../fews/index.html">FEWS</a></li>
@@ -1429,7 +1467,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 11:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 17:45 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1476,4 +1514,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 7ea6e7d51beed648 -->
+<!-- heslab-content: 9b9eb76a33af4bfc -->
