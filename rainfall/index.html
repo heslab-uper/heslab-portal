@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rainfall Monitoring — HESLab Portal</title>
+<title>Pemantauan Hujan — HESLab Portal</title>
 <meta name="description" content="Animasi hujan per jam 24 jam terakhir di Indonesia dari satelit GSMaP NOW, NRT v8, dan NRT v9, diperbarui setiap jam — Hydro-Environmental System Lab.">
 <meta name="author" content="Hydro-Environmental System Lab">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://portal.heslab-uper.com/rainfall/"><meta property="og:title" content="Rainfall Monitoring — HESLab Portal">
+<link rel="canonical" href="https://portal.heslab-uper.com/rainfall/"><meta property="og:title" content="Pemantauan Hujan — HESLab Portal">
 <meta property="og:description" content="Animasi hujan per jam 24 jam terakhir di Indonesia dari satelit GSMaP NOW, NRT v8, dan NRT v9, diperbarui setiap jam">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portal.heslab-uper.com/rainfall/"><meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
@@ -16,10 +16,10 @@
 <meta property="og:site_name" content="HESLab Portal">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rainfall Monitoring — HESLab Portal">
+<meta name="twitter:title" content="Pemantauan Hujan — HESLab Portal">
 <meta name="twitter:description" content="Animasi hujan per jam 24 jam terakhir di Indonesia dari satelit GSMaP NOW, NRT v8, dan NRT v9, diperbarui setiap jam">
 <meta name="twitter:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Rainfall Monitoring","item":"https://portal.heslab-uper.com/rainfall/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Pemantauan Hujan","item":"https://portal.heslab-uper.com/rainfall/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -312,20 +312,6 @@ a:hover { color: var(--current); }
 .tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
 .subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
 
-/* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
-   tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
-.pintasan { margin: var(--sp-5) 0; }
-.pintasan__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-.pintasan__list a {
-  display: block; height: 100%; padding: var(--sp-3) var(--sp-4); text-decoration: none;
-  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--river-500);
-  border-radius: var(--radius);
-}
-.pintasan__list a:hover { border-color: var(--river-500); background: var(--current-soft); }
-.pintasan__q { display: block; color: var(--ink-900); font-weight: 600; }
-.pintasan__to { display: block; margin-top: .2rem; font-size: var(--step--1); color: var(--river-800); }
-
 /* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
 .ramp-rule {
   display: flex;
@@ -497,7 +483,7 @@ a:hover { color: var(--current); }
    seperti pita data lama (.note--warn). */
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
-.kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kondisi__grid { display: grid; align-items: start; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
@@ -1153,15 +1139,46 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
 .readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
 
-/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
-.daerah-utama {
-  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
-  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+/* Beranda (pemilik 2026-12-23): pencarian daerah paling atas, kondisi terkini, lalu menu berkelompok */
+.pagehead--home { padding: var(--sp-4) 0 var(--sp-3); }
+.pagehead--home h1 { margin-bottom: var(--sp-1); }
+.pagehead--home p.lede { font-size: var(--step-0); margin: 0; }
+.hc {
+  margin: 0 0 var(--sp-5); padding: var(--sp-4); background: var(--surface);
+  border: 2px solid var(--current); border-radius: var(--radius);
 }
-.daerah-utama strong { display: block; font-size: var(--step-1); }
-.daerah-utama span { color: var(--ink-700); }
-.daerah-utama:hover { background: var(--current-soft); }
-.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+.hc label { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
+.hc .dk-baris { max-width: 40rem; }
+.hc .dk-hasil { max-width: 40rem; }
+.hc .dk-hasil a { text-decoration: none; }
+.hc .hc__cari { background: var(--river-700); border-color: var(--river-700); color: #fff; }
+.hc .hc__cari:hover { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+.hm { margin: 0 0 var(--sp-5); }
+.hm__grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.hm__group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4) var(--sp-2); }
+.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.hm__group svg { color: var(--river-700); flex: none; }
+.hm__group ul { list-style: none; margin: 0; padding: 0; }
+.hm__group li { margin: 0; border-top: 1px solid var(--line-soft); }
+.hm__group a, .hm__rencana { display: block; padding: var(--sp-3) 0; text-decoration: none; }
+.hm__group strong { display: block; color: var(--river-800); font-weight: 600; }
+.hm__group span, .hm__rencana strong { color: var(--ink-500); }
+.hm__group span { font-size: var(--step--1); }
+.hm__group a:hover strong { text-decoration: underline; }
+.hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
+.fews-atas { margin: 0 0 var(--sp-3); }
+.pagehead--peta { padding: var(--sp-3) 0; }
+.pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
+@media (max-width: 760px) {
+  .panel--peta-atas { padding: var(--sp-3); }
+  .panel--peta-atas .panel__head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel--peta-atas .panel__head { margin-bottom: var(--sp-2); padding-bottom: 0; border: 0; }
+  .panel--peta-atas .panel__head .controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); width: 100%; }
+  .panel--peta-atas .panel__head .field { min-width: 0; }
+  .panel--peta-atas .panel__head .field select, .panel--peta-atas .panel__head .field input { width: 100%; min-width: 0; }
+  .panel--peta-atas .panel__head .field--cari { grid-column: 1 / -1; }
+}
 /* Tujuh butir menu tetap satu baris di layar sedang */
 @media (min-width: 761px) and (max-width: 1180px) {
   .mainnav { column-gap: var(--sp-3); }
@@ -1203,7 +1220,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="../rainfall/index.html"
            data-status="live"
-aria-current="true">Rainfall Monitoring</a>
+aria-current="true">Pemantauan Hujan</a>
         <div class="mainnav__sub">
           <a href="../rainfall/index.html" aria-current="page">Animasi hujan jam-jaman</a>
           <a href="../rainfall/harian/index.html">Laporan hujan harian</a>
@@ -1214,16 +1231,16 @@ aria-current="true">Rainfall Monitoring</a>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../climate/index.html"
            data-status="live"
->Climate Outlook</a>
+>Prakiraan Iklim</a>
         <div class="mainnav__sub">
-          <a href="../climate/index.html">Climate Outlook</a>
+          <a href="../climate/index.html">Prakiraan ENSO, IOD, dan musim</a>
           <a href="../climate/normal/index.html">Iklim normal</a>
         </div>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../fews/index.html"
            data-status="live"
->FEWS</a>
+>Banjir (FEWS)</a>
         <div class="mainnav__sub">
           <a href="../fews/index.html">Semua wilayah sungai</a>
           <a href="../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1234,7 +1251,7 @@ aria-current="true">Rainfall Monitoring</a>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../streamflow/index.html"
            data-status="live"
->Streamflow Forecast</a>
+>Prakiraan Debit</a>
         <div class="mainnav__sub">
           <a href="../streamflow/index.html">Semua wilayah sungai</a>
           <a href="../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1245,7 +1262,7 @@ aria-current="true">Rainfall Monitoring</a>
       <div class="mainnav__item">
         <a href="../drought/index.html"
            data-status="live"
->Drought Risk</a>
+>Kekeringan</a>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../historis/index.html"
@@ -1279,14 +1296,14 @@ aria-current="true">Rainfall Monitoring</a>
 <div class="wrap">
   <nav class="crumbs" aria-label="Remah roti">
         <a href="../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
-        <span>Rainfall Monitoring</span>
+        <span>Pemantauan Hujan</span>
   </nav>
   <nav class="subnav" aria-label="Halaman lain di modul ini">
 <a href="../rainfall/index.html" aria-current="page">Animasi hujan jam-jaman</a><a href="../rainfall/harian/index.html">Laporan hujan harian</a><a href="../rainfall/dasarian/index.html">Hujan dasarian</a><a href="../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>  </nav>
   <div class="note note--warn" id="stale-note" role="status" hidden
-       data-end="2026-12-23T18:00+07:00" data-max-age-h="3">
+       data-end="2026-12-23T19:00+07:00" data-max-age-h="3">
     <strong>Data belum diperbarui.</strong>
-    Data di halaman ini berakhir 23 Des 2026 18.00 WIB, <span data-age></span>
+    Data di halaman ini berakhir 23 Des 2026 19.00 WIB, <span data-age></span>
     yang lalu, melewati jadwal pembaruannya. Angka di bawah bukan kondisi terkini.
   </div>
 </div>
@@ -1295,7 +1312,7 @@ aria-current="true">Rainfall Monitoring</a>
 <div class="wrap">
 
   <section class="pagehead">
-    <h1>Rainfall Monitoring</h1>
+    <h1>Pemantauan Hujan</h1>
     <p class="lede">
       Animasi hujan jam-jaman selama 24 jam terakhir di
       wilayah Indonesia berdasarkan estimasi satelit GSMaP, diperbarui setiap jam.
@@ -1313,11 +1330,11 @@ aria-current="true">Rainfall Monitoring</a>
   </div>
   <div class="readout__cell">
     <span class="readout__k">Data terakhir</span>
-    <span class="readout__v">23 Des 2026 · 17:00–18:00 WIB</span>
+    <span class="readout__v">23 Des 2026 · 18:00–19:00 WIB</span>
   </div>
   <div class="readout__cell">
     <span class="readout__k">Hujan wilayah Indonesia</span>
-    <span class="readout__v">22,6 % · maks 141,2 mm/jam</span>
+    <span class="readout__v">23,1 % · maks 59,9 mm/jam</span>
   </div>
 </div>
 
@@ -1494,11 +1511,11 @@ aria-current="true">Rainfall Monitoring</a>
         <h4>Portal</h4>
         <ul>
           <li><a href="../daerah/index.html">Kondisi Daerah Saya</a></li>
-          <li><a href="../rainfall/index.html">Rainfall Monitoring</a></li>
-          <li><a href="../climate/index.html">Climate Outlook</a></li>
-          <li><a href="../fews/index.html">FEWS</a></li>
-          <li><a href="../streamflow/index.html">Streamflow Forecast</a></li>
-          <li><a href="../drought/index.html">Drought Risk</a></li>
+          <li><a href="../rainfall/index.html">Pemantauan Hujan</a></li>
+          <li><a href="../climate/index.html">Prakiraan Iklim</a></li>
+          <li><a href="../fews/index.html">Banjir (FEWS)</a></li>
+          <li><a href="../streamflow/index.html">Prakiraan Debit</a></li>
+          <li><a href="../drought/index.html">Kekeringan</a></li>
           <li><a href="../historis/index.html">Historis Debit dan Banjir</a></li>
           <li><a href="../tentang/index.html">Tentang portal</a></li>
         </ul>
@@ -1535,7 +1552,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 19:12 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 19:39 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1580,7 +1597,7 @@ aria-current="true">Rainfall Monitoring</a>
   });
 })();
 </script>
-<script id="payload" type="application/json">{"kind":"rainfall-animation-raster","products":[{"key":"now","button":"NOW","label":"GSMaP NOW","frames":[{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T18-7d665d.png","label":"22 Des 2026 · 18:00–19:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T19-7d665d.png","label":"22 Des 2026 · 19:00–20:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T20-7d665d.png","label":"22 Des 2026 · 20:00–21:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T21-7d665d.png","label":"22 Des 2026 · 21:00–22:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T22-7d665d.png","label":"22 Des 2026 · 22:00–23:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T23-7d665d.png","label":"22 Des 2026 · 23:00 – 23 Des 00:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T00-7d665d.png","label":"23 Des 2026 · 00:00–01:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T01-7d665d.png","label":"23 Des 2026 · 01:00–02:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T02-7d665d.png","label":"23 Des 2026 · 02:00–03:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T03-7d665d.png","label":"23 Des 2026 · 03:00–04:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T04-7d665d.png","label":"23 Des 2026 · 04:00–05:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T05-7d665d.png","label":"23 Des 2026 · 05:00–06:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T06-7d665d.png","label":"23 Des 2026 · 06:00–07:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T07-7d665d.png","label":"23 Des 2026 · 07:00–08:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T08-7d665d.png","label":"23 Des 2026 · 08:00–09:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T09-7d665d.png","label":"23 Des 2026 · 09:00–10:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T10-7d665d.png","label":"23 Des 2026 · 10:00–11:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T11-7d665d.png","label":"23 Des 2026 · 11:00–12:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T12-7d665d.png","label":"23 Des 2026 · 12:00–13:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T13-7d665d.png","label":"23 Des 2026 · 13:00–14:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T14-7d665d.png","label":"23 Des 2026 · 14:00–15:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T15-7d665d.png","label":"23 Des 2026 · 15:00–16:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T16-7d665d.png","label":"23 Des 2026 · 16:00–17:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T17-7d665d.png","label":"23 Des 2026 · 17:00–18:00 WIB"}],"readout":[{"k":"Produk","v":"GSMaP NOW"},{"k":"Jendela waktu","v":"24 jam terakhir"},{"k":"Data terakhir","v":"23 Des 2026 · 17:00–18:00 WIB"},{"k":"Hujan wilayah Indonesia","v":"22,6 % · maks 141,2 mm/jam"}]},{"key":"nrt","button":"NRT v8","label":"GSMaP NRT v8","frames":[{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T18-7d665d.png","label":"22 Des 2026 · 18:00–19:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T19-7d665d.png","label":"22 Des 2026 · 19:00–20:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T20-7d665d.png","label":"22 Des 2026 · 20:00–21:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T21-7d665d.png","label":"22 Des 2026 · 21:00–22:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T22-7d665d.png","label":"22 Des 2026 · 22:00–23:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T23-7d665d.png","label":"22 Des 2026 · 23:00 – 23 Des 00:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T00-7d665d.png","label":"23 Des 2026 · 00:00–01:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T01-7d665d.png","label":"23 Des 2026 · 01:00–02:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T02-7d665d.png","label":"23 Des 2026 · 02:00–03:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T03-7d665d.png","label":"23 Des 2026 · 03:00–04:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T04-7d665d.png","label":"23 Des 2026 · 04:00–05:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T05-7d665d.png","label":"23 Des 2026 · 05:00–06:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T06-7d665d.png","label":"23 Des 2026 · 06:00–07:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T07-7d665d.png","label":"23 Des 2026 · 07:00–08:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T08-7d665d.png","label":"23 Des 2026 · 08:00–09:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T09-7d665d.png","label":"23 Des 2026 · 09:00–10:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T10-7d665d.png","label":"23 Des 2026 · 10:00–11:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T11-7d665d.png","label":"23 Des 2026 · 11:00–12:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T12-7d665d.png","label":"23 Des 2026 · 12:00–13:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T13-7d665d.png","label":"23 Des 2026 · 13:00–14:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T14-7d665d.png","label":"23 Des 2026 · 14:00–15:00 WIB"},{"url":null,"label":"23 Des 2026 · 15:00–16:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 16:00–17:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 17:00–18:00 WIB","missing":"belum terbit"}],"readout":[{"k":"Produk","v":"GSMaP NRT v8"},{"k":"Jendela waktu","v":"24 jam terakhir"},{"k":"Data terakhir","v":"23 Des 2026 · 14:00–15:00 WIB"},{"k":"Hujan wilayah Indonesia","v":"21,6 % · maks 19,2 mm/jam"}]},{"key":"nrt-v9","button":"NRT v9","label":"GSMaP NRT v9","frames":[{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T18-7d665d.png","label":"22 Des 2026 · 18:00–19:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T19-7d665d.png","label":"22 Des 2026 · 19:00–20:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T20-7d665d.png","label":"22 Des 2026 · 20:00–21:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T21-7d665d.png","label":"22 Des 2026 · 21:00–22:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T22-7d665d.png","label":"22 Des 2026 · 22:00–23:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T23-7d665d.png","label":"22 Des 2026 · 23:00 – 23 Des 00:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T00-7d665d.png","label":"23 Des 2026 · 00:00–01:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T01-7d665d.png","label":"23 Des 2026 · 01:00–02:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T02-7d665d.png","label":"23 Des 2026 · 02:00–03:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T03-7d665d.png","label":"23 Des 2026 · 03:00–04:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T04-7d665d.png","label":"23 Des 2026 · 04:00–05:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T05-7d665d.png","label":"23 Des 2026 · 05:00–06:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T06-7d665d.png","label":"23 Des 2026 · 06:00–07:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T07-7d665d.png","label":"23 Des 2026 · 07:00–08:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T08-7d665d.png","label":"23 Des 2026 · 08:00–09:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T09-7d665d.png","label":"23 Des 2026 · 09:00–10:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T10-7d665d.png","label":"23 Des 2026 · 10:00–11:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T11-7d665d.png","label":"23 Des 2026 · 11:00–12:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T12-7d665d.png","label":"23 Des 2026 · 12:00–13:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T13-7d665d.png","label":"23 Des 2026 · 13:00–14:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T14-7d665d.png","label":"23 Des 2026 · 14:00–15:00 WIB"},{"url":null,"label":"23 Des 2026 · 15:00–16:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 16:00–17:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 17:00–18:00 WIB","missing":"belum terbit"}],"readout":[{"k":"Produk","v":"GSMaP NRT v9"},{"k":"Jendela waktu","v":"24 jam terakhir"},{"k":"Data terakhir","v":"23 Des 2026 · 14:00–15:00 WIB"},{"k":"Hujan wilayah Indonesia","v":"22,7 % · maks 114,2 mm/jam"}]}],"default":0,"bounds":{"west":90.0,"east":150.10000000000002,"north":15.100000000000001,"south":-15.100000000000001},"classes":[{"min":0.02,"max":0.1,"label":"Gerimis","color":"#142AA6"},{"min":0.1,"max":0.5,"label":"Sangat ringan","color":"#147AFA"},{"min":0.5,"max":2.0,"label":"Ringan","color":"#14BAFA"},{"min":2.0,"max":5.0,"label":"Ringan–sedang","color":"#66D1E6"},{"min":5.0,"max":10.0,"label":"Sedang","color":"#3DD994"},{"min":10.0,"max":20.0,"label":"Lebat","color":"#90E669"},{"min":20.0,"max":40.0,"label":"Sangat lebat","color":"#E0F62E"},{"min":40.0,"max":60.0,"label":"Ekstrem","color":"#FA6414"},{"min":60.0,"max":null,"label":"Ekstrem tinggi","color":"#D01414"}],"dry_label":"Tidak hujan","floor":0.02,"opacity":0.82,"unit":"mm/jam","map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"autoplay":true,"frame_ms":650,"end_pause_ms":2000}</script>
+<script id="payload" type="application/json">{"kind":"rainfall-animation-raster","products":[{"key":"now","button":"NOW","label":"GSMaP NOW","frames":[{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T19-7d665d.png","label":"22 Des 2026 · 19:00–20:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T20-7d665d.png","label":"22 Des 2026 · 20:00–21:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T21-7d665d.png","label":"22 Des 2026 · 21:00–22:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T22-7d665d.png","label":"22 Des 2026 · 22:00–23:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261222T23-7d665d.png","label":"22 Des 2026 · 23:00 – 23 Des 00:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T00-7d665d.png","label":"23 Des 2026 · 00:00–01:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T01-7d665d.png","label":"23 Des 2026 · 01:00–02:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T02-7d665d.png","label":"23 Des 2026 · 02:00–03:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T03-7d665d.png","label":"23 Des 2026 · 03:00–04:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T04-7d665d.png","label":"23 Des 2026 · 04:00–05:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T05-7d665d.png","label":"23 Des 2026 · 05:00–06:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T06-7d665d.png","label":"23 Des 2026 · 06:00–07:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T07-7d665d.png","label":"23 Des 2026 · 07:00–08:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T08-7d665d.png","label":"23 Des 2026 · 08:00–09:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T09-7d665d.png","label":"23 Des 2026 · 09:00–10:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T10-7d665d.png","label":"23 Des 2026 · 10:00–11:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T11-7d665d.png","label":"23 Des 2026 · 11:00–12:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T12-7d665d.png","label":"23 Des 2026 · 12:00–13:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T13-7d665d.png","label":"23 Des 2026 · 13:00–14:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T14-7d665d.png","label":"23 Des 2026 · 14:00–15:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T15-7d665d.png","label":"23 Des 2026 · 15:00–16:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T16-7d665d.png","label":"23 Des 2026 · 16:00–17:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T17-7d665d.png","label":"23 Des 2026 · 17:00–18:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/now/20261223T18-7d665d.png","label":"23 Des 2026 · 18:00–19:00 WIB"}],"readout":[{"k":"Produk","v":"GSMaP NOW"},{"k":"Jendela waktu","v":"24 jam terakhir"},{"k":"Data terakhir","v":"23 Des 2026 · 18:00–19:00 WIB"},{"k":"Hujan wilayah Indonesia","v":"23,1 % · maks 59,9 mm/jam"}]},{"key":"nrt","button":"NRT v8","label":"GSMaP NRT v8","frames":[{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T19-7d665d.png","label":"22 Des 2026 · 19:00–20:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T20-7d665d.png","label":"22 Des 2026 · 20:00–21:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T21-7d665d.png","label":"22 Des 2026 · 21:00–22:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T22-7d665d.png","label":"22 Des 2026 · 22:00–23:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261222T23-7d665d.png","label":"22 Des 2026 · 23:00 – 23 Des 00:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T00-7d665d.png","label":"23 Des 2026 · 00:00–01:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T01-7d665d.png","label":"23 Des 2026 · 01:00–02:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T02-7d665d.png","label":"23 Des 2026 · 02:00–03:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T03-7d665d.png","label":"23 Des 2026 · 03:00–04:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T04-7d665d.png","label":"23 Des 2026 · 04:00–05:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T05-7d665d.png","label":"23 Des 2026 · 05:00–06:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T06-7d665d.png","label":"23 Des 2026 · 06:00–07:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T07-7d665d.png","label":"23 Des 2026 · 07:00–08:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T08-7d665d.png","label":"23 Des 2026 · 08:00–09:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T09-7d665d.png","label":"23 Des 2026 · 09:00–10:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T10-7d665d.png","label":"23 Des 2026 · 10:00–11:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T11-7d665d.png","label":"23 Des 2026 · 11:00–12:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T12-7d665d.png","label":"23 Des 2026 · 12:00–13:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T13-7d665d.png","label":"23 Des 2026 · 13:00–14:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt/20261223T14-7d665d.png","label":"23 Des 2026 · 14:00–15:00 WIB"},{"url":null,"label":"23 Des 2026 · 15:00–16:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 16:00–17:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 17:00–18:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 18:00–19:00 WIB","missing":"belum terbit"}],"readout":[{"k":"Produk","v":"GSMaP NRT v8"},{"k":"Jendela waktu","v":"24 jam terakhir"},{"k":"Data terakhir","v":"23 Des 2026 · 14:00–15:00 WIB"},{"k":"Hujan wilayah Indonesia","v":"21,6 % · maks 19,2 mm/jam"}]},{"key":"nrt-v9","button":"NRT v9","label":"GSMaP NRT v9","frames":[{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T19-7d665d.png","label":"22 Des 2026 · 19:00–20:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T20-7d665d.png","label":"22 Des 2026 · 20:00–21:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T21-7d665d.png","label":"22 Des 2026 · 21:00–22:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T22-7d665d.png","label":"22 Des 2026 · 22:00–23:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261222T23-7d665d.png","label":"22 Des 2026 · 23:00 – 23 Des 00:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T00-7d665d.png","label":"23 Des 2026 · 00:00–01:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T01-7d665d.png","label":"23 Des 2026 · 01:00–02:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T02-7d665d.png","label":"23 Des 2026 · 02:00–03:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T03-7d665d.png","label":"23 Des 2026 · 03:00–04:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T04-7d665d.png","label":"23 Des 2026 · 04:00–05:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T05-7d665d.png","label":"23 Des 2026 · 05:00–06:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T06-7d665d.png","label":"23 Des 2026 · 06:00–07:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T07-7d665d.png","label":"23 Des 2026 · 07:00–08:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T08-7d665d.png","label":"23 Des 2026 · 08:00–09:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T09-7d665d.png","label":"23 Des 2026 · 09:00–10:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T10-7d665d.png","label":"23 Des 2026 · 10:00–11:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T11-7d665d.png","label":"23 Des 2026 · 11:00–12:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T12-7d665d.png","label":"23 Des 2026 · 12:00–13:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T13-7d665d.png","label":"23 Des 2026 · 13:00–14:00 WIB"},{"url":"https://data.heslab-uper.com/portal/assets/frames/nrt-v9/20261223T14-7d665d.png","label":"23 Des 2026 · 14:00–15:00 WIB"},{"url":null,"label":"23 Des 2026 · 15:00–16:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 16:00–17:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 17:00–18:00 WIB","missing":"belum terbit"},{"url":null,"label":"23 Des 2026 · 18:00–19:00 WIB","missing":"belum terbit"}],"readout":[{"k":"Produk","v":"GSMaP NRT v9"},{"k":"Jendela waktu","v":"24 jam terakhir"},{"k":"Data terakhir","v":"23 Des 2026 · 14:00–15:00 WIB"},{"k":"Hujan wilayah Indonesia","v":"22,7 % · maks 114,2 mm/jam"}]}],"default":0,"bounds":{"west":90.0,"east":150.10000000000002,"north":15.100000000000001,"south":-15.100000000000001},"classes":[{"min":0.02,"max":0.1,"label":"Gerimis","color":"#142AA6"},{"min":0.1,"max":0.5,"label":"Sangat ringan","color":"#147AFA"},{"min":0.5,"max":2.0,"label":"Ringan","color":"#14BAFA"},{"min":2.0,"max":5.0,"label":"Ringan–sedang","color":"#66D1E6"},{"min":5.0,"max":10.0,"label":"Sedang","color":"#3DD994"},{"min":10.0,"max":20.0,"label":"Lebat","color":"#90E669"},{"min":20.0,"max":40.0,"label":"Sangat lebat","color":"#E0F62E"},{"min":40.0,"max":60.0,"label":"Ekstrem","color":"#FA6414"},{"min":60.0,"max":null,"label":"Ekstrem tinggi","color":"#D01414"}],"dry_label":"Tidak hujan","floor":0.02,"opacity":0.82,"unit":"mm/jam","map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"autoplay":true,"frame_ms":650,"end_pause_ms":2000}</script>
 <script src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
 <script>/* ==========================================================================
    Utilitas bersama HESLab Portal.
@@ -2805,4 +2822,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: b2c72ff0d2cb516a -->
+<!-- heslab-content: 7b03793bbc55df54 -->

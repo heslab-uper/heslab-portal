@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Streamflow WS Citanduy — HESLab Portal</title>
+<title>Prakiraan Debit WS Citanduy — HESLab Portal</title>
 <meta name="description" content="Prakiraan sifat debit per dasarian WS Citanduy, enam bulan ke depan (bukan prakiraan resmi) — Hydro-Environmental System Lab.">
 <meta name="author" content="Hydro-Environmental System Lab">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://portal.heslab-uper.com/streamflow/citanduy/"><meta property="og:title" content="Streamflow WS Citanduy — HESLab Portal">
+<link rel="canonical" href="https://portal.heslab-uper.com/streamflow/citanduy/"><meta property="og:title" content="Prakiraan Debit WS Citanduy — HESLab Portal">
 <meta property="og:description" content="Prakiraan sifat debit per dasarian WS Citanduy, enam bulan ke depan (bukan prakiraan resmi)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portal.heslab-uper.com/streamflow/citanduy/"><meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
@@ -16,10 +16,10 @@
 <meta property="og:site_name" content="HESLab Portal">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Streamflow WS Citanduy — HESLab Portal">
+<meta name="twitter:title" content="Prakiraan Debit WS Citanduy — HESLab Portal">
 <meta name="twitter:description" content="Prakiraan sifat debit per dasarian WS Citanduy, enam bulan ke depan (bukan prakiraan resmi)">
 <meta name="twitter:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Streamflow Forecast","item":"https://portal.heslab-uper.com/streamflow/"},{"@type":"ListItem","position":3,"name":"Streamflow WS Citanduy","item":"https://portal.heslab-uper.com/streamflow/citanduy/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Prakiraan Debit","item":"https://portal.heslab-uper.com/streamflow/"},{"@type":"ListItem","position":3,"name":"Prakiraan Debit WS Citanduy","item":"https://portal.heslab-uper.com/streamflow/citanduy/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -312,20 +312,6 @@ a:hover { color: var(--current); }
 .tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
 .subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
 
-/* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
-   tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
-.pintasan { margin: var(--sp-5) 0; }
-.pintasan__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-.pintasan__list a {
-  display: block; height: 100%; padding: var(--sp-3) var(--sp-4); text-decoration: none;
-  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--river-500);
-  border-radius: var(--radius);
-}
-.pintasan__list a:hover { border-color: var(--river-500); background: var(--current-soft); }
-.pintasan__q { display: block; color: var(--ink-900); font-weight: 600; }
-.pintasan__to { display: block; margin-top: .2rem; font-size: var(--step--1); color: var(--river-800); }
-
 /* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
 .ramp-rule {
   display: flex;
@@ -497,7 +483,7 @@ a:hover { color: var(--current); }
    seperti pita data lama (.note--warn). */
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
-.kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kondisi__grid { display: grid; align-items: start; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
@@ -1153,15 +1139,46 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
 .readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
 
-/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
-.daerah-utama {
-  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
-  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+/* Beranda (pemilik 2026-12-23): pencarian daerah paling atas, kondisi terkini, lalu menu berkelompok */
+.pagehead--home { padding: var(--sp-4) 0 var(--sp-3); }
+.pagehead--home h1 { margin-bottom: var(--sp-1); }
+.pagehead--home p.lede { font-size: var(--step-0); margin: 0; }
+.hc {
+  margin: 0 0 var(--sp-5); padding: var(--sp-4); background: var(--surface);
+  border: 2px solid var(--current); border-radius: var(--radius);
 }
-.daerah-utama strong { display: block; font-size: var(--step-1); }
-.daerah-utama span { color: var(--ink-700); }
-.daerah-utama:hover { background: var(--current-soft); }
-.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+.hc label { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
+.hc .dk-baris { max-width: 40rem; }
+.hc .dk-hasil { max-width: 40rem; }
+.hc .dk-hasil a { text-decoration: none; }
+.hc .hc__cari { background: var(--river-700); border-color: var(--river-700); color: #fff; }
+.hc .hc__cari:hover { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+.hm { margin: 0 0 var(--sp-5); }
+.hm__grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.hm__group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4) var(--sp-2); }
+.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.hm__group svg { color: var(--river-700); flex: none; }
+.hm__group ul { list-style: none; margin: 0; padding: 0; }
+.hm__group li { margin: 0; border-top: 1px solid var(--line-soft); }
+.hm__group a, .hm__rencana { display: block; padding: var(--sp-3) 0; text-decoration: none; }
+.hm__group strong { display: block; color: var(--river-800); font-weight: 600; }
+.hm__group span, .hm__rencana strong { color: var(--ink-500); }
+.hm__group span { font-size: var(--step--1); }
+.hm__group a:hover strong { text-decoration: underline; }
+.hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
+.fews-atas { margin: 0 0 var(--sp-3); }
+.pagehead--peta { padding: var(--sp-3) 0; }
+.pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
+@media (max-width: 760px) {
+  .panel--peta-atas { padding: var(--sp-3); }
+  .panel--peta-atas .panel__head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel--peta-atas .panel__head { margin-bottom: var(--sp-2); padding-bottom: 0; border: 0; }
+  .panel--peta-atas .panel__head .controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); width: 100%; }
+  .panel--peta-atas .panel__head .field { min-width: 0; }
+  .panel--peta-atas .panel__head .field select, .panel--peta-atas .panel__head .field input { width: 100%; min-width: 0; }
+  .panel--peta-atas .panel__head .field--cari { grid-column: 1 / -1; }
+}
 /* Tujuh butir menu tetap satu baris di layar sedang */
 @media (min-width: 761px) and (max-width: 1180px) {
   .mainnav { column-gap: var(--sp-3); }
@@ -1203,7 +1220,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="../../rainfall/index.html"
            data-status="live"
->Rainfall Monitoring</a>
+>Pemantauan Hujan</a>
         <div class="mainnav__sub">
           <a href="../../rainfall/index.html">Animasi hujan jam-jaman</a>
           <a href="../../rainfall/harian/index.html">Laporan hujan harian</a>
@@ -1214,16 +1231,16 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="../../climate/index.html"
            data-status="live"
->Climate Outlook</a>
+>Prakiraan Iklim</a>
         <div class="mainnav__sub">
-          <a href="../../climate/index.html">Climate Outlook</a>
+          <a href="../../climate/index.html">Prakiraan ENSO, IOD, dan musim</a>
           <a href="../../climate/normal/index.html">Iklim normal</a>
         </div>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../../fews/index.html"
            data-status="live"
->FEWS</a>
+>Banjir (FEWS)</a>
         <div class="mainnav__sub">
           <a href="../../fews/index.html">Semua wilayah sungai</a>
           <a href="../../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1234,7 +1251,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="../../streamflow/index.html"
            data-status="live"
-aria-current="true">Streamflow Forecast</a>
+aria-current="true">Prakiraan Debit</a>
         <div class="mainnav__sub">
           <a href="../../streamflow/index.html">Semua wilayah sungai</a>
           <a href="../../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1245,7 +1262,7 @@ aria-current="true">Streamflow Forecast</a>
       <div class="mainnav__item">
         <a href="../../drought/index.html"
            data-status="live"
->Drought Risk</a>
+>Kekeringan</a>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../../historis/index.html"
@@ -1279,8 +1296,8 @@ aria-current="true">Streamflow Forecast</a>
 <div class="wrap">
   <nav class="crumbs" aria-label="Remah roti">
         <a href="../../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
-        <a href="../../streamflow/index.html">Streamflow Forecast</a><span aria-hidden="true">/</span>
-        <span>Streamflow WS Citanduy</span>
+        <a href="../../streamflow/index.html">Prakiraan Debit</a><span aria-hidden="true">/</span>
+        <span>Prakiraan Debit WS Citanduy</span>
   </nav>
   <nav class="subnav" aria-label="Halaman lain di modul ini">
 <a href="../../streamflow/index.html">Semua wilayah sungai</a><a href="../../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a><a href="../../streamflow/citanduy/index.html" aria-current="page">Citanduy</a><a href="../../streamflow/citarum/index.html">Citarum</a>  </nav>
@@ -1290,7 +1307,7 @@ aria-current="true">Streamflow Forecast</a>
 <div class="wrap">
 
   <section class="pagehead">
-    <h1>Streamflow WS Citanduy</h1>
+    <h1>Prakiraan Debit WS Citanduy</h1>
     <p class="lede">
       Prakiraan sifat debit per dasarian hingga enam bulan ke depan untuk ruas-ruas sungai di WS Citanduy, dari
       model hujan-limpasan UPerRRM dengan prakiraan musiman ECMWF SEAS5.
@@ -1388,11 +1405,11 @@ Weir 2, Waduk 1.</p>
         <h4>Portal</h4>
         <ul>
           <li><a href="../../daerah/index.html">Kondisi Daerah Saya</a></li>
-          <li><a href="../../rainfall/index.html">Rainfall Monitoring</a></li>
-          <li><a href="../../climate/index.html">Climate Outlook</a></li>
-          <li><a href="../../fews/index.html">FEWS</a></li>
-          <li><a href="../../streamflow/index.html">Streamflow Forecast</a></li>
-          <li><a href="../../drought/index.html">Drought Risk</a></li>
+          <li><a href="../../rainfall/index.html">Pemantauan Hujan</a></li>
+          <li><a href="../../climate/index.html">Prakiraan Iklim</a></li>
+          <li><a href="../../fews/index.html">Banjir (FEWS)</a></li>
+          <li><a href="../../streamflow/index.html">Prakiraan Debit</a></li>
+          <li><a href="../../drought/index.html">Kekeringan</a></li>
           <li><a href="../../historis/index.html">Historis Debit dan Banjir</a></li>
           <li><a href="../../tentang/index.html">Tentang portal</a></li>
         </ul>
@@ -1429,7 +1446,7 @@ Weir 2, Waduk 1.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 13:07 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 19:37 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2093,10 +2110,10 @@ Weir 2, Waduk 1.</p>
     }).join("") || '<tr><td colspan="5">Belum ada dasarian.</td></tr>';
   }).catch(function (err) {
     ["seas5", "start", "outlet", "reaches"].forEach(function (k) { set(k, "–"); });
-    tbody.innerHTML = '<tr><td colspan="5">Data Streamflow belum tersedia (' + esc(err.message) + ").</td></tr>";
+    tbody.innerHTML = '<tr><td colspan="5">Data prakiraan debit belum tersedia (' + esc(err.message) + ").</td></tr>";
   });
 })();
 </script>
 </body>
 </html>
-<!-- heslab-content: f9f87ca14c69fdc1 -->
+<!-- heslab-content: 875befec35492662 -->

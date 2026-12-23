@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEWS — HESLab Portal</title>
+<title>Banjir (FEWS) — HESLab Portal</title>
 <meta name="description" content="Flood Early Warning System — peringatan dini banjir — Hydro-Environmental System Lab.">
 <meta name="author" content="Hydro-Environmental System Lab">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://portal.heslab-uper.com/fews/"><meta property="og:title" content="FEWS — HESLab Portal">
+<link rel="canonical" href="https://portal.heslab-uper.com/fews/"><meta property="og:title" content="Banjir (FEWS) — HESLab Portal">
 <meta property="og:description" content="Flood Early Warning System — peringatan dini banjir">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portal.heslab-uper.com/fews/"><meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
@@ -16,10 +16,10 @@
 <meta property="og:site_name" content="HESLab Portal">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FEWS — HESLab Portal">
+<meta name="twitter:title" content="Banjir (FEWS) — HESLab Portal">
 <meta name="twitter:description" content="Flood Early Warning System — peringatan dini banjir">
 <meta name="twitter:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"FEWS","item":"https://portal.heslab-uper.com/fews/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Banjir (FEWS)","item":"https://portal.heslab-uper.com/fews/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -312,20 +312,6 @@ a:hover { color: var(--current); }
 .tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
 .subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
 
-/* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
-   tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
-.pintasan { margin: var(--sp-5) 0; }
-.pintasan__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-.pintasan__list a {
-  display: block; height: 100%; padding: var(--sp-3) var(--sp-4); text-decoration: none;
-  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--river-500);
-  border-radius: var(--radius);
-}
-.pintasan__list a:hover { border-color: var(--river-500); background: var(--current-soft); }
-.pintasan__q { display: block; color: var(--ink-900); font-weight: 600; }
-.pintasan__to { display: block; margin-top: .2rem; font-size: var(--step--1); color: var(--river-800); }
-
 /* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
 .ramp-rule {
   display: flex;
@@ -497,7 +483,7 @@ a:hover { color: var(--current); }
    seperti pita data lama (.note--warn). */
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
-.kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kondisi__grid { display: grid; align-items: start; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
@@ -1153,15 +1139,46 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
 .readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
 
-/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
-.daerah-utama {
-  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
-  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+/* Beranda (pemilik 2026-12-23): pencarian daerah paling atas, kondisi terkini, lalu menu berkelompok */
+.pagehead--home { padding: var(--sp-4) 0 var(--sp-3); }
+.pagehead--home h1 { margin-bottom: var(--sp-1); }
+.pagehead--home p.lede { font-size: var(--step-0); margin: 0; }
+.hc {
+  margin: 0 0 var(--sp-5); padding: var(--sp-4); background: var(--surface);
+  border: 2px solid var(--current); border-radius: var(--radius);
 }
-.daerah-utama strong { display: block; font-size: var(--step-1); }
-.daerah-utama span { color: var(--ink-700); }
-.daerah-utama:hover { background: var(--current-soft); }
-.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+.hc label { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
+.hc .dk-baris { max-width: 40rem; }
+.hc .dk-hasil { max-width: 40rem; }
+.hc .dk-hasil a { text-decoration: none; }
+.hc .hc__cari { background: var(--river-700); border-color: var(--river-700); color: #fff; }
+.hc .hc__cari:hover { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+.hm { margin: 0 0 var(--sp-5); }
+.hm__grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.hm__group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4) var(--sp-2); }
+.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.hm__group svg { color: var(--river-700); flex: none; }
+.hm__group ul { list-style: none; margin: 0; padding: 0; }
+.hm__group li { margin: 0; border-top: 1px solid var(--line-soft); }
+.hm__group a, .hm__rencana { display: block; padding: var(--sp-3) 0; text-decoration: none; }
+.hm__group strong { display: block; color: var(--river-800); font-weight: 600; }
+.hm__group span, .hm__rencana strong { color: var(--ink-500); }
+.hm__group span { font-size: var(--step--1); }
+.hm__group a:hover strong { text-decoration: underline; }
+.hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
+.fews-atas { margin: 0 0 var(--sp-3); }
+.pagehead--peta { padding: var(--sp-3) 0; }
+.pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
+@media (max-width: 760px) {
+  .panel--peta-atas { padding: var(--sp-3); }
+  .panel--peta-atas .panel__head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel--peta-atas .panel__head { margin-bottom: var(--sp-2); padding-bottom: 0; border: 0; }
+  .panel--peta-atas .panel__head .controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); width: 100%; }
+  .panel--peta-atas .panel__head .field { min-width: 0; }
+  .panel--peta-atas .panel__head .field select, .panel--peta-atas .panel__head .field input { width: 100%; min-width: 0; }
+  .panel--peta-atas .panel__head .field--cari { grid-column: 1 / -1; }
+}
 /* Tujuh butir menu tetap satu baris di layar sedang */
 @media (min-width: 761px) and (max-width: 1180px) {
   .mainnav { column-gap: var(--sp-3); }
@@ -1203,7 +1220,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="../rainfall/index.html"
            data-status="live"
->Rainfall Monitoring</a>
+>Pemantauan Hujan</a>
         <div class="mainnav__sub">
           <a href="../rainfall/index.html">Animasi hujan jam-jaman</a>
           <a href="../rainfall/harian/index.html">Laporan hujan harian</a>
@@ -1214,16 +1231,16 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="../climate/index.html"
            data-status="live"
->Climate Outlook</a>
+>Prakiraan Iklim</a>
         <div class="mainnav__sub">
-          <a href="../climate/index.html">Climate Outlook</a>
+          <a href="../climate/index.html">Prakiraan ENSO, IOD, dan musim</a>
           <a href="../climate/normal/index.html">Iklim normal</a>
         </div>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../fews/index.html"
            data-status="live"
-aria-current="true">FEWS</a>
+aria-current="true">Banjir (FEWS)</a>
         <div class="mainnav__sub">
           <a href="../fews/index.html" aria-current="page">Semua wilayah sungai</a>
           <a href="../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1234,7 +1251,7 @@ aria-current="true">FEWS</a>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../streamflow/index.html"
            data-status="live"
->Streamflow Forecast</a>
+>Prakiraan Debit</a>
         <div class="mainnav__sub">
           <a href="../streamflow/index.html">Semua wilayah sungai</a>
           <a href="../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1245,7 +1262,7 @@ aria-current="true">FEWS</a>
       <div class="mainnav__item">
         <a href="../drought/index.html"
            data-status="live"
->Drought Risk</a>
+>Kekeringan</a>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../historis/index.html"
@@ -1279,7 +1296,7 @@ aria-current="true">FEWS</a>
 <div class="wrap">
   <nav class="crumbs" aria-label="Remah roti">
         <a href="../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
-        <span>FEWS</span>
+        <span>Banjir (FEWS)</span>
   </nav>
   <nav class="subnav" aria-label="Halaman lain di modul ini">
 <a href="../fews/index.html" aria-current="page">Semua wilayah sungai</a><a href="../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a><a href="../fews/citanduy/index.html">Citanduy</a><a href="../fews/citarum/index.html">Citarum</a>  </nav>
@@ -1288,12 +1305,32 @@ aria-current="true">FEWS</a>
 <main id="main">
 <div class="wrap">
 
-  <section class="pagehead">
-    <h1>FEWS</h1>
-    <p class="lede">
-      Status debit setiap wilayah sungai dari model hujan-limpasan UPerRRM berdasarkan hujan satelit GSMaP,
-      diperbarui setiap jam. Klik wilayah sungai untuk membuka peta sungainya.
-    </p>
+  <section class="pagehead pagehead--peta">
+    <h1>Banjir (FEWS)</h1>
+    <p class="lede">Status sungai menurut model, diperbarui setiap jam. Klik wilayah sungai untuk membuka petanya.</p>
+  </section>
+
+  <div class="note note--warn fews-atas">
+    <p><strong>Bukan peringatan resmi.</strong> Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
+  </div>
+
+  <section class="panel panel--peta-atas" aria-labelledby="map-h">
+    <div class="panel__head">
+      <h2 id="map-h">Peta status wilayah sungai</h2>
+      <span class="tag">tingkat tertinggi sejak awal prediksi</span>
+    </div>
+    <div class="plot plot--tall" id="fews-map" role="img" aria-label="Peta wilayah sungai berwarna tingkat peringatan"></div>
+    <ul class="legend" id="fews-legend">
+<li><i style="background:#64798c"></i>di bawah ambang waspada</li><li><i style="background:#d4a017"></i>waspada</li><li><i style="background:#e8740c"></i>siaga</li><li><i style="background:#c0392b"></i>awas</li>      <li><i style="background:#d3d8dd"></i>status tidak tersedia (data &gt; 3 jam)</li>
+    </ul>
+    <div class="controls" style="margin:var(--sp-3) 0 0">
+      <div class="field field--cari">
+        <label for="fews-cari">Cari lokasi (lintang, bujur)</label>
+        <input id="fews-cari" type="search" placeholder="mis. -6.60, 106.80" autocomplete="off" enterkeyhint="search"
+               title="Lintang, bujur dalam derajat desimal (lintang selatan negatif), lalu Enter" disabled>
+      </div>
+    </div>
+    <div class="cari-info" id="fews-cari-info" aria-live="polite" hidden></div>
   </section>
 
   <div class="readout" id="fews-readout">
@@ -1306,51 +1343,25 @@ aria-current="true">FEWS</a>
     <div class="readout__cell"><span class="readout__k">Ruas waspada · siaga · awas</span>
       <span class="readout__v" data-k="counts">memuat…</span></div>
   </div>
-  <div class="fews-bawah">
-    <p class="fews-catatan">Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
-    <ul class="fews-resmi">
+  <ul class="fews-resmi">
   <li><a href="https://bpbd.jakarta.go.id/waterlevel" target="_blank" rel="noopener">Muka air resmi Ciliwung dan Jakarta (BPBD DKI Jakarta)&nbsp;↗</a> <small>Kali Bekasi dan Cisadane: ikuti BPBD setempat.</small></li>
   <li><a href="https://sda.pu.go.id/balai/bbwscitanduy/monitor-tma" target="_blank" rel="noopener">Muka air resmi Citanduy (BBWS Citanduy)&nbsp;↗</a></li>
   <li><a href="https://siagacitarum.com/" target="_blank" rel="noopener">Muka air resmi Citarum Hulu (SIAGA CITARUM)&nbsp;↗</a> <small>Di luar Citarum Hulu: ikuti BPBD setempat.</small></li>
 </ul>
 
-  </div>
 
-  <div class="note">
-    <p style="margin:0 0 .6rem"><strong>Hujan isian.</strong> Hujan satelit 20 November–9 Desember 2026 tidak tersedia dari sumber yang biasa dipakai. Jam yang hilang diisi GSMaP Standard bila ada, selebihnya dianggap tanpa hujan (sebagian besar 20–29 November). Karena itu kondisi awal model bisa lebih kering dari kenyataan dan debit di halaman ini bisa lebih rendah.</p>
-    <p style="margin-bottom:0"><strong>Bukan peringatan resmi.</strong> Tingkat waspada, siaga, dan awas di halaman
-    ini adalah hasil model untuk riset dan pemantauan. Untuk peringatan banjir resmi, acu instansi berwenang: BNPB
-    dan BPBD setempat, BMKG, serta BBWS/BWS wilayah sungai terkait.</p>
-    <p style="margin:.6rem 0 0"><strong>Melihat banjir di lapangan?</strong> Laporkan lewat
+  <section class="note" aria-labelledby="catatan-h">
+    <h2 id="catatan-h" class="eyebrow">Cara membaca hasil ini</h2>
+    <p><strong>Warna wilayah sungai</strong> = tingkat tertinggi yang dicapai salah satu ruasnya sejak awal prediksi.
+    Model hujan-limpasan UPerRRM dijalankan tiap jam dengan hujan satelit GSMaP yang sudah turun (NRT GA lalu NOW),
+    kemudian 72 jam tanpa hujan.</p>
+    <p><strong>Hujan isian.</strong> Hujan satelit 20 November–9 Desember 2026 tidak tersedia dari sumber yang biasa dipakai. Jam yang hilang diisi GSMaP Standard bila ada, selebihnya dianggap tanpa hujan (sebagian besar 20–29 November). Karena itu kondisi awal model bisa lebih kering dari kenyataan dan debit di halaman ini bisa lebih rendah.</p>
+    <p><strong>Keterbatasan.</strong> Model memakai parameter bawaan yang belum dikalibrasi terhadap debit terukur, dan
+    ambang sebagian besar dari aturan umum hujan × koefisien × luas. Tingkat waspada, siaga, dan awas di sini untuk
+    riset dan pemantauan; untuk peringatan banjir resmi, acu BNPB dan BPBD setempat, BMKG, serta BBWS/BWS terkait.</p>
+    <p><strong>Melihat banjir di lapangan?</strong> Laporkan lewat
     <a href="https://heslab-uper.com/lapor-banjir/" target="_blank" rel="noopener">form Lapor Banjir ↗</a> di website laboratorium:
     tanggal, lokasi, tinggi air, dan foto bila ada. Laporan masyarakat membantu kami memeriksa hasil model ini.</p>
-  </div>
-
-  <section class="panel" aria-labelledby="map-h">
-    <div class="panel__head">
-      <h2 id="map-h">Peta status wilayah sungai</h2>
-      <span class="tag">tingkat tertinggi sejak awal prediksi</span>
-    </div>
-    <div class="controls" style="margin:0 0 var(--sp-2)">
-      <div class="field field--cari">
-        <label for="fews-cari">Cari lokasi (lintang, bujur)</label>
-        <input id="fews-cari" type="search" placeholder="mis. -6.60, 106.80" autocomplete="off" enterkeyhint="search"
-               title="Lintang, bujur dalam derajat desimal (lintang selatan negatif), lalu Enter" disabled>
-      </div>
-    </div>
-    <div class="cari-info" id="fews-cari-info" aria-live="polite" hidden></div>
-    <div class="plot plot--tall" id="fews-map" role="img" aria-label="Peta wilayah sungai berwarna tingkat peringatan"></div>
-    <ul class="legend" id="fews-legend">
-<li><i style="background:#64798c"></i>di bawah ambang waspada</li><li><i style="background:#d4a017"></i>waspada</li><li><i style="background:#e8740c"></i>siaga</li><li><i style="background:#c0392b"></i>awas</li>      <li><i style="background:#d3d8dd"></i>status tidak tersedia (data &gt; 3 jam)</li>
-    </ul>
-    <p style="font-size:.8125rem;color:var(--muted);margin-top:1rem;margin-bottom:0">
-      Model dijalankan tiap jam dengan hujan satelit GSMaP yang sudah turun (NRT GA lalu NOW), kemudian 72 jam tanpa
-      hujan. Warna wilayah sungai = tingkat tertinggi yang dicapai salah satu ruasnya sejak awal prediksi.
-    </p>
-    <p style="font-size:.8125rem;color:var(--muted);margin-top:.75rem;margin-bottom:0">
-      <strong>Keterbatasan.</strong> Model memakai parameter bawaan yang belum dikalibrasi terhadap debit terukur, dan
-      ambang sebagian besar dari aturan umum hujan × koefisien × luas.
-    </p>
   </section>
 
   <section class="panel" aria-labelledby="list-h">
@@ -1363,11 +1374,11 @@ aria-current="true">FEWS</a>
           <tr class="ws-island"><th colspan="8" scope="colgroup">Jawa</th></tr>
           <tr><td><a href="citarum/">WS Citarum</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citarum/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>memuat…</td>
             <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#c0392b"></i>awas</td>
-<td>141</td><td>98</td><td>146</td><td>3372</td>
+<td>509</td><td>357</td><td>366</td><td>3372</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citarum/skema.html" target="_blank" rel="noopener">Buka peta →</a></td></tr>
           <tr><td><a href="ciliwung-cisadane/">WS Ciliwung-Cisadane</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>memuat…</td>
-            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#d4a017"></i>waspada</td>
-<td>4</td><td>0</td><td>0</td><td>1641</td>
+            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#e8740c"></i>siaga</td>
+<td>120</td><td>19</td><td>0</td><td>1641</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Buka peta →</a></td></tr>
           <tr><td><a href="citanduy/">WS Citanduy</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citanduy/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>memuat…</td>
             <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#64798c"></i>di bawah ambang waspada</td>
@@ -1392,11 +1403,11 @@ aria-current="true">FEWS</a>
         <h4>Portal</h4>
         <ul>
           <li><a href="../daerah/index.html">Kondisi Daerah Saya</a></li>
-          <li><a href="../rainfall/index.html">Rainfall Monitoring</a></li>
-          <li><a href="../climate/index.html">Climate Outlook</a></li>
-          <li><a href="../fews/index.html">FEWS</a></li>
-          <li><a href="../streamflow/index.html">Streamflow Forecast</a></li>
-          <li><a href="../drought/index.html">Drought Risk</a></li>
+          <li><a href="../rainfall/index.html">Pemantauan Hujan</a></li>
+          <li><a href="../climate/index.html">Prakiraan Iklim</a></li>
+          <li><a href="../fews/index.html">Banjir (FEWS)</a></li>
+          <li><a href="../streamflow/index.html">Prakiraan Debit</a></li>
+          <li><a href="../drought/index.html">Kekeringan</a></li>
           <li><a href="../historis/index.html">Historis Debit dan Banjir</a></li>
           <li><a href="../tentang/index.html">Tentang portal</a></li>
         </ul>
@@ -1433,7 +1444,7 @@ aria-current="true">FEWS</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 18:38 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 19:37 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2552,4 +2563,4 @@ aria-current="true">FEWS</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: c9cce7b9cda9e6a5 -->
+<!-- heslab-content: 9d71b88b064652bf -->
