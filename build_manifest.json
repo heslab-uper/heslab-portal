@@ -1,7 +1,7 @@
 {
   "targets": {
     "shell": {
-      "last_build_wib": "2026-12-23T20:11:06+07:00",
+      "last_build_wib": "2026-12-23T20:15:44+07:00",
       "pages": [
         "home",
         "rainfall-daily",
@@ -61,7 +61,7 @@
       "note": "produk=semua"
     },
     "climate-outlook": {
-      "last_build_wib": "2026-12-23T20:09:53+07:00",
+      "last_build_wib": "2026-12-23T20:14:24+07:00",
       "pages": [
         "climate-202610",
         "climate-202611",
@@ -108,7 +108,7 @@
       "note": "produk=semua"
     },
     "climate-normal": {
-      "last_build_wib": "2026-12-23T18:12:25+07:00",
+      "last_build_wib": "2026-12-23T20:13:41+07:00",
       "pages": [
         "climate-normal"
       ],
