@@ -1119,6 +1119,18 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-bar i, .dk-bar b { position: absolute; left: 0; top: 0; height: 100%; }
 .dk-bar i { background: #9CC8E8; }
 .dk-bar b { background: var(--river-700); }
+/* Peta pengganti tanpa WebGL (static_map.js, 2026-12-23) */
+.smap { position: relative; }
+.smap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.smap__tip {
+  position: absolute; z-index: 2; max-width: 240px; padding: 6px 9px; pointer-events: none; white-space: pre-line;
+  background: #fff; border: 1px solid var(--muted); font-size: 0.8rem; line-height: 1.35; color: var(--ink-700);
+}
+.smap__tip[hidden] { display: none; }
+.smap__credit { position: absolute; right: 0; bottom: 0; padding: 1px 5px; background: rgba(255,255,255,.75); font-size: 0.62rem; color: var(--ink-500); }
+.smap__bar { position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 4px; }
+.smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
 
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
@@ -1371,7 +1383,7 @@ aria-current="true">Streamflow Forecast</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 09:07 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 12:07 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1968,6 +1980,336 @@ aria-current="true">Streamflow Forecast</a>
   global.HES = H;
 })(window);
 
+/* ==========================================================================
+   Peta pengganti untuk perangkat tanpa WebGL (pemilik 2026-12-23, usulan c).
+
+   Peta portal memakai Plotly jenis mapbox, yang butuh WebGL. Tanpa WebGL
+   Plotly hanya menulis pesan teknis dan petanya kosong. Berkas ini, dimuat
+   sesudah util.js, mengganti fungsi Plotly yang dipakai halaman (newPlot,
+   react, restyle, relayout, addTraces, deleteTraces, Plots.resize) KHUSUS
+   untuk peta mapbox: digambar di kanvas 2D dengan data, warna, dan tampilan
+   yang sama. Grafik biasa tetap digambar Plotly.
+
+   Perangkat yang mendukung WebGL: tidak satu fungsi pun diganti.
+   Tidak ada geser dan cubit; ada tombol +, −, dan "Semua". Tombol + memusat
+   pada titik yang terakhir diketuk.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+  var H = global.HES;
+  var DEG = 180 / Math.PI;
+  var NOTE = "Peta sederhana, karena perangkat ini tidak mendukung peta interaktif. " +
+             "Ketuk peta untuk melihat keterangan; tombol + memperbesar di titik yang diketuk.";
+
+  H.webglTersedia = function () {
+    try {
+      var c = document.createElement("canvas");
+      var gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      if (!gl) return false;
+      var lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();              // jumlah konteks WebGL per halaman terbatas
+      return true;
+    } catch (e) { return false; }
+  };
+
+  /* Satuan peta: x = bujur, y = Mercator dalam derajat (positif ke utara). */
+  function my(lat) { return Math.log(Math.tan(Math.PI / 4 + lat / DEG / 2)) * DEG; }
+  function lat(y) { return (2 * Math.atan(Math.exp(y / DEG)) - Math.PI / 2) * DEG; }
+
+  /* Warna kelas: titik henti terakhir yang tidak melebihi nilai (skala portal selalu bertingkat). */
+  H.warnaSkala = function (scale, z, zmin, zmax) {
+    var t = Math.max(0, Math.min(1, (z - zmin) / ((zmax - zmin) || 1))), col = scale[0][1];
+    for (var i = 0; i < scale.length; i++) if (scale[i][0] <= t + 1e-9) col = scale[i][1];
+    return col;
+  };
+
+  function isMap(data) {
+    return !!(data && data[0] && /mapbox$/.test(data[0].type || ""));
+  }
+
+  /* Bentuk tiap fitur dibuat sekali per GeoJSON, dalam satuan peta. */
+  var shapesOf = new WeakMap();
+  function shapes(geo, key) {
+    var s = shapesOf.get(geo);
+    if (s) return s;
+    s = {};
+    var prop = /^properties\./.test(key || "") ? key.slice(11) : null;
+    geo.features.forEach(function (f) {
+      var g = f.geometry;
+      if (!g) return;
+      var polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+      var path = new Path2D(), b = [Infinity, Infinity, -Infinity, -Infinity];
+      polys.forEach(function (rings) {
+        rings.forEach(function (r) {
+          r.forEach(function (c, i) {
+            var x = c[0], y = -my(c[1]);
+            if (i) path.lineTo(x, y); else path.moveTo(x, y);
+            if (x < b[0]) b[0] = x;
+            if (y < b[1]) b[1] = y;
+            if (x > b[2]) b[2] = x;
+            if (y > b[3]) b[3] = y;
+          });
+          path.closePath();
+        });
+      });
+      s[prop ? f.properties[prop] : f.id] = { path: path, box: b };
+    });
+    shapesOf.set(geo, s);
+    return s;
+  }
+
+  function plainText(html) {
+    var s = String(html === undefined || html === null ? "" : html).replace(/<br\s*\/?>/gi, "\n");
+    return new DOMParser().parseFromString(s, "text/html").body.textContent;
+  }
+
+  function StaticMap(el) {
+    var self = this;
+    this.el = el;
+    this.images = {};
+    this.listeners = {};
+    this.last = null;                             // titik ketuk terakhir [x, y] satuan peta
+    el.innerHTML = "";
+    el.classList.add("smap");
+    this.canvas = document.createElement("canvas");
+    this.canvas.setAttribute("role", "img");
+    this.canvas.setAttribute("aria-label", "Peta sederhana");
+    this.tip = document.createElement("div");
+    this.tip.className = "smap__tip";
+    this.tip.hidden = true;
+    this.credit = document.createElement("div");
+    this.credit.className = "smap__credit";
+    var bar = document.createElement("div");
+    bar.className = "smap__bar";
+    [["+", "Perbesar", 1], ["−", "Perkecil", -1], ["Semua", "Tampilkan seluruh peta", 0]].forEach(function (b) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = b[0];
+      btn.setAttribute("aria-label", b[1]);
+      btn.addEventListener("click", function () { self.step(b[2]); });
+      bar.appendChild(btn);
+    });
+    [this.canvas, this.tip, this.credit, bar].forEach(function (n) { el.appendChild(n); });
+    if (!el._smapNote) {
+      el._smapNote = document.createElement("p");
+      el._smapNote.className = "smap__note";
+      el._smapNote.textContent = NOTE;
+      el.insertAdjacentElement("afterend", el._smapNote);
+    }
+    el.on = function (name, fn) { (self.listeners[name] = self.listeners[name] || []).push(fn); return el; };
+    this.canvas.addEventListener("click", function (ev) { self.point(ev, true); });
+    this.canvas.addEventListener("mousemove", function (ev) { self.point(ev, false); });
+    this.canvas.addEventListener("mouseleave", function () { self.tip.hidden = true; });
+    global.addEventListener("resize", function () { self.draw(); });
+  }
+
+  StaticMap.prototype = {
+    set: function (data, layout) {
+      this.el.data = data;
+      this.el.layout = layout;
+      this.el._fullLayout = layout;
+      return this.draw();
+    },
+    emit: function (name, ev) {
+      (this.listeners[name] || []).slice().forEach(function (fn) { fn(ev); });
+    },
+    relayout: function (upd) {
+      var mb = this.el.layout.mapbox;
+      Object.keys(upd).forEach(function (k) {
+        if (k.indexOf("mapbox.") === 0) mb[k.slice(7)] = upd[k];
+      });
+      this.tip.hidden = true;
+      this.draw();
+      this.emit("plotly_relayout", upd);
+    },
+    step: function (dir) {
+      var mb = this.el.layout.mapbox, b = mb.bounds, c = mb.center;
+      var min = b ? H.zoomMinimum(this.el, b) : 0;
+      if (dir > 0 && this.last) c = { lon: this.last[0], lat: lat(this.last[1]) };
+      var z = dir ? Math.max(min, Math.min(10, mb.zoom + dir)) : min;
+      if (!dir) this.last = null;
+      this.relayout({ "mapbox.zoom": z, "mapbox.center": c });
+    },
+    image: function (url) {
+      var self = this, im = this.images[url];
+      if (!im) {
+        im = this.images[url] = new Image();
+        im.onload = function () { self.later(); };
+        im.src = url;
+      }
+      return im.complete && im.naturalWidth ? im : null;
+    },
+    later: function () {
+      var self = this;
+      if (this.pending) return;
+      this.pending = true;
+      global.requestAnimationFrame(function () { self.pending = false; self.draw(); });
+    },
+    /* Skala dan titik kiri-atas; pusat ditahan di dalam batas seperti mapbox.bounds. */
+    view: function () {
+      var mb = this.el.layout.mapbox, w = this.el.clientWidth || 300, h = this.el.clientHeight || 300;
+      var k = 512 * Math.pow(2, mb.zoom) / 360, cx = mb.center.lon, cy = my(mb.center.lat), b = mb.bounds;
+      function hold(c, lo, hi, half) { return hi - lo <= 2 * half ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, c)); }
+      if (b) {
+        cx = hold(cx, b.west, b.east, w / k / 2);
+        cy = hold(cy, my(b.south), my(b.north), h / k / 2);
+        mb.center = { lon: cx, lat: lat(cy) };
+      }
+      return { w: w, h: h, k: k, left: cx - w / k / 2, top: cy + h / k / 2 };
+    },
+    tiles: function (ctx, V, layer, zoom) {
+      var z = Math.max(0, Math.min(16, Math.round(zoom + 1))), n = Math.pow(2, z), d = 360 / n;
+      var x0 = Math.floor((V.left + 180) / d), x1 = Math.floor((V.left + V.w / V.k + 180) / d);
+      var y0 = Math.max(0, Math.floor((180 - V.top) / d)), y1 = Math.min(n - 1, Math.floor((180 - V.top + V.h / V.k) / d));
+      for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) {
+        var im = this.image(layer.source[0].replace("{z}", z).replace("{y}", y).replace("{x}", ((x % n) + n) % n));
+        var px = (x * d - 180 - V.left) * V.k, py = (V.top - 180 + y * d) * V.k;
+        if (im) ctx.drawImage(im, px, py, d * V.k + 0.5, d * V.k + 0.5);
+      }
+    },
+    draw: function () {
+      var el = this.el, L = el.layout, V = this.view(), self = this;
+      var r = Math.min(2, global.devicePixelRatio || 1), c = this.canvas, ctx = c.getContext("2d");
+      var W = Math.round(V.w * r), Hh = Math.round(V.h * r);
+      if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; }
+      this.V = V;
+      this.r = r;
+      function flat() { ctx.setTransform(r, 0, 0, r, 0, 0); ctx.globalAlpha = 1; }
+      flat();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, V.w, V.h);
+      var credit = [];
+      (L.mapbox.layers || []).forEach(function (la) {
+        ctx.globalAlpha = la.opacity === undefined ? 1 : la.opacity;
+        if (la.sourceattribution) credit.push(la.sourceattribution);
+        if (la.sourcetype === "raster") self.tiles(ctx, V, la, L.mapbox.zoom);
+        if (la.sourcetype === "image") {
+          var im = self.image(la.source), a = la.coordinates[0], b = la.coordinates[2];
+          ctx.imageSmoothingEnabled = false;      // kotak grid tetap tegas
+          if (im) ctx.drawImage(im, (a[0] - V.left) * V.k, (V.top - my(a[1])) * V.k,
+                                (b[0] - a[0]) * V.k, (my(a[1]) - my(b[1])) * V.k);
+          ctx.imageSmoothingEnabled = true;
+        }
+      });
+      this.credit.textContent = credit.join(" · ");
+      el.data.forEach(function (t) {
+        if (t.type === "scattermapbox") { flat(); self.markers(ctx, V, t); return; }
+        self.toMap(ctx);
+        var S = shapes(t.geojson, t.featureidkey), m = t.marker || {}, line = m.line || {};
+        ctx.globalAlpha = m.opacity !== undefined ? m.opacity : t.opacity !== undefined ? t.opacity : 1;
+        ctx.lineJoin = "round";
+        t.locations.forEach(function (id, i) {
+          var s = S[id], z = t.z[i];
+          if (!s || z === null || z === undefined || isNaN(z) || !self.seen(s.box)) return;
+          ctx.fillStyle = H.warnaSkala(t.colorscale, z, t.zmin === undefined ? 0 : t.zmin, t.zmax === undefined ? 1 : t.zmax);
+          ctx.fill(s.path, "evenodd");
+          if (line.width) {
+            ctx.strokeStyle = line.color || "#444";
+            ctx.lineWidth = line.width / V.k;
+            ctx.stroke(s.path);
+          }
+        });
+      });
+      flat();
+    },
+    toMap: function (ctx) {
+      var V = this.V, q = V.k * this.r;
+      ctx.setTransform(q, 0, 0, q, -V.left * q, V.top * q);
+    },
+    seen: function (b) {
+      var V = this.V;
+      return b[2] >= V.left && b[0] <= V.left + V.w / V.k && b[3] >= -V.top && b[1] <= -V.top + V.h / V.k;
+    },
+    markers: function (ctx, V, t) {
+      function at(v, i) { return Array.isArray(v) ? v[i] : v; }
+      var m = t.marker || {};
+      (t.lon || []).forEach(function (lon, i) {
+        ctx.beginPath();
+        ctx.arc((lon - V.left) * V.k, (V.top - my(t.lat[i])) * V.k, (at(m.size, i) || 6) / 2, 0, 2 * Math.PI);
+        ctx.fillStyle = at(m.color, i) || "#231F20";
+        ctx.fill();
+      });
+    },
+    /* Wilayah teratas di titik (x, y) satuan peta (y ke bawah). */
+    hit: function (px, py, x, y) {
+      var ctx = this.canvas.getContext("2d"), found = null, data = this.el.data;
+      this.toMap(ctx);
+      for (var n = data.length - 1; n >= 0 && !found; n--) {
+        var t = data[n];
+        if (t.type !== "choroplethmapbox" || t.hoverinfo === "skip") continue;
+        var S = shapes(t.geojson, t.featureidkey);
+        for (var i = 0; i < t.locations.length; i++) {
+          var s = S[t.locations[i]], z = t.z[i];
+          if (!s || z === null || z === undefined || x < s.box[0] || x > s.box[2] || y < s.box[1] || y > s.box[3]) continue;
+          if (!ctx.isPointInPath(s.path, px * this.r, py * this.r, "evenodd")) continue;
+          found = { curveNumber: n, pointNumber: i, location: t.locations[i], z: z,
+                    text: Array.isArray(t.text) ? t.text[i] : t.text,
+                    customdata: t.customdata ? t.customdata[i] : undefined };
+          break;
+        }
+      }
+      ctx.setTransform(this.r, 0, 0, this.r, 0, 0);
+      return found;
+    },
+    point: function (ev, click) {
+      var box = this.canvas.getBoundingClientRect(), px = ev.clientX - box.left, py = ev.clientY - box.top, V = this.V;
+      var x = V.left + px / V.k, y = V.top - py / V.k, p = this.hit(px, py, x, -y), tip = this.tip;
+      if (click) this.last = [x, y];
+      tip.hidden = !(p && p.text);
+      if (!tip.hidden) {
+        tip.textContent = plainText(p.text);
+        tip.style.left = Math.max(4, Math.min(px + 12, V.w - tip.offsetWidth - 4)) + "px";
+        tip.style.top = (py + 14 + tip.offsetHeight > V.h ? Math.max(4, py - tip.offsetHeight - 10) : py + 14) + "px";
+      }
+      if (click && p) this.emit("plotly_click", { points: [p], event: ev });
+    }
+  };
+
+  function setKey(obj, key, v) {
+    var parts = key.split("."), last = parts.pop();
+    parts.forEach(function (k) { obj = obj[k] = obj[k] || {}; });
+    obj[last] = v;
+  }
+
+  /* Ganti fungsi peta pada objek Plotly; panggilan untuk grafik biasa diteruskan. */
+  H.pasangPetaStatis = function (PL) {
+    if (!PL || PL._smap) return PL;
+    PL._smap = true;
+    function wrap(owner, name, fn) {
+      var asli = owner[name];
+      owner[name] = function (el) {
+        if (!el._smap && !((name === "newPlot" || name === "react") && isMap(arguments[1]))) return asli.apply(owner, arguments);
+        try { fn.apply(null, arguments); return Promise.resolve(el); } catch (e) { return Promise.reject(e); }
+      };
+    }
+    function plot(el, data, layout) {
+      if (!el._smap) el._smap = new StaticMap(el);
+      el._smap.set(data, layout);
+    }
+    wrap(PL, "newPlot", plot);
+    wrap(PL, "react", plot);
+    wrap(PL, "relayout", function (el, upd) { el._smap.relayout(upd); });
+    wrap(PL, "restyle", function (el, upd, idx) {
+      (idx === undefined ? el.data.map(function (_, i) { return i; }) : [].concat(idx)).forEach(function (n, j) {
+        Object.keys(upd).forEach(function (k) {
+          setKey(el.data[n], k, Array.isArray(upd[k]) ? upd[k][j % upd[k].length] : upd[k]);
+        });
+      });
+      el._smap.tip.hidden = true;
+      el._smap.draw();
+    });
+    wrap(PL, "addTraces", function (el, t) { el.data.push.apply(el.data, [].concat(t)); el._smap.draw(); });
+    wrap(PL, "deleteTraces", function (el, i) { el.data.splice(i, 1); el._smap.draw(); });
+    wrap(PL.Plots, "resize", function (el) { el._smap.draw(); });
+    return PL;
+  };
+
+  if (H.webglTersedia()) return;
+  if (global.Plotly) H.pasangPetaStatis(global.Plotly);
+  var tunggu = H.whenPlotly;                      // halaman yang memuat Plotly async (/fews/)
+  H.whenPlotly = function () { return tunggu().then(H.pasangPetaStatis); };
+})(window);
+
 /* Streamflow: peta Indonesia per wilayah sungai dan per dasarian (pemilik 2026-10-29).
 
    Data: payload (alamat index.json, sifat dan warnanya, batas umur, konfigurasi peta) di halaman; index.json dan
@@ -2135,4 +2477,4 @@ aria-current="true">Streamflow Forecast</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 8e9a8652dd5c2ae1 -->
+<!-- heslab-content: 4216205f87a4060c -->

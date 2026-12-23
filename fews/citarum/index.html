@@ -1119,6 +1119,18 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-bar i, .dk-bar b { position: absolute; left: 0; top: 0; height: 100%; }
 .dk-bar i { background: #9CC8E8; }
 .dk-bar b { background: var(--river-700); }
+/* Peta pengganti tanpa WebGL (static_map.js, 2026-12-23) */
+.smap { position: relative; }
+.smap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.smap__tip {
+  position: absolute; z-index: 2; max-width: 240px; padding: 6px 9px; pointer-events: none; white-space: pre-line;
+  background: #fff; border: 1px solid var(--muted); font-size: 0.8rem; line-height: 1.35; color: var(--ink-700);
+}
+.smap__tip[hidden] { display: none; }
+.smap__credit { position: absolute; right: 0; bottom: 0; padding: 1px 5px; background: rgba(255,255,255,.75); font-size: 0.62rem; color: var(--ink-500); }
+.smap__bar { position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 4px; }
+.smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
 
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
@@ -1367,7 +1379,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 09:07 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 12:07 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2040,4 +2052,4 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
 </script>
 </body>
 </html>
-<!-- heslab-content: 319940194dae6892 -->
+<!-- heslab-content: 21e4267b8a6014da -->
