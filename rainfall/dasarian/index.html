@@ -1095,6 +1095,19 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
 .dk-tabel td:last-child { text-align: right; white-space: nowrap; }
 .dk-tabel small { display: block; color: var(--muted); }
+.dk-tabel th { text-align: right; font-weight: 600; padding: var(--sp-1) 0; }
+.dk-tabel th:first-child { text-align: left; }
+/* Grafik hujan 7 hari (assets_src/js/rain_days.js) */
+.rd svg { display: block; width: 100%; height: auto; }
+.rd svg text { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+.rd-grid { stroke: var(--line-soft); stroke-width: 1; }
+.rd-kosong { fill: var(--paper); stroke: var(--line); stroke-dasharray: 3 3; }
+.rd-hari { fill: transparent; cursor: pointer; outline: none; }
+.rd-hari:hover { fill: rgba(0, 89, 144, 0.07); }
+.rd-hari:focus-visible { stroke: var(--river-600); stroke-width: 1.5; }
+.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--step--1); }
+.rd-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
 .dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
@@ -1132,6 +1145,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
   font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
 }
+.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--step--1); line-height: 1.45; color: var(--ink-900); }
+.fews-hujan[hidden] { display: none; }
 .fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
 .fews-resmi li { margin: 0; }
 .fews-resmi small { display: block; color: var(--muted); }
@@ -1491,7 +1506,7 @@ aria-current="true">Pemantauan Hujan</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 20:10 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 23:45 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1538,4 +1553,4 @@ aria-current="true">Pemantauan Hujan</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 26a93846bb90fef4 -->
+<!-- heslab-content: 17925ac8bb4f8dba -->

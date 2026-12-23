@@ -1095,6 +1095,19 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
 .dk-tabel td:last-child { text-align: right; white-space: nowrap; }
 .dk-tabel small { display: block; color: var(--muted); }
+.dk-tabel th { text-align: right; font-weight: 600; padding: var(--sp-1) 0; }
+.dk-tabel th:first-child { text-align: left; }
+/* Grafik hujan 7 hari (assets_src/js/rain_days.js) */
+.rd svg { display: block; width: 100%; height: auto; }
+.rd svg text { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+.rd-grid { stroke: var(--line-soft); stroke-width: 1; }
+.rd-kosong { fill: var(--paper); stroke: var(--line); stroke-dasharray: 3 3; }
+.rd-hari { fill: transparent; cursor: pointer; outline: none; }
+.rd-hari:hover { fill: rgba(0, 89, 144, 0.07); }
+.rd-hari:focus-visible { stroke: var(--river-600); stroke-width: 1.5; }
+.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--step--1); }
+.rd-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
 .dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
@@ -1132,6 +1145,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
   font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
 }
+.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--step--1); line-height: 1.45; color: var(--ink-900); }
+.fews-hujan[hidden] { display: none; }
 .fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
 .fews-resmi li { margin: 0; }
 .fews-resmi small { display: block; color: var(--muted); }
@@ -1330,11 +1345,14 @@ gtag('config', 'G-Z0TXGDFW5L');
   <section class="kondisi" aria-labelledby="kondisi-h">
     <h2 id="kondisi-h" class="eyebrow">Kondisi terkini</h2>
     <div class="kondisi__grid">
-      <a class="kondisi__item" href="rainfall/harian/nrt/index.html"
+      <a class="kondisi__item" href="rainfall/harian/nrt-v9/index.html"
          data-end="2026-12-23T07:00+07:00" data-max-age-h="30" data-gsmap>
-        <span class="kondisi__label">Hujan harian · GSMaP NRT v8</span>
+        <span class="kondisi__label">Hujan harian</span>
+        <span class="kondisi__value">173,4 <small>mm</small></span>
+        <span class="kondisi__text">tertinggi, di Jepara · GSMaP NRT v9; 328 dari 516
+          kabupaten/kota berhujan</span>
         <span class="kondisi__value">93,8 <small>mm</small></span>
-        <span class="kondisi__text">tertinggi, di Kota Kupang; 313 dari 516
+        <span class="kondisi__text">tertinggi, di Kota Kupang · GSMaP NRT v8; 313 dari 516
           kabupaten/kota berhujan</span>
         <span class="kondisi__time">Laporan Rabu, 23 Desember 2026</span>
         <span class="kondisi__stale" hidden>Data belum diperbarui</span>
@@ -1344,6 +1362,7 @@ gtag('config', 'G-Z0TXGDFW5L');
         <span class="kondisi__value" data-k="value">Memuat status…</span>
         <p class="fews-catatan">Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
         <span class="kondisi__text" data-k="text"><noscript>Buka halaman FEWS untuk melihat hasil model.</noscript></span>
+        <span class="fews-hujan" data-k="rain" hidden></span>
         <ul class="fews-resmi">
   <li><a href="https://bpbd.jakarta.go.id/waterlevel" target="_blank" rel="noopener">Muka air resmi Ciliwung dan Jakarta (BPBD DKI Jakarta)&nbsp;↗</a> <small>Kali Bekasi dan Cisadane: ikuti BPBD setempat.</small></li>
   <li><a href="https://siagacitarum.com/" target="_blank" rel="noopener">Muka air resmi Citarum Hulu (SIAGA CITARUM)&nbsp;↗</a> <small>Di luar Citarum Hulu: ikuti BPBD setempat.</small></li>
@@ -1355,9 +1374,9 @@ gtag('config', 'G-Z0TXGDFW5L');
       </div>
       <a class="kondisi__item" href="climate/index.html">
         <span class="kondisi__label">ENSO · prakiraan SEAS5</span>
-        <span class="kondisi__value">El Niño <small>100 %</small></span>
+        <span class="kondisi__value">El Niño <small>100&nbsp;%</small></span>
         <span class="kondisi__text">Peluang Des 2026:
-El Niño 100 %, Netral 0 %, La Niña 0 %</span>
+El Niño 100 %, Netral 0 %, La Niña 0 %</span>
         <span class="kondisi__time">Run ECMWF SEAS5 Des 2026</span>
       </a>
     </div>
@@ -1991,6 +2010,43 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
     return hit.map(function (r, i) { return [rank(r), i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
       .map(function (x) { return x[2]; });
   };
+
+  /* Jarak ketik (sisip, hapus, ganti, tukar dua huruf bersebelahan = 1). */
+  function dist(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  /* Salah ketik yang ditoleransi: 1 huruf untuk kata 4-7 huruf, 2 untuk 8-11, dst.; kata lebih pendek harus persis. */
+  function limit(w) { return Math.floor(w.length / 4); }
+  /* Nama terdekat bila cariDaerah tidak menemukan apa pun (pemilik 2026-12-23): tiap kata harus mirip satu kata di nama
+     atau provinsi, atau seluruh tulisan mirip nama tanpa spasi. Hanya saran: pengunjung yang memilih. [] = tidak ada. */
+  HES.saranDaerah = function (regions, q, max) {
+    var n = bare(q), words = n.split(" ").filter(Boolean), glued = n.replace(/ /g, ""), type = /^(kabupaten|kota) /.exec(norm(q));
+    if (glued.length < 4) return [];
+    var out = [];
+    regions.forEach(function (r, i) {
+      var name = bare(r[1]), own = name.split(" "), prov = norm(r[2]).split(" "), sum = 0, k, w, best;
+      for (k = 0; k < words.length && sum < 99; k++) {
+        w = words[k]; best = 99;
+        own.forEach(function (x) { best = Math.min(best, dist(w, x)); });
+        prov.forEach(function (x) { best = Math.min(best, dist(w, x) + 0.5); });          // nama daerah lebih dulu
+        sum = best <= limit(w) + 0.5 ? sum + best : 99;
+      }
+      var whole = dist(glued, name.replace(/ /g, ""));
+      if (whole <= limit(glued)) sum = Math.min(sum, whole);
+      if (sum < 99) out.push([sum + (type && norm(r[1]).indexOf(type[0]) !== 0 ? 0.25 : 0), Math.abs(name.length - n.length), i, r]);
+    });
+    out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    return out.filter(function (x) { return x[0] < out[0][0] + 1; }).slice(0, max || 5).map(function (x) { return x[3]; });
+  };
+  HES.SARAN = "Tidak ada nama yang persis cocok. Mungkin maksud Anda:";
 })();
 
 /* Pencarian kabupaten/kota paling atas di beranda (pemilik 2026-12-23). Pilihan membuka /daerah/?kab=<id>.
@@ -2009,17 +2065,49 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
     }).join("");
     list.hidden = !hit.length;
   }
-  inp.addEventListener("input", function () { tell(""); draw(inp.value.trim().length < 2 ? [] : HES.cariDaerah(D.regions, inp.value)); });
+  inp.addEventListener("input", function () { tell(""); var hit = inp.value.trim().length < 2 ? [] : HES.cariDaerah(D.regions, inp.value);
+    if (!hit.length) { hit = HES.saranDaerah(D.regions, inp.value); if (hit.length) tell(HES.SARAN); }
+    draw(hit); });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = inp.value, hit = HES.cariDaerah(D.regions, q),
         full = hit.filter(function (r) { return HES.normDaerah(r[1]) === HES.normDaerah(q); });
     if (full.length === 1 || hit.length === 1) { location.href = url(full.length === 1 ? full[0] : hit[0]); return; }
-    draw(hit);
-    tell(hit.length ? "Ada " + hit.length + " wilayah yang cocok" + (hit.length > MAX ? ", " + MAX + " pertama ditampilkan" : "") + ". Pilih salah satu."
+    var near = hit.length ? [] : HES.saranDaerah(D.regions, q);
+    draw(hit.length ? hit : near);
+    tell(near.length ? HES.SARAN : hit.length ? "Ada " + hit.length + " wilayah yang cocok" + (hit.length > MAX ? ", " + MAX + " pertama ditampilkan" : "") + ". Pilih salah satu."
       : q.trim() ? "Tidak ada kabupaten atau kota yang cocok." : "Ketik nama kabupaten atau kota.");
   });
 })();
+
+/* Keterangan hujan sementara di bawah status FEWS (pemilik 2026-12-23, pilihan c untuk status awas dari hujan NOW).
+
+   Status tidak ditahan dan tidak diubah; pembaca diberi tahu bahwa jam-jam terakhirnya memakai GSMaP NOW, yang diganti
+   NRT beberapa jam kemudian. Tampil pada semua tingkat: status di bawah ambang pun dapat naik sesudah NRT masuk.
+   Label T0 dan last_ga_wib = AKHIR jam WIB: NRT sampai label 16, T0 label 20 -> hujan NOW pukul 16.00-20.00. */
+(function (global) {
+  "use strict";
+  function hours(s) {                    // "2026-12-23T20" -> jam sejak 1970; NaN bila bukan label jam
+    return /^\d{4}-\d\d-\d\dT\d\d/.test(String(s)) ? Date.parse(String(s).slice(0, 13) + ":00:00Z") / 36e5 : NaN;
+  }
+  /* basins: baris index.json atau [status.json] yang TIDAK terlambat. "" bila tidak ada jam NOW atau datanya tidak ada. */
+  global.fewsRainNote = function (basins) {
+    var from = null, to = null;
+    (basins || []).forEach(function (b) {
+      if (!(hours(b.t0_wib) > hours(b.last_ga_wib))) return;
+      if (from === null || hours(b.last_ga_wib) < hours(from)) from = b.last_ga_wib;
+      if (to === null || hours(b.t0_wib) > hours(to)) to = b.t0_wib;
+    });
+    if (from === null) return "";
+    return "Berdasarkan hujan sementara (GSMaP NOW) pukul " + String(from).slice(11, 13) + ".00–" + String(to).slice(11, 13) +
+      ".00 WIB. Status dapat berubah setelah data berikutnya masuk.";
+  };
+  global.setFewsRain = function (el, basins) {
+    if (!el) return;
+    el.textContent = global.fewsRainNote(basins);
+    el.hidden = !el.textContent;
+  };
+})(window);
 
 /* Panel "Kondisi terkini" di beranda (pemilik 2026-11-22, paket C1).
    Markup: templates/home.html.j2; data: heslab/builders/shell.home_summary.
@@ -2077,7 +2165,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
   }
 
   /* tingkat = indeks P.levels (0 = normal); -1 = status tidak tersedia */
-  function tulis(tingkat, text, time) {
+  function tulis(tingkat, text, time, fresh) {
     var v = box.querySelector('[data-k="value"]'), nama = P.levels[tingkat], naik = tingkat > 0;
     v.textContent = naik ? nama : tingkat === 0 ? P.normal_status : P.unavailable;
     v.classList.toggle("is-tinggi", naik);
@@ -2085,6 +2173,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
     box.style.borderLeftColor = naik ? P.colors[nama] : "";
     set("text", text);
     set("time", time || "");
+    setFewsRain(box.querySelector('[data-k="rain"]'), fresh);
   }
   function gagal() { tulis(-1, "Data model tidak dapat dimuat. Ini tidak berarti aman."); }
   var tunggu = setTimeout(gagal, P.timeout_s * 1000);
@@ -2116,7 +2205,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
       text += (top > 0 ? "\n" : " ") + "Status tidak tersedia untuk " +
         basins.filter(isStale).map(function (b) { return b.label; }).join(", ") + ".";
     }
-    tulis(top, text, "Awal prediksi " + t0Label(t0s[t0s.length - 1]));
+    tulis(top, text, "Awal prediksi " + t0Label(t0s[t0s.length - 1]), fresh);
   }).catch(function () {
     clearTimeout(tunggu);
     gagal();
@@ -2172,7 +2261,7 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 20:10 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 23:45 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2219,4 +2308,4 @@ El Niño 100 %, Netral 0 %, La Niña 0 %</span>
 </script>
 </body>
 </html>
-<!-- heslab-content: 18ed91684cad56cc -->
+<!-- heslab-content: f8beb4fada33b1d0 -->
