@@ -1121,6 +1121,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 /* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
    hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
 .kondisi__item--fews { border-left-color: #64798c; }
+.kondisi__item--fews .kondisi__text { white-space: pre-line; }   /* satu baris per wilayah sungai */
 .kondisi__item--fews .kondisi__value, .dk-status {
   margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
 }
@@ -1168,6 +1169,12 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
 /* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
 .fews-atas { margin: 0 0 var(--sp-3); }
+/* Gambar peta awal di atas peta yang sedang dimuat: "contain" = letak yang sama dengan tampilan awal peta */
+.peta-lapis { position: relative; }
+.peta-awal { position: absolute; inset: 0; z-index: 2; background: #CFCFD4; pointer-events: none; }
+.peta-awal[hidden] { display: none; }
+.peta-awal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.peta-awal span { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font-size: 0.75rem; color: var(--ink-700); background: rgba(255, 255, 255, .8); }
 .pagehead--peta { padding: var(--sp-3) 0; }
 .pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
 @media (max-width: 760px) {
@@ -1446,7 +1453,7 @@ Weir 2, Waduk 1.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 19:37 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 20:08 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2116,4 +2123,4 @@ Weir 2, Waduk 1.</p>
 </script>
 </body>
 </html>
-<!-- heslab-content: 875befec35492662 -->
+<!-- heslab-content: c7c3190ece8649e3 -->

@@ -311,20 +311,6 @@ a:hover { color: var(--current); }
 .tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
 .subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
 
-/* Pintasan beranda "Mau melihat apa?" (v1.59): satu kolom di ponsel, tiga di layar lebar; tiap butir satu
-   tautan besar (pertanyaan + nama halaman tujuan), mudah disentuh. */
-.pintasan { margin: var(--sp-5) 0; }
-.pintasan__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-.pintasan__list a {
-  display: block; height: 100%; padding: var(--sp-3) var(--sp-4); text-decoration: none;
-  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--river-500);
-  border-radius: var(--radius);
-}
-.pintasan__list a:hover { border-color: var(--river-500); background: var(--current-soft); }
-.pintasan__q { display: block; color: var(--ink-900); font-weight: 600; }
-.pintasan__to { display: block; margin-top: .2rem; font-size: var(--step--1); color: var(--river-800); }
-
 /* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
 .ramp-rule {
   display: flex;
@@ -496,7 +482,7 @@ a:hover { color: var(--current); }
    seperti pita data lama (.note--warn). */
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
-.kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kondisi__grid { display: grid; align-items: start; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
@@ -1134,6 +1120,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 /* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
    hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
 .kondisi__item--fews { border-left-color: #64798c; }
+.kondisi__item--fews .kondisi__text { white-space: pre-line; }   /* satu baris per wilayah sungai */
 .kondisi__item--fews .kondisi__value, .dk-status {
   margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
 }
@@ -1152,15 +1139,52 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
 .readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
 
-/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
-.daerah-utama {
-  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
-  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+/* Beranda (pemilik 2026-12-23): pencarian daerah paling atas, kondisi terkini, lalu menu berkelompok */
+.pagehead--home { padding: var(--sp-4) 0 var(--sp-3); }
+.pagehead--home h1 { margin-bottom: var(--sp-1); }
+.pagehead--home p.lede { font-size: var(--step-0); margin: 0; }
+.hc {
+  margin: 0 0 var(--sp-5); padding: var(--sp-4); background: var(--surface);
+  border: 2px solid var(--current); border-radius: var(--radius);
 }
-.daerah-utama strong { display: block; font-size: var(--step-1); }
-.daerah-utama span { color: var(--ink-700); }
-.daerah-utama:hover { background: var(--current-soft); }
-.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+.hc label { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
+.hc .dk-baris { max-width: 40rem; }
+.hc .dk-hasil { max-width: 40rem; }
+.hc .dk-hasil a { text-decoration: none; }
+.hc .hc__cari { background: var(--river-700); border-color: var(--river-700); color: #fff; }
+.hc .hc__cari:hover { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+.hm { margin: 0 0 var(--sp-5); }
+.hm__grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.hm__group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4) var(--sp-2); }
+.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.hm__group svg { color: var(--river-700); flex: none; }
+.hm__group ul { list-style: none; margin: 0; padding: 0; }
+.hm__group li { margin: 0; border-top: 1px solid var(--line-soft); }
+.hm__group a, .hm__rencana { display: block; padding: var(--sp-3) 0; text-decoration: none; }
+.hm__group strong { display: block; color: var(--river-800); font-weight: 600; }
+.hm__group span, .hm__rencana strong { color: var(--ink-500); }
+.hm__group span { font-size: var(--step--1); }
+.hm__group a:hover strong { text-decoration: underline; }
+.hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
+.fews-atas { margin: 0 0 var(--sp-3); }
+/* Gambar peta awal di atas peta yang sedang dimuat: "contain" = letak yang sama dengan tampilan awal peta */
+.peta-lapis { position: relative; }
+.peta-awal { position: absolute; inset: 0; z-index: 2; background: #CFCFD4; pointer-events: none; }
+.peta-awal[hidden] { display: none; }
+.peta-awal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.peta-awal span { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font-size: 0.75rem; color: var(--ink-700); background: rgba(255, 255, 255, .8); }
+.pagehead--peta { padding: var(--sp-3) 0; }
+.pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
+@media (max-width: 760px) {
+  .panel--peta-atas { padding: var(--sp-3); }
+  .panel--peta-atas .panel__head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel--peta-atas .panel__head { margin-bottom: var(--sp-2); padding-bottom: 0; border: 0; }
+  .panel--peta-atas .panel__head .controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); width: 100%; }
+  .panel--peta-atas .panel__head .field { min-width: 0; }
+  .panel--peta-atas .panel__head .field select, .panel--peta-atas .panel__head .field input { width: 100%; min-width: 0; }
+  .panel--peta-atas .panel__head .field--cari { grid-column: 1 / -1; }
+}
 /* Tujuh butir menu tetap satu baris di layar sedang */
 @media (min-width: 761px) and (max-width: 1180px) {
   .mainnav { column-gap: var(--sp-3); }
@@ -1202,7 +1226,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="/rainfall/index.html"
            data-status="live"
->Rainfall Monitoring</a>
+>Pemantauan Hujan</a>
         <div class="mainnav__sub">
           <a href="/rainfall/index.html">Animasi hujan jam-jaman</a>
           <a href="/rainfall/harian/index.html">Laporan hujan harian</a>
@@ -1213,16 +1237,16 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="/climate/index.html"
            data-status="live"
->Climate Outlook</a>
+>Prakiraan Iklim</a>
         <div class="mainnav__sub">
-          <a href="/climate/index.html">Climate Outlook</a>
+          <a href="/climate/index.html">Prakiraan ENSO, IOD, dan musim</a>
           <a href="/climate/normal/index.html">Iklim normal</a>
         </div>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="/fews/index.html"
            data-status="live"
->FEWS</a>
+>Banjir (FEWS)</a>
         <div class="mainnav__sub">
           <a href="/fews/index.html">Semua wilayah sungai</a>
           <a href="/fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1233,7 +1257,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item mainnav__item--sub">
         <a href="/streamflow/index.html"
            data-status="live"
->Streamflow Forecast</a>
+>Prakiraan Debit</a>
         <div class="mainnav__sub">
           <a href="/streamflow/index.html">Semua wilayah sungai</a>
           <a href="/streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
@@ -1244,7 +1268,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       <div class="mainnav__item">
         <a href="/drought/index.html"
            data-status="live"
->Drought Risk</a>
+>Kekeringan</a>
       </div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="/historis/index.html"
@@ -1295,11 +1319,11 @@ gtag('config', 'G-Z0TXGDFW5L');
     <h2 id="nf-h">Halaman di portal</h2>
     <ul class="nf-list">
       <li><a href="/index.html">Beranda</a> — kondisi hujan terkini dan semua modul</li>
-      <li><a href="/rainfall/index.html">Rainfall Monitoring</a> — Pemantauan hujan satelit GSMaP</li>
-      <li><a href="/climate/index.html">Climate Outlook</a> — Kajian riset prakiraan ENSO, IOD, dan suhu muka laut ECMWF SEAS5</li>
-      <li><a href="/fews/index.html">FEWS</a> — Flood Early Warning System — peringatan dini banjir</li>
-      <li><a href="/streamflow/index.html">Streamflow Forecast</a> — Prakiraan debit dan ketersediaan air</li>
-      <li><a href="/drought/index.html">Drought Risk</a> — Pemantauan kekeringan: hujan dan kelembapan tanah</li>
+      <li><a href="/rainfall/index.html">Pemantauan Hujan</a> — Pemantauan hujan satelit GSMaP</li>
+      <li><a href="/climate/index.html">Prakiraan Iklim</a> — Kajian riset prakiraan ENSO, IOD, dan suhu muka laut ECMWF SEAS5</li>
+      <li><a href="/fews/index.html">Banjir (FEWS)</a> — Flood Early Warning System — peringatan dini banjir</li>
+      <li><a href="/streamflow/index.html">Prakiraan Debit</a> — Prakiraan debit dan ketersediaan air</li>
+      <li><a href="/drought/index.html">Kekeringan</a> — Pemantauan kekeringan: hujan dan kelembapan tanah</li>
       <li><a href="/historis/index.html">Historis Debit dan Banjir</a> — Debit dan hujan harian per ruas sungai sejak 2015, dan hari banjir besar menurut model</li>
       <li><a href="/status/index.html">Status data</a> — kapan data tiap halaman terakhir diperbarui</li>
       <li><a href="/tentang/index.html">Tentang portal</a> — untuk siapa portal ini dan dari mana datanya</li>
@@ -1326,11 +1350,11 @@ gtag('config', 'G-Z0TXGDFW5L');
         <h4>Portal</h4>
         <ul>
           <li><a href="/daerah/index.html">Kondisi Daerah Saya</a></li>
-          <li><a href="/rainfall/index.html">Rainfall Monitoring</a></li>
-          <li><a href="/climate/index.html">Climate Outlook</a></li>
-          <li><a href="/fews/index.html">FEWS</a></li>
-          <li><a href="/streamflow/index.html">Streamflow Forecast</a></li>
-          <li><a href="/drought/index.html">Drought Risk</a></li>
+          <li><a href="/rainfall/index.html">Pemantauan Hujan</a></li>
+          <li><a href="/climate/index.html">Prakiraan Iklim</a></li>
+          <li><a href="/fews/index.html">Banjir (FEWS)</a></li>
+          <li><a href="/streamflow/index.html">Prakiraan Debit</a></li>
+          <li><a href="/drought/index.html">Kekeringan</a></li>
           <li><a href="/historis/index.html">Historis Debit dan Banjir</a></li>
           <li><a href="/tentang/index.html">Tentang portal</a></li>
         </ul>
@@ -1367,7 +1391,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 17:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 20:10 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1414,4 +1438,4 @@ gtag('config', 'G-Z0TXGDFW5L');
 </script>
 </body>
 </html>
-<!-- heslab-content: b98c022a9116f9e7 -->
+<!-- heslab-content: 0f5a2cef6373df79 -->
