@@ -1095,6 +1095,19 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
 .dk-tabel td:last-child { text-align: right; white-space: nowrap; }
 .dk-tabel small { display: block; color: var(--muted); }
+.dk-tabel th { text-align: right; font-weight: 600; padding: var(--sp-1) 0; }
+.dk-tabel th:first-child { text-align: left; }
+/* Grafik hujan 7 hari (assets_src/js/rain_days.js) */
+.rd svg { display: block; width: 100%; height: auto; }
+.rd svg text { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+.rd-grid { stroke: var(--line-soft); stroke-width: 1; }
+.rd-kosong { fill: var(--paper); stroke: var(--line); stroke-dasharray: 3 3; }
+.rd-hari { fill: transparent; cursor: pointer; outline: none; }
+.rd-hari:hover { fill: rgba(0, 89, 144, 0.07); }
+.rd-hari:focus-visible { stroke: var(--river-600); stroke-width: 1.5; }
+.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--step--1); }
+.rd-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
 .dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
@@ -1132,6 +1145,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
   font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
 }
+.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--step--1); line-height: 1.45; color: var(--ink-900); }
+.fews-hujan[hidden] { display: none; }
 .fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
 .fews-resmi li { margin: 0; }
 .fews-resmi small { display: block; color: var(--muted); }
@@ -1333,6 +1348,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
       <span class="readout__v" data-k="reaches">3372</span></div>
   </div>
   <div class="fews-bawah">
+    <p class="fews-hujan" id="fews-rain" hidden></p>
     <p class="fews-catatan">Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
     <ul class="fews-resmi">
   <li><a href="https://siagacitarum.com/" target="_blank" rel="noopener">Muka air resmi Citarum Hulu (SIAGA CITARUM)&nbsp;↗</a> <small>Di luar Citarum Hulu: ikuti BPBD setempat.</small></li>
@@ -1448,7 +1464,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 21:38 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 22:08 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2053,6 +2069,35 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
   global.HES = H;
 })(window);
 
+/* Keterangan hujan sementara di bawah status FEWS (pemilik 2026-12-23, pilihan c untuk status awas dari hujan NOW).
+
+   Status tidak ditahan dan tidak diubah; pembaca diberi tahu bahwa jam-jam terakhirnya memakai GSMaP NOW, yang diganti
+   NRT beberapa jam kemudian. Tampil pada semua tingkat: status di bawah ambang pun dapat naik sesudah NRT masuk.
+   Label T0 dan last_ga_wib = AKHIR jam WIB: NRT sampai label 16, T0 label 20 -> hujan NOW pukul 16.00-20.00. */
+(function (global) {
+  "use strict";
+  function hours(s) {                    // "2026-12-23T20" -> jam sejak 1970; NaN bila bukan label jam
+    return /^\d{4}-\d\d-\d\dT\d\d/.test(String(s)) ? Date.parse(String(s).slice(0, 13) + ":00:00Z") / 36e5 : NaN;
+  }
+  /* basins: baris index.json atau [status.json] yang TIDAK terlambat. "" bila tidak ada jam NOW atau datanya tidak ada. */
+  global.fewsRainNote = function (basins) {
+    var from = null, to = null;
+    (basins || []).forEach(function (b) {
+      if (!(hours(b.t0_wib) > hours(b.last_ga_wib))) return;
+      if (from === null || hours(b.last_ga_wib) < hours(from)) from = b.last_ga_wib;
+      if (to === null || hours(b.t0_wib) > hours(to)) to = b.t0_wib;
+    });
+    if (from === null) return "";
+    return "Berdasarkan hujan sementara (GSMaP NOW) pukul " + String(from).slice(11, 13) + ".00–" + String(to).slice(11, 13) +
+      ".00 WIB. Status dapat berubah setelah data berikutnya masuk.";
+  };
+  global.setFewsRain = function (el, basins) {
+    if (!el) return;
+    el.textContent = global.fewsRainNote(basins);
+    el.hidden = !el.textContent;
+  };
+})(window);
+
 /* FEWS: halaman satu wilayah sungai /fews/<slug>/ (pemilik 2026-10-29).
 
    Data: payload (alamat status.json WS ini, warna tingkat, batas umur) di halaman; status.json dari R2
@@ -2104,6 +2149,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     set("highest", P.unavailable);
     HES.fewsLevel(document.querySelector('#fews-readout [data-k="highest"]'), P, -1);
     set("counts", "–");
+    setFewsRain(document.getElementById("fews-rain"), []);
     summary(P.unavailable + ": " + why + " Ini tidak berarti aman.");
     tbody.innerHTML = '<tr><td colspan="5">' + esc(P.unavailable) + ".</td></tr>";
   }
@@ -2120,6 +2166,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     var top = P.levels.indexOf(st.highest);
     if (stale || top < 0) { unavailable("hasil model terlambat diperbarui."); return; }
     set("highest", top === 0 ? P.normal_status : st.highest);
+    setFewsRain(document.getElementById("fews-rain"), [st]);
     HES.fewsLevel(document.querySelector('#fews-readout [data-k="highest"]'), P, top);
     summary("Siklus dengan awal prediksi " + label(st.t0_wib) + " WIB: " + (top === 0
       ? "model tidak menunjukkan ruas " + P.label + " di atas ambang waspada. Ini tidak berarti aman."
@@ -2150,4 +2197,4 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
 </script>
 </body>
 </html>
-<!-- heslab-content: 92e302e92d1ecf15 -->
+<!-- heslab-content: 150974ce51c10b3b -->

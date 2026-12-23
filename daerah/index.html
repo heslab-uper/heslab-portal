@@ -1095,6 +1095,19 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
 .dk-tabel td:last-child { text-align: right; white-space: nowrap; }
 .dk-tabel small { display: block; color: var(--muted); }
+.dk-tabel th { text-align: right; font-weight: 600; padding: var(--sp-1) 0; }
+.dk-tabel th:first-child { text-align: left; }
+/* Grafik hujan 7 hari (assets_src/js/rain_days.js) */
+.rd svg { display: block; width: 100%; height: auto; }
+.rd svg text { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+.rd-grid { stroke: var(--line-soft); stroke-width: 1; }
+.rd-kosong { fill: var(--paper); stroke: var(--line); stroke-dasharray: 3 3; }
+.rd-hari { fill: transparent; cursor: pointer; outline: none; }
+.rd-hari:hover { fill: rgba(0, 89, 144, 0.07); }
+.rd-hari:focus-visible { stroke: var(--river-600); stroke-width: 1.5; }
+.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--step--1); }
+.rd-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
 .dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
@@ -1132,6 +1145,8 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
   font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
 }
+.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--step--1); line-height: 1.45; color: var(--ink-900); }
+.fews-hujan[hidden] { display: none; }
 .fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
 .fews-resmi li { margin: 0; }
 .fews-resmi small { display: block; color: var(--muted); }
@@ -1403,7 +1418,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 20:10 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 22:10 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2023,6 +2038,137 @@ gtag('config', 'G-Z0TXGDFW5L');
     return hit.map(function (r, i) { return [rank(r), i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
       .map(function (x) { return x[2]; });
   };
+
+  /* Jarak ketik (sisip, hapus, ganti, tukar dua huruf bersebelahan = 1). */
+  function dist(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  /* Salah ketik yang ditoleransi: 1 huruf untuk kata 4-7 huruf, 2 untuk 8-11, dst.; kata lebih pendek harus persis. */
+  function limit(w) { return Math.floor(w.length / 4); }
+  /* Nama terdekat bila cariDaerah tidak menemukan apa pun (pemilik 2026-12-23): tiap kata harus mirip satu kata di nama
+     atau provinsi, atau seluruh tulisan mirip nama tanpa spasi. Hanya saran: pengunjung yang memilih. [] = tidak ada. */
+  HES.saranDaerah = function (regions, q, max) {
+    var n = bare(q), words = n.split(" ").filter(Boolean), glued = n.replace(/ /g, ""), type = /^(kabupaten|kota) /.exec(norm(q));
+    if (glued.length < 4) return [];
+    var out = [];
+    regions.forEach(function (r, i) {
+      var name = bare(r[1]), own = name.split(" "), prov = norm(r[2]).split(" "), sum = 0, k, w, best;
+      for (k = 0; k < words.length && sum < 99; k++) {
+        w = words[k]; best = 99;
+        own.forEach(function (x) { best = Math.min(best, dist(w, x)); });
+        prov.forEach(function (x) { best = Math.min(best, dist(w, x) + 0.5); });          // nama daerah lebih dulu
+        sum = best <= limit(w) + 0.5 ? sum + best : 99;
+      }
+      var whole = dist(glued, name.replace(/ /g, ""));
+      if (whole <= limit(glued)) sum = Math.min(sum, whole);
+      if (sum < 99) out.push([sum + (type && norm(r[1]).indexOf(type[0]) !== 0 ? 0.25 : 0), Math.abs(name.length - n.length), i, r]);
+    });
+    out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    return out.filter(function (x) { return x[0] < out[0][0] + 1; }).slice(0, max || 5).map(function (x) { return x[3]; });
+  };
+  HES.SARAN = "Tidak ada nama yang persis cocok. Mungkin maksud Anda:";
+})();
+
+/* Keterangan hujan sementara di bawah status FEWS (pemilik 2026-12-23, pilihan c untuk status awas dari hujan NOW).
+
+   Status tidak ditahan dan tidak diubah; pembaca diberi tahu bahwa jam-jam terakhirnya memakai GSMaP NOW, yang diganti
+   NRT beberapa jam kemudian. Tampil pada semua tingkat: status di bawah ambang pun dapat naik sesudah NRT masuk.
+   Label T0 dan last_ga_wib = AKHIR jam WIB: NRT sampai label 16, T0 label 20 -> hujan NOW pukul 16.00-20.00. */
+(function (global) {
+  "use strict";
+  function hours(s) {                    // "2026-12-23T20" -> jam sejak 1970; NaN bila bukan label jam
+    return /^\d{4}-\d\d-\d\dT\d\d/.test(String(s)) ? Date.parse(String(s).slice(0, 13) + ":00:00Z") / 36e5 : NaN;
+  }
+  /* basins: baris index.json atau [status.json] yang TIDAK terlambat. "" bila tidak ada jam NOW atau datanya tidak ada. */
+  global.fewsRainNote = function (basins) {
+    var from = null, to = null;
+    (basins || []).forEach(function (b) {
+      if (!(hours(b.t0_wib) > hours(b.last_ga_wib))) return;
+      if (from === null || hours(b.last_ga_wib) < hours(from)) from = b.last_ga_wib;
+      if (to === null || hours(b.t0_wib) > hours(to)) to = b.t0_wib;
+    });
+    if (from === null) return "";
+    return "Berdasarkan hujan sementara (GSMaP NOW) pukul " + String(from).slice(11, 13) + ".00–" + String(to).slice(11, 13) +
+      ".00 WIB. Status dapat berubah setelah data berikutnya masuk.";
+  };
+  global.setFewsRain = function (el, basins) {
+    if (!el) return;
+    el.textContent = global.fewsRainNote(basins);
+    el.hidden = !el.textContent;
+  };
+})(window);
+
+/* Grafik hujan harian 7 hari di Kondisi Daerah Saya (pemilik 2026-12-23), SVG tanpa Plotly.
+   HES.rainDays(meta, rows): meta = {dates: ["2026-12-23", ...], labels: [produk, ...]}, rows = [[mm per hari] per produk].
+   null = "tidak ada data" (kolom diarsir atau tanda –), tidak pernah batang setinggi 0. Angka lengkap ada di tabel;
+   ketuk, arahkan, atau fokuskan satu hari untuk membaca angkanya di bawah grafik (HES.rainDaysBind). */
+(function () {
+  "use strict";
+  var COLORS = ["#0077C0", "#C8601A"], NONE = "tidak ada data";       // lolos uji buta warna dan kontras, 2026-12-23
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  var W = 320, H = 150, L = 30, T = 14, B = 20;
+  function day(d) { return +d.slice(8, 10) + " " + MONTHS[+d.slice(5, 7) - 1]; }
+  function empty(v) { return v === null || v === undefined; }
+  function mm(v) { return empty(v) ? NONE : HES.num(v) + " mm"; }
+  /* Batas atas sumbu yang bulat: 1, 2, atau 5 kali kelipatan 10, sedikitnya 10 mm. */
+  function ceil(v) {
+    var p = Math.pow(10, Math.floor(Math.log(Math.max(v, 10)) / Math.LN10)), k = [1, 2, 5, 10], i;
+    for (i = 0; i < 4; i++) if (k[i] * p >= v) return Math.max(10, k[i] * p);
+  }
+  function sentence(meta, rows, i) {
+    return day(meta.dates[i]) + ": " + meta.labels.map(function (l, j) { return l + " " + mm(rows[j][i]); }).join("; ") + ".";
+  }
+  HES.rainDays = function (meta, rows) {
+    if (!meta || !rows) return "";
+    var esc = HES.esc, n = meta.dates.length, all = [].concat.apply([], rows).filter(function (v) { return !empty(v); });
+    var top = ceil(Math.max.apply(null, all.concat([0]))), slot = (W - L) / n, bw = Math.min(14, (slot - 10) / rows.length);
+    var y = function (v) { return T + (H - T - B) * (1 - v / top); }, base = y(0), s = "";
+    [0, top / 2, top].forEach(function (v) {
+      s += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" class="rd-grid"/><text x="' + (L - 5) + '" y="' + (y(v) + 3) +
+        '" text-anchor="end">' + v + "</text>";
+    });
+    meta.dates.forEach(function (d, i) {
+      var x = L + slot * i, mid = x + slot / 2, x0 = mid - (rows.length * bw + (rows.length - 1) * 2) / 2;
+      if (rows.every(function (r) { return empty(r[i]); })) {
+        s += '<rect x="' + (x + 3) + '" y="' + T + '" width="' + (slot - 6) + '" height="' + (base - T) + '" class="rd-kosong"/>' +
+          '<text transform="translate(' + (mid + 3) + " " + ((T + base) / 2) + ') rotate(-90)" text-anchor="middle">' + NONE + "</text>";
+      } else {
+        rows.forEach(function (r, j) {
+          var v = r[i], bx = x0 + j * (bw + 2), h = empty(v) ? 0 : base - y(v), q = Math.min(3, h);
+          if (empty(v)) s += '<text x="' + (bx + bw / 2) + '" y="' + (base - 3) + '" text-anchor="middle">–</text>';
+          else if (v > 0) s += '<path fill="' + COLORS[j] + '" d="M' + bx + " " + base + "v" + -(h - q) + "q0 " + -q + " " + q + " " + -q + "h" + (bw - 2 * q) +
+            "q" + q + " 0 " + q + " " + q + "v" + (h - q) + 'z"/>';
+        });
+      }
+      s += '<text x="' + mid + '" y="' + (H - 5) + '" text-anchor="middle">' + (i === 0 || d.slice(8) === "01" ? day(d) : +d.slice(8, 10)) + "</text>" +
+        '<rect class="rd-hari" x="' + x + '" y="0" width="' + slot + '" height="' + H + '" tabindex="0" role="button" data-i="' + i + '" aria-label="' +
+        esc(sentence(meta, rows, i)) + '"/>';
+    });
+    return '<div class="rd"><ul class="rd-legenda">' + meta.labels.map(function (l, j) {
+      return '<li><i style="background:' + COLORS[j] + '"></i>' + esc(l) + "</li>"; }).join("") + "</ul>" +
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Hujan harian ' + n + ' hari terakhir dalam milimeter">' + s + "</svg>" +
+      '<p class="rd-baca" aria-live="polite">' + esc(sentence(meta, rows, n - 1)) + "</p>" +
+      '<details><summary>Angka harian (mm)</summary><table class="dk-tabel"><thead><tr><th>Laporan</th>' +
+      meta.labels.map(function (l) { return "<th>" + esc(l.replace("GSMaP ", "")) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      meta.dates.map(function (d, i) { return "<tr><td>" + day(d) + "</td>" + rows.map(function (r) {
+        return "<td>" + (empty(r[i]) ? NONE : HES.num(r[i])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></details></div>";
+  };
+  /* Satu pendengar untuk wadah kartu: kartu digambar ulang saat data FEWS datang. */
+  HES.rainDaysBind = function (root) {
+    function read(e) {
+      var r = e.target.closest && e.target.closest(".rd-hari"); if (!r) return;
+      r.closest(".rd").querySelector(".rd-baca").textContent = r.getAttribute("aria-label");
+    }
+    ["mouseover", "click", "focusin"].forEach(function (t) { root.addEventListener(t, read); });
+  };
 })();
 
 /* Kondisi Daerah Saya (/daerah/?kab=kab_xxx, pemilik 2026-12-23). Builder: heslab/builders/daerah.py.
@@ -2063,13 +2209,25 @@ gtag('config', 'G-Z0TXGDFW5L');
     // "Kemarin" hanya bila laporan berakhir pukul 07.00 hari ini (WIB); selain itu tanggalnya yang bicara.
     var wib = function (t) { return new Date(t + 7 * 36e5).toISOString().slice(0, 10); };
     var fresh = wib(Date.now()) === wib(new Date(m.end).getTime());
-    var rows = D.rain.map(function (x, j) {
-      return "<tr><td>" + esc(x.label) + (x.end && x.end !== m.end ? "<small>" + esc(x.period) + "</small>" : "") +
-        "</td><td>" + (x.end ? mm(k.rain[j]) : NONE) + "</td></tr>";
+    var period = function (x) { return x.end && x.end !== m.end ? "<small>" + esc(x.period) + "</small>" : ""; };
+    // Angka utama dari kedua produk config.MAIN_RAIN_PRODUCTS (pemilik 2026-12-23); produk lain kecil di bawahnya.
+    var main = D.rain.map(function (x, j) {
+      return !x.main ? "" : '<p class="dk-big">' + (x.end ? mm(k.rain[j]) : NONE) + " <small>" + esc(x.label) + "</small></p>" +
+        (period(x) ? '<p class="dk-waktu">' + esc(x.period) + "</p>" : "");
     }).join("");
-    return card("hujan", fresh ? "Hujan kemarin" : "Hujan harian terakhir", mm(k.rain[best]),
-      p("Rata-rata wilayah menurut " + esc(m.label) + ". Produk satelit bisa berbeda jauh:") +
-      '<table class="dk-tabel"><tbody>' + rows + "</tbody></table>", esc(m.period), old);
+    var rows = D.rain.map(function (x, j) {
+      return x.main ? "" : "<tr><td>" + esc(x.label) + period(x) + "</td><td>" + (x.end ? mm(k.rain[j]) : NONE) + "</td></tr>";
+    }).join("");
+    return card("hujan", fresh ? "Hujan kemarin" : "Hujan harian terakhir", "",
+      main + p("Rata-rata wilayah menurut satelit. Tiap produk bisa berbeda jauh.") +
+      (rows ? '<table class="dk-tabel"><tbody>' + rows + "</tbody></table>" : ""), esc(m.period), old);
+  }
+
+  function rainWeek(D, k) {
+    var m = D.rain_days;
+    if (!m) return "";
+    return card("hujan7", "Hujan " + m.dates.length + " hari terakhir", k.rain_days ? "" : NONE, HES.rainDays(m, k.rain_days),
+      "Tanggal laporan: 24 jam sampai pukul 07.00 WIB hari itu", false);
   }
 
   function dasarian(D, k) {
@@ -2093,7 +2251,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     }).join("");
     return card("prakiraan", t, mm(v.total[0]),
       p("Jumlah rata-rata wilayah " + esc(m.span) + ". Sebagian besar prakiraan antara " + mm(v.total[1]) + " dan " +
-        mm(v.total[2]) + " (P10–P90 dari " + m.members + " anggota).") +
+        mm(v.total[2]) + " (P10–P90 dari " + m.members + " <em lang=\"en\">member</em>).") +
       "<details><summary>Rincian per " + m.period_hours + " jam (mm)</summary><ul class=\"dk-steps\">" + rows +
       "</ul><p class=\"fc-small\">Batang gelap = rerata, batang muda = sampai P90.</p></details>",
       "Prakiraan dibuat dari data " + esc(m.run), isOld(m));
@@ -2135,8 +2293,9 @@ gtag('config', 'G-Z0TXGDFW5L');
       var t0 = b ? String(b.t0_wib).slice(0, 13) : "", ok = b && ageH(t0 + ":00:00+07:00") <= P.fews_max_age_h;
       var time = ok ? "Awal prediksi " + t0.slice(8, 10) + "/" + t0.slice(5, 7) + "/" + t0.slice(0, 4) + " " + t0.slice(11, 13) + ".00 WIB"
         : (b ? "Hasil model terlambat diperbarui." : "Data tidak dapat dimuat.") + " Ini tidak berarti aman.";
+      var rain = ok ? fewsRainNote([b]) : "";
       return '<div class="dk-ws">' + "<p><strong>" + esc(b ? b.label : P.fews_names[c[0]] || c[0]) + "</strong> · mencakup " + c[1] + "% luas daerah</p>" +
-        fewsStatus(ok ? b.highest : "", time) + official(c[0]) + "</div>";
+        fewsStatus(ok ? b.highest : "", time) + (rain ? '<p class="fews-hujan">' + esc(rain) + "</p>" : "") + official(c[0]) + "</div>";
     }).join("");
     return card("fews", t, "", body + p("Status = tingkat tertinggi di seluruh wilayah sungai, belum tentu di daerah ini.") + link, "", false);
   }
@@ -2169,7 +2328,7 @@ gtag('config', 'G-Z0TXGDFW5L');
       var k = D.kab[id];
       if (!k) throw new Error("wilayah tidak ada di berkas");
       var draw = function (idx, failed) {
-        $("dk-kartu").innerHTML = rain(D, k) + forecast(D, k) + fewsCard(k, idx, failed) + dasarian(D, k) + smc(D, k);
+        $("dk-kartu").innerHTML = rain(D, k) + rainWeek(D, k) + forecast(D, k) + fewsCard(k, idx, failed) + dasarian(D, k) + smc(D, k);
       };
       draw(null, !P.fews_index);
       if (k.fews && k.fews.length && P.fews_index) {
@@ -2184,21 +2343,28 @@ gtag('config', 'G-Z0TXGDFW5L');
   function choose(id) { history.pushState(null, "", "?kab=" + encodeURIComponent(id)); show(id); $("dk-nama").focus({ preventScroll: true }); }
   function fromUrl() { show(new URLSearchParams(location.search).get("kab")); }
 
-  $("dk-cari").addEventListener("input", function () { info(""); options(this.value.trim().length < 2 ? [] : HES.cariDaerah(P.regions, this.value).slice(0, 8)); });
+  $("dk-cari").addEventListener("input", function () {
+    info("");
+    var hit = this.value.trim().length < 2 ? [] : HES.cariDaerah(P.regions, this.value);
+    if (!hit.length) { hit = HES.saranDaerah(P.regions, this.value); if (hit.length) info(HES.SARAN); }
+    options(hit.slice(0, 8));
+  });
   $("dk-hasil").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) choose(b.getAttribute("data-id")); });
   $("dk-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var q = $("dk-cari").value, hit = HES.cariDaerah(P.regions, q), full = hit.filter(function (r) { return HES.normDaerah(r[1]) === HES.normDaerah(q); });
     if (full.length === 1) return choose(full[0][0]);
     if (hit.length === 1) return choose(hit[0][0]);
-    options(hit.slice(0, 8));
-    info(hit.length ? "Ada " + hit.length + " wilayah yang cocok" + (hit.length > 8 ? ", 8 pertama ditampilkan" : "") + ". Pilih salah satu."
+    var near = hit.length ? [] : HES.saranDaerah(P.regions, q);
+    options((hit.length ? hit : near).slice(0, 8));
+    info(near.length ? HES.SARAN : hit.length ? "Ada " + hit.length + " wilayah yang cocok" + (hit.length > 8 ? ", 8 pertama ditampilkan" : "") + ". Pilih salah satu."
       : q.trim() ? "Tidak ada kabupaten atau kota yang cocok." : "Ketik nama kabupaten atau kota.");
   });
+  HES.rainDaysBind($("dk-kartu"));
   window.addEventListener("popstate", fromUrl);
   fromUrl();
 })();
 </script>
 </body>
 </html>
-<!-- heslab-content: 3f7395431a8a2e78 -->
+<!-- heslab-content: 2c0a63a701bc0a1a -->
