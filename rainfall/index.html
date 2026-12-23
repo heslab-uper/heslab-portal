@@ -1084,6 +1084,42 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   body { background: #fff; }
 }
 
+/* Kondisi Daerah Saya (/daerah/, pemilik 2026-12-23) */
+.dk-baris { display: flex; gap: var(--sp-2); }
+.dk-baris input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 1rem; }
+.dk-baris .btn { min-height: 44px; }
+.dk-hasil { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
+.dk-hasil[hidden] { display: none; }
+.dk-hasil .btn { display: flex; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: 44px; align-items: center; text-align: left; margin-top: -1px; }
+.dk-hasil small { color: var(--muted); text-align: right; }
+.dk-nama { margin: var(--sp-5) 0 0; }
+.dk-nama:focus { outline: none; }
+.dk-kartu { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.dk-k { margin: 0; }
+.dk-k h3 { margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.dk-k p { margin: 0 0 var(--sp-2); }
+.dk-big { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1.15; }
+.dk-big small { font-size: var(--step-0); font-weight: 500; color: var(--ink-500); }
+.dk-big::first-letter { text-transform: uppercase; }
+.dk-k .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0; }
+.dk-k .dk-lama { font-size: var(--step--1); font-weight: 600; color: var(--alert); margin: var(--sp-1) 0 0; }
+.dk-k.is-old { border-left: 3px solid var(--alert); }
+.dk-k.is-old .dk-big { color: var(--muted); }
+.dk-tabel { width: 100%; border-collapse: collapse; margin: 0 0 var(--sp-3); font-size: var(--step--1); }
+.dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
+.dk-tabel td:last-child { text-align: right; white-space: nowrap; }
+.dk-tabel small { display: block; color: var(--muted); }
+.dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
+.dk-ws { margin-bottom: var(--sp-3); }
+.dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
+.dk-steps li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; gap: var(--sp-2); align-items: center; padding: 2px 0; }
+.dk-steps li > span:last-child { text-align: right; }
+.dk-steps .is-past { color: var(--muted); }
+.dk-bar { position: relative; height: 10px; }
+.dk-bar i, .dk-bar b { position: absolute; left: 0; top: 0; height: 100%; }
+.dk-bar i { background: #9CC8E8; }
+.dk-bar b { background: var(--river-700); }
+
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
@@ -1450,7 +1486,7 @@ aria-current="true">Rainfall Monitoring</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 08:38 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 09:09 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2381,4 +2417,4 @@ aria-current="true">Rainfall Monitoring</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: 3f59313c56440ea7 -->
+<!-- heslab-content: 45be25f220b3e3a1 -->

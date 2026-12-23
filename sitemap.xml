@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/rainfall/prakiraan/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/rainfall/harian/now/</loc>
@@ -70,15 +70,15 @@
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/fews/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/streamflow/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/drought/</loc>
@@ -91,6 +91,10 @@
   <url>
     <loc>https://portal.heslab-uper.com/tentang/</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://portal.heslab-uper.com/daerah/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/climate/202610/</loc>
@@ -106,38 +110,38 @@
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/fews/ciliwung-cisadane/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/fews/citanduy/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/fews/citarum/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/streamflow/ciliwung-cisadane/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/streamflow/citanduy/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/streamflow/citarum/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/ciliwung-cisadane/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/citanduy/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://portal.heslab-uper.com/historis/citarum/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
