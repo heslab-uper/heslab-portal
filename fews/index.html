@@ -498,7 +498,7 @@ a:hover { color: var(--current); }
 .kondisi { margin: 0 0 var(--sp-5); }
 .kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
 .kondisi__grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-a.kondisi__item {
+.kondisi__item {
   display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
   border-radius: var(--radius); padding: var(--sp-3) var(--sp-4);
@@ -523,7 +523,7 @@ a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
 }
 @media (max-width: 560px) {               /* ponsel: isi sama, jarak lebih rapat */
   .kondisi__grid { gap: var(--sp-2); }
-  a.kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
+  .kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
   .kondisi__value { font-size: var(--step-1); }
 }
 
@@ -1132,6 +1132,42 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
 
+/* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
+   hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
+.kondisi__item--fews { border-left-color: #64798c; }
+.kondisi__item--fews .kondisi__value, .dk-status {
+  margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
+}
+.kondisi__item--fews .kondisi__value.is-tinggi {
+  font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; text-transform: capitalize;
+}
+.fews-catatan {
+  margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
+  font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
+}
+.fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
+.fews-resmi li { margin: 0; }
+.fews-resmi small { display: block; color: var(--muted); }
+.fews-bawah { margin: 0 0 var(--sp-5); }
+.kondisi__buka { font-size: var(--step--1); font-weight: 600; }
+.readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
+.readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
+
+/* "Kondisi daerah saya" paling atas di beranda (pemilik 2026-12-23) */
+.daerah-utama {
+  display: block; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); color: var(--ink-900); text-decoration: none;
+  background: var(--surface, #fff); border: 2px solid var(--current); border-radius: var(--radius);
+}
+.daerah-utama strong { display: block; font-size: var(--step-1); }
+.daerah-utama span { color: var(--ink-700); }
+.daerah-utama:hover { background: var(--current-soft); }
+.daerah-utama:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* Tujuh butir menu tetap satu baris di layar sedang */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .mainnav { column-gap: var(--sp-3); }
+  .mainnav a { font-size: 0.8125rem; }
+}
+
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
@@ -1163,6 +1199,7 @@ gtag('config', 'G-Z0TXGDFW5L');
               aria-label="Buka menu" hidden>☰</button>
     </div>
     <nav class="mainnav" id="menu-utama" aria-label="Navigasi utama">
+      <div class="mainnav__item"><a href="../daerah/index.html">Kondisi Daerah Saya</a></div>
       <div class="mainnav__item mainnav__item--sub">
         <a href="../rainfall/index.html"
            data-status="live"
@@ -1269,6 +1306,15 @@ aria-current="true">FEWS</a>
     <div class="readout__cell"><span class="readout__k">Ruas waspada · siaga · awas</span>
       <span class="readout__v" data-k="counts">memuat…</span></div>
   </div>
+  <div class="fews-bawah">
+    <p class="fews-catatan">Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
+    <ul class="fews-resmi">
+  <li><a href="https://bpbd.jakarta.go.id/waterlevel" target="_blank" rel="noopener">Muka air resmi Ciliwung dan Jakarta (BPBD DKI Jakarta)&nbsp;↗</a> <small>Kali Bekasi dan Cisadane: ikuti BPBD setempat.</small></li>
+  <li><a href="https://sda.pu.go.id/balai/bbwscitanduy/monitor-tma" target="_blank" rel="noopener">Muka air resmi Citanduy (BBWS Citanduy)&nbsp;↗</a></li>
+  <li><a href="https://siagacitarum.com/" target="_blank" rel="noopener">Muka air resmi Citarum Hulu (SIAGA CITARUM)&nbsp;↗</a> <small>Di luar Citarum Hulu: ikuti BPBD setempat.</small></li>
+</ul>
+
+  </div>
 
   <div class="note">
     <p class="note__gangguan" id="source-notice" role="status" hidden><strong>Gangguan sumber data.</strong> Data terbaru belum tersedia karena sumber aslinya, GSMaP dari JAXA, tidak dapat diakses sejak 20 November 2026 pagi. JAXA belum dapat memastikan kapan layanannya pulih. Halaman ini akan diperbarui otomatis setelah data kembali tersedia.</p>
@@ -1296,7 +1342,7 @@ aria-current="true">FEWS</a>
     <div class="cari-info" id="fews-cari-info" aria-live="polite" hidden></div>
     <div class="plot plot--tall" id="fews-map" role="img" aria-label="Peta wilayah sungai berwarna tingkat peringatan"></div>
     <ul class="legend" id="fews-legend">
-<li><i style="background:#2f5fb3"></i>normal</li><li><i style="background:#d4a017"></i>waspada</li><li><i style="background:#e8740c"></i>siaga</li><li><i style="background:#c0392b"></i>awas</li>      <li><i style="background:#9aa5b1"></i>data lama (&gt; 3 jam)</li>
+<li><i style="background:#64798c"></i>di bawah ambang waspada</li><li><i style="background:#d4a017"></i>waspada</li><li><i style="background:#e8740c"></i>siaga</li><li><i style="background:#c0392b"></i>awas</li>      <li><i style="background:#d3d8dd"></i>status tidak tersedia (data &gt; 3 jam)</li>
     </ul>
     <p style="font-size:.8125rem;color:var(--muted);margin-top:1rem;margin-bottom:0">
       Model dijalankan tiap jam dengan hujan satelit GSMaP yang sudah turun (NRT GA lalu NOW), kemudian 72 jam tanpa
@@ -1317,15 +1363,15 @@ aria-current="true">FEWS</a>
         <tbody>
           <tr class="ws-island"><th colspan="8" scope="colgroup">Jawa</th></tr>
           <tr><td><a href="ciliwung-cisadane/">WS Ciliwung-Cisadane</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>memuat…</td>
-            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#2f5fb3"></i>normal</td>
+            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#64798c"></i>di bawah ambang waspada</td>
 <td>0</td><td>0</td><td>0</td><td>1641</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Buka peta →</a></td></tr>
           <tr><td><a href="citanduy/">WS Citanduy</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citanduy/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>memuat…</td>
-            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#2f5fb3"></i>normal</td>
+            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#64798c"></i>di bawah ambang waspada</td>
 <td>0</td><td>0</td><td>0</td><td>1341</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citanduy/skema.html" target="_blank" rel="noopener">Buka peta →</a></td></tr>
           <tr><td><a href="citarum/">WS Citarum</a><small class="ws-peta"><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citarum/skema.html" target="_blank" rel="noopener">Peta sungai →</a></small></td><td>memuat…</td>
-            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#2f5fb3"></i>normal</td>
+            <td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#64798c"></i>di bawah ambang waspada</td>
 <td>0</td><td>0</td><td>0</td><td>3372</td>
             <td><a href="https://data.heslab-uper.com/portal/assets/fews/ws_citarum/skema.html" target="_blank" rel="noopener">Buka peta →</a></td></tr>
         </tbody>
@@ -1346,6 +1392,7 @@ aria-current="true">FEWS</a>
       <div>
         <h4>Portal</h4>
         <ul>
+          <li><a href="../daerah/index.html">Kondisi Daerah Saya</a></li>
           <li><a href="../rainfall/index.html">Rainfall Monitoring</a></li>
           <li><a href="../climate/index.html">Climate Outlook</a></li>
           <li><a href="../fews/index.html">FEWS</a></li>
@@ -1387,7 +1434,7 @@ aria-current="true">FEWS</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 12:07 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 23-12-2026 13:07 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -1432,7 +1479,7 @@ aria-current="true">FEWS</a>
   });
 })();
 </script>
-<script id="payload" type="application/json">{"index_url":"https://data.heslab-uper.com/portal/assets/fews/index.json","levels":["normal","waspada","siaga","awas"],"colors":{"normal":"#2f5fb3","waspada":"#d4a017","siaga":"#e8740c","awas":"#c0392b"},"islands":["Sumatera","Jawa","Bali–Nusa Tenggara","Kalimantan","Sulawesi","Maluku","Papua"],"max_age_hours":3,"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5}}</script>
+<script id="payload" type="application/json">{"index_url":"https://data.heslab-uper.com/portal/assets/fews/index.json","levels":["normal","waspada","siaga","awas"],"colors":{"normal":"#64798c","waspada":"#d4a017","siaga":"#e8740c","awas":"#c0392b"},"text_colors":{"waspada":"#8a6500","siaga":"#b4540a","awas":"#b32d20"},"stale_color":"#d3d8dd","normal_label":"di bawah ambang waspada","normal_status":"Di bawah ambang waspada menurut model","unavailable":"Status tidak tersedia","max_age_hours":3,"islands":["Sumatera","Jawa","Bali–Nusa Tenggara","Kalimantan","Sulawesi","Maluku","Papua"],"map":{"center":{"lat":-2.5,"lon":118.0},"zoom":3.5,"style":"white-bg","layers":[{"below":"traces","sourcetype":"raster","sourceattribution":"Esri, HERE, Garmin, © OpenStreetMap contributors","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"]},{"below":"traces","sourcetype":"raster","source":["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]}]},"bounds":{"west":93.5,"east":142.5,"south":-12.5,"north":7.5}}</script>
 <script id="plotly-js" async src="https://cdn.plot.ly/plotly-mapbox-2.32.0.min.js" integrity="sha384-yqUDinRVIbQhqQj36vaY1OGACtdmT+m9SE4GbqIxJqdm3MWGfWcwVRQ5wPl5gurL" crossorigin="anonymous" charset="utf-8"></script>
 <script>/* ==========================================================================
    Utilitas bersama HESLab Portal.
@@ -1981,6 +2028,15 @@ aria-current="true">FEWS</a>
     return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
   };
 
+  /* Tulisan tingkat FEWS di deretan angka (pemilik 2026-12-23): di bawah waspada atau tidak tersedia = huruf biasa;
+     waspada, siaga, awas = tebal dan berwarna. top = indeks P.levels, -1 = tidak tersedia. */
+  H.fewsLevel = function (el, P, top) {
+    if (!el) return;
+    el.classList.toggle("fews-tinggi", top > 0);
+    el.classList.toggle("fews-biasa", top <= 0);
+    el.style.color = top > 0 ? P.text_colors[P.levels[top]] : "";
+  };
+
   global.HES = H;
 })(window);
 
@@ -2325,7 +2381,7 @@ aria-current="true">FEWS</a>
   var P = JSON.parse(document.getElementById("payload").textContent);
   var plotEl = document.getElementById("fews-map");
   var tbody = document.querySelector("#fews-list tbody");
-  var STALE = "#9aa5b1";
+  var STALE = P.stale_color;
 
   function t0Date(s) {                   // "2026-10-28T20" = akhir jam WIB
     return new Date(String(s).slice(0, 13) + ":00:00+07:00");
@@ -2333,6 +2389,10 @@ aria-current="true">FEWS</a>
   function isStale(b) {
     var t = t0Date(b.t0_wib);
     return isNaN(t) || (Date.now() - t.getTime()) > P.max_age_hours * 3600 * 1000;
+  }
+  // Tulisan status (pemilik 2026-12-23): "normal" tidak pernah ditulis; data lama = status tidak tersedia.
+  function levelText(b) {
+    return isStale(b) ? P.unavailable.toLowerCase() : b.highest === "normal" ? P.normal_label : b.highest;
   }
   function label(s) {
     var t = t0Date(s);
@@ -2358,8 +2418,9 @@ aria-current="true">FEWS</a>
     var sum = function (k) { return fresh.reduce(function (s, b) { return s + (b.levels[k] || 0); }, 0); };
     set("basins", basins.length + " tersedia");
     set("t0", t0s.length ? label(t0s[t0s.length - 1]) + " WIB" : "–");
-    set("highest", top >= 0 ? P.levels[top] : (basins.length ? "data lama" : "–"));
-    set("counts", sum("waspada") + " · " + sum("siaga") + " · " + sum("awas"));
+    set("highest", top > 0 ? P.levels[top] : top === 0 ? P.normal_status : P.unavailable);
+    HES.fewsLevel(document.querySelector('#fews-readout [data-k="highest"]'), P, top);
+    set("counts", fresh.length ? sum("waspada") + " · " + sum("siaga") + " · " + sum("awas") : "–");
   }
 
   function renderTable(basins) {
@@ -2374,9 +2435,9 @@ aria-current="true">FEWS</a>
     });
     tbody.innerHTML = HES.islandRows(sorted, P.islands, 8, function (b) {
       var stale = isStale(b);
-      var lv = stale ? "data lama" : b.highest;
+      var lv = levelText(b);
       var col = stale ? STALE : P.colors[b.highest];
-      var counts = P.levels.slice(1).map(function (k) { return "<td>" + (b.levels[k] || 0) + "</td>"; }).join("");
+      var counts = P.levels.slice(1).map(function (k) { return "<td>" + (stale ? "–" : b.levels[k] || 0) + "</td>"; }).join("");
       var name = b.info_url ? '<a href="' + esc(b.info_url) + '">' + esc(b.label) + "</a>" : esc(b.label);
       return "<tr><td>" + name + HES.wsMapLink(b.page_url) + "</td><td>" + esc(label(b.t0_wib)) + "</td>" +
         '<td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:' +
@@ -2395,9 +2456,10 @@ aria-current="true">FEWS</a>
       var g = groups[col] || (groups[col] = { features: [], locations: [], text: [], urls: [] });
       g.features.push({ type: "Feature", id: b.basin, properties: {}, geometry: geo.geometry });
       g.locations.push(b.basin);
-      g.text.push(b.label + "<br>" + (stale ? "data lama, awal prediksi " : "awal prediksi ") + label(b.t0_wib) + " WIB<br>tingkat tertinggi: " +
-                  b.highest + "<br>waspada " + (b.levels.waspada || 0) + " · siaga " + (b.levels.siaga || 0) +
-                  " · awas " + (b.levels.awas || 0) + " ruas");
+      g.text.push(b.label + "<br>" + (stale ? P.unavailable.toLowerCase() :
+                  "awal prediksi " + label(b.t0_wib) + " WIB<br>tingkat tertinggi: " + levelText(b) +
+                  "<br>waspada " + (b.levels.waspada || 0) + " · siaga " + (b.levels.siaga || 0) +
+                  " · awas " + (b.levels.awas || 0) + " ruas"));
       g.urls.push(b.page_url);
     });
     var traces = Object.keys(groups).map(function (col) {
@@ -2478,6 +2540,12 @@ aria-current="true">FEWS</a>
       return HES.whenPlotly().then(function () { return renderMap(basins, shapes); });   // Plotly async
     });
   }).catch(function (err) {
+    ["basins", "t0", "counts"].forEach(function (k) {
+      var el = document.querySelector('#fews-readout [data-k="' + k + '"]');
+      if (el && el.textContent === "memuat…") el.textContent = "–";
+    });
+    var hi = document.querySelector('#fews-readout [data-k="highest"]');
+    if (hi && hi.textContent === "memuat…") { hi.textContent = P.unavailable; HES.fewsLevel(hi, P, -1); }
     tbody.innerHTML = '<tr><td colspan="8">Data FEWS belum tersedia.</td></tr>';
     HES.fail(plotEl, err.message, P.index_url);
   });
@@ -2485,4 +2553,4 @@ aria-current="true">FEWS</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: b59934538a963de4 -->
+<!-- heslab-content: 35f1fa31de86348c -->
