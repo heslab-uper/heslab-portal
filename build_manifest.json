@@ -23,7 +23,7 @@
       "note": "produk=semua"
     },
     "rainfall-animation": {
-      "last_build_wib": "2026-12-24T08:39:44+07:00",
+      "last_build_wib": "2026-12-24T09:10:51+07:00",
       "pages": [
         "rainfall"
       ],
@@ -54,7 +54,7 @@
       "note": "produk=semua"
     },
     "rainfall-forecast": {
-      "last_build_wib": "2026-12-24T08:37:04+07:00",
+      "last_build_wib": "2026-12-24T09:07:13+07:00",
       "pages": [
         "rainfall-forecast"
       ],
@@ -71,7 +71,7 @@
       "note": "produk=semua"
     },
     "fews": {
-      "last_build_wib": "2026-12-24T08:37:35+07:00",
+      "last_build_wib": "2026-12-24T09:07:59+07:00",
       "pages": [
         "fews",
         "fews-ws_ciliwung_cisadane",
@@ -81,7 +81,7 @@
       "note": "produk=semua"
     },
     "streamflow": {
-      "last_build_wib": "2026-12-24T08:38:06+07:00",
+      "last_build_wib": "2026-12-24T09:08:39+07:00",
       "pages": [
         "streamflow",
         "streamflow-ws_ciliwung_cisadane",
@@ -91,7 +91,7 @@
       "note": "produk=semua"
     },
     "historis": {
-      "last_build_wib": "2026-12-24T08:38:36+07:00",
+      "last_build_wib": "2026-12-24T09:09:19+07:00",
       "pages": [
         "historis",
         "historis-ws_ciliwung_cisadane",
@@ -115,14 +115,44 @@
       "note": "produk=semua"
     },
     "daerah": {
-      "last_build_wib": "2026-12-24T08:39:09+07:00",
+      "last_build_wib": "2026-12-24T09:10:08+07:00",
       "pages": [
-        "daerah"
+        "daerah",
+        "daerah-kab_189",
+        "daerah-kab_045",
+        "daerah-kab_173",
+        "daerah-kab_174",
+        "daerah-kab_175",
+        "daerah-kab_176",
+        "daerah-kab_177",
+        "daerah-kab_195",
+        "daerah-kab_063",
+        "daerah-kab_202",
+        "daerah-kab_258",
+        "daerah-kab_483",
+        "daerah-kab_259",
+        "daerah-kab_182",
+        "daerah-kab_019",
+        "daerah-kab_020",
+        "daerah-kab_199",
+        "daerah-kab_419",
+        "daerah-kab_140",
+        "daerah-kab_461",
+        "daerah-kab_183",
+        "daerah-kab_087",
+        "daerah-kab_089",
+        "daerah-kab_263",
+        "daerah-kab_190",
+        "daerah-kab_221",
+        "daerah-kab_240",
+        "daerah-kab_247",
+        "daerah-kab_245",
+        "daerah-kab_057"
       ],
       "note": "produk=semua"
     },
     "ws": {
-      "last_build_wib": "2026-12-24T08:39:09+07:00",
+      "last_build_wib": "2026-12-24T09:10:08+07:00",
       "pages": [
         "ws",
         "ws-ws_ciliwung_cisadane"

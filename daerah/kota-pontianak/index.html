@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hujan di Kota Pontianak — HESLab Portal</title>
+<meta name="description" content="Hujan terakhir, prakiraan 72 jam, dan pola hujan Kota Pontianak, Kalimantan Barat. Terbasah Mei, terkering Agustus — Hydro-Environmental System Lab.">
+<meta name="author" content="Hydro-Environmental System Lab">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://portal.heslab-uper.com/daerah/kota-pontianak/"><meta property="og:title" content="Hujan di Kota Pontianak — HESLab Portal">
+<meta property="og:description" content="Hujan terakhir, prakiraan 72 jam, dan pola hujan Kota Pontianak, Kalimantan Barat. Terbasah Mei, terkering Agustus">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portal.heslab-uper.com/daerah/kota-pontianak/"><meta property="og:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="HESLab Portal">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hujan di Kota Pontianak — HESLab Portal">
+<meta name="twitter:description" content="Hujan terakhir, prakiraan 72 jam, dan pola hujan Kota Pontianak, Kalimantan Barat. Terbasah Mei, terkering Agustus">
+<meta name="twitter:image" content="https://portal.heslab-uper.com/assets/img/og-cover.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HESLab Portal","item":"https://portal.heslab-uper.com/"},{"@type":"ListItem","position":2,"name":"Kondisi Daerah Saya","item":"https://portal.heslab-uper.com/daerah/"},{"@type":"ListItem","position":3,"name":"Hujan di Kota Pontianak","item":"https://portal.heslab-uper.com/daerah/kota-pontianak/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Hujan di Kota Pontianak","url":"https://portal.heslab-uper.com/daerah/kota-pontianak/","description":"Hujan terakhir, prakiraan 72 jam, dan pola hujan Kota Pontianak, Kalimantan Barat. Terbasah Mei, terkering Agustus","inLanguage":"id","about":{"@type":"Place","name":"Kota Pontianak"},"isPartOf":{"@type":"WebSite","name":"HESLab Portal","url":"https://portal.heslab-uper.com/"}}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   HESLab Portal — lembar gaya tunggal.
+   Berkas ini di-inline ke dalam setiap HTML oleh rendering.py, sehingga tiap
+   halaman berdiri sendiri (tidak ada permintaan CSS eksternal).
+
+   Bahasa visual: panel instrumen ukur. Angka memakai huruf monospasi, judul
+   memakai huruf kondensasi, dan pita intensitas hujan dipakai sebagai motif
+   pengikat antar halaman.
+   ========================================================================== */
+
+:root {
+  /* ---- Palet identitas (pemilik 2026-10-22, Fase C) ------------------
+     Lima warna inti: biru #0077C0, biru tua #005990, hitam #231F20,
+     abu-cokelat #73675A, abu terang #F2F2F2. Tanpa warna aksen dekoratif.
+     Dua tint turunan (#E6F1F8 dari biru, #DDD9D3/#ECEAE6 dari abu-cokelat)
+     hanya untuk latar label, catatan, dan garis. Nama variabel lama
+     dipertahankan agar aturan di bawah tidak perlu diubah satu-satu.
+
+     Kontras WCAG AA (teks biasa minimal 4,5:1), dihitung 2026-10-22:
+       --ink-900 #231F20 di atas putih   : 16,30:1
+       --muted   #73675A di atas putih   :  5,50:1   (dulu #6E848F 3,92:1, gagal)
+       --muted   di atas --paper #F2F2F2 :  4,91:1
+       --river-700 #0077C0 di atas putih :  4,77:1
+       --river-700 di atas --paper       :  4,26:1 -> untuk teks kecil di atas
+                                            latar abu pakai --river-800
+       putih di atas --river-900 #005990 :  7,42:1 */
+  --ink-900: #231F20;     /* teks utama, judul */
+  --ink-700: #231F20;
+  --ink-500: #73675A;     /* teks sekunder */
+  --muted:   #73675A;     /* teks samar, metadata */
+  --line:    #DDD9D3;     /* garis, batas kartu */
+  --line-soft: #ECEAE6;
+  --paper:   #F2F2F2;     /* latar halaman */
+  --surface: #ffffff;
+
+  --river-900: #005990;   /* kepala halaman */
+  --river-800: #005990;   /* hover, tautan di atas latar abu */
+  --river-700: #0077C0;   /* PRIMARY — biru resmi UPer */
+  --river-600: #005990;   /* hover elemen */
+  --river-500: #0077C0;   /* garis dan ikon */
+  --river-100: #E6F1F8;   /* tint biru: label "aktif", catatan */
+
+  --current:      var(--river-700);
+  --current-dark: var(--river-800);
+  --current-soft: var(--river-100);
+
+  /* Pengecualian fungsional, bukan aksen: KHUSUS peringatan (pita "Data
+     belum diperbarui", catatan metodologis). Skala warna data (kelas hujan,
+     zona ENSO, grafik) diatur di config.py dan JS, tidak di sini. */
+  --alert:        #B4531B;
+  --alert-soft:   #FBEEE4;
+
+  /* Huruf */
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Ukuran */
+  --step--1: 0.8125rem;
+  --step-0:  0.9375rem;
+  --step-1:  1.125rem;
+  --step-2:  1.4375rem;
+  --step-3:  1.875rem;
+  --step-4:  2.5rem;
+
+  /* Ruang */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  --radius: 3px;
+  --maxw: 1180px;
+}
+
+/* ---------------------------------------------------------------- reset -- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-700);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink-900);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--sp-3);
+  font-weight: 600;
+}
+
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+
+p { margin: 0 0 var(--sp-4); }
+
+a { color: var(--current-dark); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--current); }
+
+:focus-visible {
+  outline: 2px solid var(--current);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--sp-5);
+}
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--surface); padding: var(--sp-3) var(--sp-4); z-index: 100;
+}
+.skip:focus { left: var(--sp-4); top: var(--sp-4); }
+
+/* --------------------------------------------------------------- header -- */
+
+.masthead {
+  background: var(--river-900);
+  color: #E6F1F8;
+}
+
+.masthead__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-decoration: none;
+  color: inherit;
+}
+.brand__icon { flex: none; }
+.brand__logo {
+  flex: none;
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.brand__text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand__mark {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.brand__sub {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: #E6F1F8;
+  letter-spacing: 0.02em;
+}
+
+.masthead a.outlink {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: #E6F1F8;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .35);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+}
+.masthead a.outlink:hover { border-color: var(--current); color: #fff; }
+
+.mainnav {
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  padding: 0;
+}
+.mainnav a {
+  display: block;
+  padding: var(--sp-3) 0;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  letter-spacing: 0.02em;
+  color: #E6F1F8;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.mainnav a:hover { color: #fff; }
+.mainnav a[aria-current="true"] { color: #fff; border-bottom-color: var(--current); }
+.mainnav a[data-status="planned"]::after {
+  content: "segera";
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: var(--sp-2);
+  color: #E6F1F8;
+}
+
+/* Menu lipat di ponsel (pemilik 2026-11-19). Tombol dan tautan lab di akhir
+   menu hanya untuk layar sempit; di layar lebar header tetap seperti semula. */
+.nav-tombol {
+  font: inherit; font-size: 1.25rem; line-height: 1;
+  color: #E6F1F8; background: transparent; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: var(--radius);
+  width: 42px; height: 40px; flex: none;
+}
+.nav-tombol:hover, .nav-tombol:focus-visible { border-color: var(--current); color: #fff; }
+.mainnav a.mainnav__out { display: none; }
+@media (min-width: 761px) {
+  .nav-tombol { display: none; }
+}
+@media (max-width: 760px) {
+  .masthead__top { padding: var(--sp-3) 0; flex-wrap: nowrap; }
+  .brand { min-width: 0; }
+  .brand__logo { height: 34px; }
+  .brand__sub { font-size: 0.66rem; }
+  .nav-lipat .masthead__top a.outlink { display: none; }
+  .nav-lipat .mainnav { display: none; flex-direction: column; gap: 0; }
+  .nav-lipat.terbuka .mainnav { display: flex; }
+  .nav-lipat .mainnav a { padding: var(--sp-3) 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  .nav-lipat .mainnav a[aria-current="true"] { border-bottom-color: var(--current); }
+  .nav-lipat .mainnav a.mainnav__out { display: block; font-family: var(--font-mono); font-size: var(--step--1); }
+}
+
+/* Menu bertingkat (pemilik 2026-11-29, v1.59). Layar lebar: sub-halaman di panel yang muncul saat modul
+   diarahkan/difokus. Ponsel (menu lipat): sub-halaman selalu tampil menjorok, lalu Status data dan Tentang. */
+.mainnav__item { position: relative; }
+.mainnav__item--sub > a::after { content: " ▾"; font-size: .7em; opacity: .7; }
+.mainnav__sub {
+  display: none; position: absolute; top: 100%; left: calc(-1 * var(--sp-3)); z-index: 50;
+  min-width: 15rem; padding: var(--sp-2) 0;
+  background: var(--river-900); border: 1px solid rgba(255, 255, 255, .15); border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+.mainnav__item--sub:hover > .mainnav__sub,
+.mainnav__item--sub:focus-within > .mainnav__sub { display: block; }
+.mainnav .mainnav__sub a {
+  padding: var(--sp-2) var(--sp-3); font-size: var(--step--1); border-bottom: 0; white-space: nowrap;
+}
+.mainnav .mainnav__sub a:hover, .mainnav .mainnav__sub a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .08); }
+.mainnav a.mainnav__extra { display: none; }
+@media (max-width: 760px) {
+  .nav-lipat .mainnav__item--sub > a::after { content: none; }
+  .nav-lipat .mainnav__sub {
+    display: block; position: static; min-width: 0; padding: 0 0 var(--sp-2) var(--sp-4);
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+  }
+  .nav-lipat .mainnav .mainnav__sub a {
+    padding: var(--sp-2) 0; border-bottom: 0; white-space: normal; font-family: var(--font-body, inherit);
+  }
+  .nav-lipat .mainnav a.mainnav__extra { display: block; font-size: var(--step--1); }
+}
+
+/* Tab sub-halaman di bawah remah roti (v1.59): semua halaman satu modul terlihat tanpa menggulir. */
+.subnav {
+  display: flex; gap: var(--sp-2); overflow-x: auto; margin: var(--sp-2) 0 var(--sp-3); padding-bottom: var(--sp-1);
+  scrollbar-width: thin;
+}
+.subnav a {
+  flex: none; padding: .4rem .85rem; font-size: var(--step--1); white-space: nowrap; text-decoration: none;
+  color: var(--ink-700); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+.subnav a:hover { border-color: var(--river-500); color: var(--ink-900); }
+.subnav a[aria-current="page"] { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+/* Kotak pilihan WS (v1.60, WS > NAV_WS_MAX) dan kotak cari nama WS di halaman modul. */
+.subnav__pilih, .tabel-cari {
+  font: inherit; font-size: var(--step--1); color: var(--ink-900); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; min-height: 2.25rem;
+}
+.subnav__pilih { flex: none; max-width: 16rem; }
+.tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
+.subnav__pilih:focus-visible, .tabel-cari:focus-visible { outline: 2px solid var(--river-500); outline-offset: 1px; }
+
+/* Pita intensitas: motif tanda tangan portal, sekaligus kunci warna modul. */
+.ramp-rule {
+  display: flex;
+  height: 4px;
+}
+.ramp-rule span { flex: 1; }
+
+/* Garis ombak — elemen air eksplisit, dipasang di bawah masthead pada
+   setiap halaman. Bukan dekorasi acak: bentuknya gelombang sinus tunggal,
+   menegaskan tema hidrologi tanpa berebut perhatian dengan konten. */
+.wave-rule {
+  display: block;
+  width: 100%;
+  height: 10px;
+  background: var(--river-900);
+}
+.wave-rule svg { display: block; width: 100%; height: 100%; }
+
+/* ----------------------------------------------------------- breadcrumb -- */
+
+.crumbs {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  padding: var(--sp-4) 0 0;
+}
+.crumbs a { color: var(--ink-500); text-decoration: none; }
+.crumbs a:hover { color: var(--current); text-decoration: underline; }
+.crumbs span[aria-hidden] { padding: 0 var(--sp-2); color: var(--line); }
+
+/* --------------------------------------------------------- page header -- */
+
+.pagehead { padding: var(--sp-4) 0 var(--sp-5); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--current-dark);
+  margin: 0 0 var(--sp-2);
+}
+.pagehead p.lede {
+  font-size: var(--step-1);
+  color: var(--ink-500);
+  max-width: 62ch;
+  margin: var(--sp-2) 0 0;
+}
+
+/* Panel pembacaan instrumen: status data yang sedang ditampilkan. */
+.readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: var(--sp-5) 0;
+  overflow: hidden;
+}
+.readout__cell { background: var(--surface); padding: var(--sp-3) var(--sp-4); }
+.readout__k {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  display: block;
+}
+.readout__v {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  color: var(--ink-900);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------- kartu dasbor -- */
+/* Kartu modul utama pada beranda. Sengaja dibuat 2 kolom (bukan 4) agar tiap
+   kartu punya bobot visual cukup untuk menjadi pintu masuk utama portal. */
+
+.dashgrid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin-top: var(--sp-2);
+}
+
+.dashcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: var(--sp-5);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  position: relative;
+  overflow: hidden;
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+/* Pita aksen kiri: penanda modul, warnanya diset per-kartu di bawah. */
+.dashcard::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--dash-accent, var(--river-500));
+}
+.dashcard:hover {
+  border-color: var(--river-500);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(35, 31, 32, .10);
+}
+
+.dashcard__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.dashcard__icon {
+  flex: none;
+  width: 42px; height: 42px;
+  border-radius: 5px;
+  background: var(--river-100);
+  color: var(--dash-accent, var(--river-700));
+  display: flex; align-items: center; justify-content: center;
+}
+.dashcard__icon svg { display: block; }
+.dashcard__titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dashcard__no {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.dashcard h3 { margin: 0; font-size: var(--step-1); }
+.dashcard p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-500);
+  flex: 1;
+}
+.dashcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.dashcard__go {
+  color: var(--river-700);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform .16s ease;
+  display: inline-block;
+}
+.dashcard:hover .dashcard__go { transform: translateX(3px); }
+/* Kartu modul dalam penyiapan bukan tautan (2026-11-28, G3): tidak terangkat saat hover */
+.dashcard--planned:hover { border-color: var(--line); transform: none; box-shadow: none; }
+
+/* Kondisi terkini di beranda (pemilik 2026-11-22, C1; home.html.j2, home_kondisi.js).
+   Tiga kotak sejajar; bertumpuk di layar sempit. Kotak data lama: garis kiri amber
+   seperti pita data lama (.note--warn). */
+.kondisi { margin: 0 0 var(--sp-5); }
+.kondisi > .eyebrow { margin: 0 0 var(--sp-3); }
+.kondisi__grid { display: grid; align-items: start; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kondisi__item {
+  display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-900);
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--current);
+  border-radius: var(--radius); padding: var(--sp-3) var(--sp-4);
+}
+a.kondisi__item:hover { border-color: var(--current); }
+a.kondisi__item:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+.kondisi__label {
+  font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--muted);
+}
+.kondisi__value { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.15; }
+.kondisi__value small { font-size: var(--step-0); font-weight: 500; color: var(--ink-500); }
+.kondisi__text { font-size: var(--step--1); color: var(--ink-700); }
+.kondisi__time, .kondisi__fine { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.kondisi__stale { font-size: var(--step--1); font-weight: 600; color: var(--alert); }
+.kondisi__stale[hidden], .kondisi__notice[hidden] { display: none; }
+a.kondisi__item.is-stale { border-left-color: var(--alert); }
+a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
+.kondisi__notice {                       /* di atas kotak sejak 2026-11-28 (G1) */
+  margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); font-size: var(--step--1);
+  border-left: 3px solid var(--alert); background: var(--alert-soft);
+}
+@media (max-width: 560px) {               /* ponsel: isi sama, jarak lebih rapat */
+  .kondisi__grid { gap: var(--sp-2); }
+  .kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
+  .kondisi__value { font-size: var(--step-1); }
+}
+
+/* Ponsel (pemilik 2026-11-21): beranda semula ~6 layar. Paragraf pembuka
+   lebih kecil (teks utuh, tidak disembunyikan); kartu bergambar menjadi
+   gambar persegi kecil di samping judul, teks penjelas maksimal 3 baris. */
+@media (max-width: 560px) {
+  .pagehead p.lede { font-size: var(--step-0); }
+  .dashcard:has(> .dashcard__media) {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: var(--sp-3);
+    row-gap: var(--sp-3);
+    align-items: center;
+    padding: var(--sp-4);
+  }
+  .dashcard:has(> .dashcard__media) > .dashcard__media {
+    width: 96px; height: 96px; aspect-ratio: 1; margin: 0;
+    border: 1px solid var(--line-soft); border-radius: 4px;
+  }
+  .dashcard:has(> .dashcard__media) .dashcard__icon { display: none; }
+  .dashcard:has(> .dashcard__media) > p,
+  .dashcard:has(> .dashcard__media) > .dashcard__foot { grid-column: 1 / -1; }
+  .dashcard:has(> .dashcard__media) > p {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    line-clamp: 3; overflow: hidden;
+  }
+}
+
+/* Gambar modul aktif (16:9), rata ke tepi atas kartu. Dibuat
+   buat_gambar_modul.py; width/height di <img> mencegah loncatan tata letak. */
+.dashcard__media {
+  display: block;
+  width: calc(100% + 2 * var(--sp-5));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: calc(-1 * var(--sp-5)) calc(-1 * var(--sp-5)) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Kelompok kartu: modul aktif di atas, "Dalam pengembangan" di bawah. */
+.dashgroup + .dashgroup { margin-top: var(--sp-5); }
+.dashgrid--compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.dashgrid--compact .dashcard { padding: var(--sp-4); gap: var(--sp-2); }
+
+.grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+a.card:hover { border-color: var(--current); transform: translateY(-2px); }
+a.card:hover h3 { color: var(--current-dark); }
+
+.card__num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: var(--sp-3);
+}
+.card p { color: var(--ink-500); font-size: var(--step--1); margin-bottom: var(--sp-4); }
+.card__foot {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--current-dark);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--paper);
+}
+.tag--live { border-color: var(--current); color: var(--current-dark); background: var(--current-soft); }
+.tag--planned { border-color: var(--line); color: var(--muted); }
+
+/* -------------------------------------------------------------- panel  -- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+/* Ponsel: jarak tepi 24 -> 16 px agar grafik dan peta lebih lebar
+   (plot 212 -> ~245 px pada layar 375 px; pemilik 2026-11-29, M2). */
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--sp-4); }
+  .panel { padding: var(--sp-4); }
+}
+.panel > h2 { margin-top: 0; }
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+}
+
+.split {
+  display: grid;
+  gap: var(--sp-5);
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------- kendali -- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: flex-end;
+  margin-bottom: var(--sp-4);
+}
+.field { display: flex; flex-direction: column; gap: var(--sp-1); }
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+select, button.btn, a.btn {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-900);
+  min-height: 38px;
+}
+select:disabled { color: var(--muted); background: var(--paper); }
+/* Cari kabupaten/kota di laporan harian (pemilik 2026-11-22, B1; map_daily.js) */
+input[type="search"] {
+  font-family: var(--font-body); font-size: var(--step-0);
+  padding: var(--sp-2) var(--sp-3); min-height: 38px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink-900);
+}
+input[type="search"]:disabled { color: var(--muted); background: var(--paper); }
+input[type="search"]:focus-visible { outline: 2px solid var(--current); outline-offset: 1px; }
+.field--cari { flex: 1 1 16rem; min-width: 0; }
+.field--cari input { width: 100%; }
+.cari-info {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  font-size: var(--step--1); color: var(--ink-700); margin: 0 0 var(--sp-4);
+}
+.cari-info[hidden] { display: none; }
+button.cari-pilih {
+  font-family: var(--font-body); font-size: var(--step--1); cursor: pointer;
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink-900);
+}
+button.cari-pilih:hover, button.cari-pilih:focus-visible { border-color: var(--current); color: var(--current-dark); }
+.detail__rank { font-size: var(--step--1); color: var(--ink-700); margin: .25rem 0 0; }
+/* E3 Status data (pemilik 2026-11-22; templates/status.html.j2, js/status.js) */
+.status-tanda { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: var(--step--1);
+  background: var(--line-soft); color: var(--ink-700); white-space: nowrap; }
+.status-tanda--ok { background: var(--river-100); color: var(--river-800); }
+.status-tanda--lama { background: var(--alert-soft); color: var(--alert); font-weight: 600; }
+table.status-tabel tr.is-stale td { background: var(--alert-soft); }
+.status-catatan { font-size: var(--step--1); color: var(--ink-500); margin: var(--sp-2) 0 0; }
+/* Ponsel: satu kartu per baris (nama; data sampai + umur; tanda di kanan), tanpa kolom Batas,
+   agar kolom Status tidak terdorong ke luar layar. */
+@media (max-width: 600px) {
+  table.status-tabel thead { display: none; }
+  table.status-tabel, table.status-tabel tbody { display: block; }
+  table.status-tabel tr { display: grid; grid-template-columns: 1fr auto; column-gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+  table.status-tabel tr.is-stale { background: var(--alert-soft); }
+  .panel table.status-tabel td { display: block; border: 0; padding: 0; background: none; text-align: left; }
+  .panel table.status-tabel td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: .15rem; }
+  .panel table.status-tabel td[data-k="label"] { grid-column: 1; font-size: var(--step--1); }
+  .panel table.status-tabel td.num[data-k="age"] { grid-column: 1; font-size: var(--step--1); color: var(--ink-500);
+    text-align: left; font-family: inherit; }
+  .panel table.status-tabel td[data-k="age"]::before { content: "umur "; }
+  .panel table.status-tabel td:nth-child(4) { display: none; }
+  .panel table.status-tabel td[data-k="state"] { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+}
+/* E2 Produk lain pada tanggal ini (pemilik 2026-11-22; map_daily.js compareHtml) */
+table.banding tr.is-current td { background: var(--river-100); }
+.banding__ini, .banding__belum { font-size: var(--step--1); color: var(--ink-500); }
+.banding__catatan { font-size: var(--step--1); color: var(--ink-500); margin: var(--sp-2) 0 0; }
+/* F1 tautan artikel penjelasan di situs utama (config.GUIDE_ARTICLES, pemilik 2026-11-22) */
+.cara-membaca { font-size: var(--step--1); color: var(--ink-500); margin: 0 0 var(--sp-3); }
+/* D1 salin tautan wilayah, D2 unduh CSV (pemilik 2026-11-22; map_daily.js) */
+.detail__tautan { margin: var(--sp-3) 0 0; }
+.unduh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 0; }
+.unduh[hidden] { display: none; }
+.unduh__ket { font-size: .8125rem; color: var(--muted); flex: 1 1 16rem; }
+button.btn { cursor: pointer; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+button.btn:hover, a.btn:hover { border-color: var(--current); color: var(--current-dark); }
+button.btn--primary, a.btn--primary {
+  background: var(--current); border-color: var(--current); color: #fff;
+  font-family: var(--font-mono); letter-spacing: 0.03em;
+}
+button.btn--primary:hover, a.btn--primary:hover { background: var(--current-dark); color: #fff; }
+
+.playbar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.playbar input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--current); }
+.playbar output {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  color: var(--ink-900);
+  min-width: 15ch;
+}
+
+/* -------------------------------------------------------------- legenda -- */
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-500); }
+.legend i { width: 14px; height: 14px; border: 1px solid rgba(0,0,0,0.12); border-radius: 2px; display: block; }
+
+/* --------------------------------------------------------------- tabel -- */
+
+/* Keterangan tabel selebar wadah, bukan selebar tabel (pemilik 2026-11-28, H2): tanpa ini
+   caption tabel lebar terpotong di ponsel. Wadah = container, caption max 100cqi, menempel kiri. */
+.tablewrap { overflow-x: auto; container-type: inline-size; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+table.data caption {
+  position: sticky; left: 0; max-width: 100cqi;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  padding-bottom: var(--sp-3);
+}
+table.data th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: var(--sp-2) var(--sp-3);
+  white-space: nowrap;
+}
+table.data td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.data tbody tr:hover { background: var(--current-soft); }
+/* Tabel halaman FEWS, Streamflow, Historis (pemilik 2026-11-29, v1.58): satu baris per data, kotak warna tidak
+   terpisah dari teksnya; di ponsel kolom pertama tetap terlihat saat tabel digeser (pola table.peringkat). */
+table.data--ws td { white-space: nowrap; }
+@media (max-width: 560px) {
+  table.data--ws thead th:first-child,
+  table.data--ws tbody td:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+}
+/* Daftar panjang (sungai utama, bangunan air) di "Tentang model": dua kolom, tiga di layar lebar (v1.58). */
+ul.cols { columns: 2; column-gap: var(--sp-5); }
+ul.cols li { break-inside: avoid; }
+@media (min-width: 900px) { ul.cols { columns: 3; } }
+/* Ponsel: butir terlalu panjang untuk setengah lebar layar (dua kolom = dua baris per butir, tidak lebih pendek;
+   dicek 2026-11-29), jadi daftar mengalir sebagai teks dengan pemisah " · ". */
+@media (max-width: 560px) {
+  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
+  ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
+  /* Pemisah boleh patah: tanpa ini butir nowrap tidak punya titik patah di antaranya dan halaman melebar
+     (v1.58: /streamflow/ciliwung-cisadane/ 2.910 px di layar 375 px; diperbaiki v1.60). */
+  ul.cols li:not(:last-child)::after { content: " · "; color: var(--muted); white-space: normal; }
+}
+/* Judul kelompok pulau di tabel Wilayah sungai /fews/ dan /streamflow/ (pemilik 2026-10-31). */
+tr.ws-island th { text-align: left; background: var(--river-100); color: var(--ink-900); font-weight: 600; padding: .35rem .5rem; }
+/* Pratinjau jaringan sungai di /fews/<ws>/ (pemilik 2026-11-28, J2). */
+a.ws-preview { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+a.ws-preview img { display: block; width: 100%; height: auto; }
+a.ws-preview:hover { border-color: var(--river-500); }
+.ws-preview__cap { font-size: var(--step--1); color: var(--muted); margin: var(--sp-2) 0 var(--sp-3); }
+/* Pulau tanpa WS: satu kalimat di bawah tabel, bukan baris (pemilik 2026-11-28, I1). */
+.ws-kosong { font-size: var(--step--1); color: var(--muted); font-style: italic; margin-top: var(--sp-2); }
+/* Tautan peta sungai di bawah nama WS: hanya di ponsel, kolom Peta sungai (terakhir) disembunyikan. */
+.ws-peta { display: none; font-size: .75rem; margin-top: 2px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .ws-peta { display: block; }
+  #fews-list thead th:last-child, #sf-list thead th:last-child,
+  #fews-list tbody td:last-child:not([colspan]),
+  #sf-list tbody td:last-child:not([colspan]) { display: none; }
+}
+td .swatch {
+  display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+  margin-right: var(--sp-2); border: 1px solid rgba(0,0,0,0.12);
+}
+.rank { font-family: var(--font-mono); color: var(--muted); }
+/* Nama wilayah di tabel peringkat: tombol yang tampil seperti teks. */
+button.linkbtn {
+  font: inherit; color: inherit; text-align: left;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
+/* Ponsel (pemilik 2026-11-22, A4): tabel peringkat (# | Kabupaten/Kota | ...)
+   lebih lebar dari layar; kolom # dan nama tetap terlihat saat tabel digeser.
+   Latar sel tetap = latar panel agar kolom lain tidak tembus di bawahnya. */
+@media (max-width: 560px) {
+  table.peringkat th:nth-child(-n+2),
+  table.peringkat td:nth-child(-n+2) { position: sticky; background: var(--surface); z-index: 1; }
+  table.peringkat th:nth-child(1), table.peringkat td:nth-child(1) {
+    left: 0; width: 2.25rem; min-width: 2.25rem;
+    padding-left: var(--sp-2); padding-right: var(--sp-2);
+  }
+  table.peringkat th:nth-child(2), table.peringkat td:nth-child(2) {
+    left: 2.25rem; max-width: 9.5rem; white-space: normal;
+    box-shadow: 1px 0 0 var(--line);      /* garis pemisah kolom tetap */
+  }
+  table.peringkat tbody tr:hover td:nth-child(-n+2) { background: var(--current-soft); }
+  /* Laporan harian (pemilik 2026-11-28, H1): kolom Provinsi (ke-3) disembunyikan,
+     provinsi tampil kecil di bawah nama, agar kolom Hujan masuk layar. */
+  table.peringkat--harian th:nth-child(3),
+  table.peringkat--harian td:nth-child(3) { display: none; }
+  table.peringkat--harian .peringkat__prov { display: block; }
+  table.peringkat--harian th { white-space: normal; }   /* judul "Hujan harian (R24) (mm)" membungkus */
+}
+.peringkat__prov { display: none; font-size: .75rem; color: var(--muted); }
+
+/* --------------------------------------------------------- panel detail -- */
+
+.detail {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+  background: var(--paper);
+  min-height: 220px;
+}
+.detail__empty { color: var(--muted); font-size: var(--step--1); }
+.detail__title { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-900); margin: 0 0 var(--sp-1); }
+.detail__prov { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); margin-bottom: var(--sp-4); }
+.detail__big {
+  font-family: var(--font-mono);
+  font-size: var(--step-3);
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.detail__unit { font-size: var(--step-0); color: var(--muted); margin-left: var(--sp-1); }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--step--1); }
+.detail dt { font-family: var(--font-mono); color: var(--muted); }
+.detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right;
+             white-space: nowrap; }   /* "2.705 mm" tidak terbelah (pemilik 2026-11-29, M3) */
+/* Riwayat 7 hari di panel detail harian: batang per tanggal. */
+.spark {
+  list-style: none; margin: var(--sp-2) 0 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted);
+}
+.spark__col { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.spark__val { white-space: nowrap; }
+.spark__track {
+  display: flex; align-items: flex-end; width: 100%; height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.spark__bar { display: block; width: 100%; border-radius: 2px 2px 0 0; outline: 1px solid rgba(0,0,0,0.08); }
+.spark__col.is-current { color: var(--ink-900); font-weight: 600; }
+.spark__col.is-current .spark__bar { outline: 2px solid var(--ink-700); }
+
+/* -------------------------------------------------------------- catatan -- */
+
+/* Daftar lompat ke bagian halaman panjang (Climate Outlook, pemilik 2026-11-29, L2) */
+.lompat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+.lompat__k {
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+  margin-right: var(--sp-1);
+}
+.lompat a {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: var(--step--1); color: var(--river-800);
+  text-decoration: none; white-space: nowrap;
+}
+.lompat a:hover { background: var(--river-100); }
+.panel h2[id] { scroll-margin-top: var(--sp-4); }
+
+/* hidden harus menang atas display kelas (catatan gangguan FEWS, 2026-11-23) */
+.note[hidden] { display: none; }
+.note {
+  border-left: 3px solid var(--current);
+  background: var(--current-soft);
+  padding: var(--sp-4);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: var(--step--1);
+  margin-bottom: var(--sp-5);
+}
+.note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
+/* Baris gangguan sumber di dalam kotak catatan halaman FEWS/Historis (v1.61: satu kotak, bukan dua). */
+.note__gangguan { padding-bottom: var(--sp-2); margin-bottom: var(--sp-2); border-bottom: 1px solid var(--line-soft); }
+.note .note__gangguan strong { color: var(--alert); }   /* lebih spesifik dari ".note strong" yang ditulis kemudian */
+/* Catatan gangguan sumber di pita data lama (config.DATA_SOURCE_NOTICE) */
+.note__sumber { display: block; margin-top: var(--sp-2); font-weight: 600; }
+.note--wait { border-left-color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-left: 3px solid var(--muted); }
+.note strong { color: var(--ink-900); }
+
+/* Teks pembahasan (Climate Outlook, discussion.md): lebar baca terbatas. */
+.prose { max-width: 72ch; }
+.prose p, .prose ul { margin: 0 0 var(--sp-4); }
+/* Daftar halaman di 404 (O1, 2026-11-29) */
+.nf-list { margin: 0 0 var(--sp-4); padding-left: 1.2em; line-height: 1.7; }
+.nf-list a { font-weight: 600; }
+.prose h3, .prose h4 { margin: var(--sp-5) 0 var(--sp-2); }
+.prose > :last-child { margin-bottom: 0; }
+.note p:last-child { margin-bottom: 0; }
+
+/* Kotak "menunggu data": ruang yang sudah ada, isinya menyusul. */
+.awaiting {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    135deg, var(--surface), var(--surface) 10px, #F2F2F2 10px, #F2F2F2 20px);
+  padding: var(--sp-7) var(--sp-5);
+  text-align: center;
+  color: var(--muted);
+}
+.awaiting h3 { color: var(--ink-500); }
+.awaiting code {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--ink-700);
+}
+
+/* -------------------------------------------------------------- sumber -- */
+
+.source {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-4);
+  margin-top: var(--sp-6);
+  font-size: var(--step--1);
+  color: var(--ink-500);
+}
+/* minmax(0, 1fr) + overflow-wrap: alamat/DOI panjang tanpa spasi tidak lagi melebarkan halaman di ponsel
+   (/drought/ 432 px di layar 375 px, dicek 2026-11-29, v1.59). */
+.source dl { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: 0; }
+.source dt { font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.source dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .source dl { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) 0; }   /* label di atas isinya */
+  .source dd { margin-bottom: var(--sp-2); }
+}
+
+/* --------------------------------------------------------------- plot  -- */
+
+.plot { width: 100%; min-height: 460px; }
+.plot--tall { min-height: 520px; }
+.plot--chart { min-height: 400px; }
+
+/* -------------------------------------------------------------- footer -- */
+
+.foot {
+  background: var(--ink-900);
+  color: #F2F2F2;
+  margin-top: var(--sp-7);
+  padding: var(--sp-6) 0;
+  font-size: var(--step--1);
+}
+.foot a { color: #FFFFFF; }
+.foot__grid { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.foot h4 {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #DDD9D3;
+  margin: 0 0 var(--sp-3);
+}
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin-bottom: var(--sp-2); }
+.foot__legal { border-top: 1px solid rgba(255, 255, 255, .2); margin-top: var(--sp-5); padding-top: var(--sp-4); color: #DDD9D3; }
+
+/* ------------------------------------------------------------ preferensi -- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------- layar penuh -- */
+
+/* Kelas dipasang dari JS, bukan pseudo-class :fullscreen — penulisan
+   berprefiksnya berbeda antar peramban dan satu selektor yang tidak dikenal
+   membatalkan seluruh aturan. */
+#anim-stage.is-fullscreen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-4);
+  background: var(--surface);
+}
+
+/* min-height dari .plot / .plot--tall harus dilepas, jika tidak peta tidak
+   dapat menyusut mengikuti sisa ruang di dalam flex column. */
+#anim-stage.is-fullscreen .plot { flex: 1 1 auto; min-height: 0; }
+#anim-stage.is-fullscreen .legend { margin-top: 0; }
+
+/* ------------------------------------------- prakiraan hujan (ENS) ----- */
+/* Tombol bersegmen: satu pilihan aktif per kelompok (btn--primary). */
+.fc-controls { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: flex-end; margin-bottom: var(--sp-3); }
+.fc-controls__k { display: block; font-size: var(--step--1); color: var(--muted); margin-bottom: var(--sp-1); }
+.seg { display: inline-flex; }
+.seg button.btn { border-radius: 0; margin-left: -1px; }
+.seg button.btn:first-child { border-radius: var(--radius) 0 0 var(--radius); margin-left: 0; }
+.seg button.btn:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+/* Tinggi peta diatur map_forecast.js dari rasio domain ENS; min-height .plot dilepas di sana. */
+.fc-small { font-size: var(--step--1); color: var(--muted); margin: var(--sp-3) 0 0; }
+.fc-legend-title { font-size: var(--step--1); color: var(--muted); margin: var(--sp-3) 0 var(--sp-1); }
+.fc-daytable { width: 100%; font-size: var(--step--1); margin-top: var(--sp-3); border-collapse: collapse; }
+.fc-daytable th, .fc-daytable td { padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.fc-daytable th:first-child, .fc-daytable td:first-child { text-align: left; }
+
+@media print {
+  .masthead, .foot, .controls, .playbar, .fc-controls { display: none; }
+  body { background: #fff; }
+}
+
+/* Kondisi Daerah Saya (/daerah/, pemilik 2026-12-23) */
+.dk-baris { display: flex; gap: var(--sp-2); }
+.dk-baris input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 1rem; }
+.dk-baris .btn { min-height: 44px; }
+.dk-hasil { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
+.dk-hasil[hidden] { display: none; }
+.dk-hasil .btn { display: flex; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: 44px; align-items: center; text-align: left; margin-top: -1px; }
+.dk-hasil small { color: var(--muted); text-align: right; }
+.dk-nama { margin: var(--sp-5) 0 0; }
+.dk-nama:focus { outline: none; }
+.dk-kartu { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.dk-k { margin: 0; }
+.dk-k h3 { margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.dk-k p { margin: 0 0 var(--sp-2); }
+.dk-big { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1.15; }
+.dk-big small { font-size: var(--step-0); font-weight: 500; color: var(--ink-500); }
+.dk-big::first-letter { text-transform: uppercase; }
+.dk-k .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0; }
+.dk-k .dk-lama { font-size: var(--step--1); font-weight: 600; color: var(--alert); margin: var(--sp-1) 0 0; }
+.dk-k.is-old { border-left: 3px solid var(--alert); }
+.dk-k.is-old .dk-big { color: var(--muted); }
+.dk-tabel { width: 100%; border-collapse: collapse; margin: 0 0 var(--sp-3); font-size: var(--step--1); }
+.dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
+.dk-tabel td:last-child { text-align: right; white-space: nowrap; }
+.dk-tabel small { display: block; color: var(--muted); }
+.dk-tabel th { text-align: right; font-weight: 600; padding: var(--sp-1) 0; }
+.dk-tabel th:first-child { text-align: left; }
+/* Grafik hujan 7 hari (assets_src/js/rain_days.js) */
+.rd svg { display: block; width: 100%; height: auto; }
+.rd svg text { font-family: var(--font-mono); font-size: 9px; fill: var(--muted); }
+.rd-grid { stroke: var(--line-soft); stroke-width: 1; }
+.rd-kosong { fill: var(--paper); stroke: var(--line); stroke-dasharray: 3 3; }
+.rd-hari { fill: transparent; cursor: pointer; outline: none; }
+.rd-hari:hover { fill: rgba(0, 89, 144, 0.07); }
+.rd-hari:focus-visible { stroke: var(--river-600); stroke-width: 1.5; }
+.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--step--1); }
+.rd-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
+.dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
+.dk-ws { margin-bottom: var(--sp-3); }
+.dk-k .dk-hulu { border-left: 3px solid var(--line); padding-left: var(--sp-2); }
+.dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
+.dk-steps li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; gap: var(--sp-2); align-items: center; padding: 2px 0; }
+.dk-steps li > span:last-child { text-align: right; }
+.dk-steps .is-past { color: var(--muted); }
+.dk-bar { position: relative; height: 10px; }
+.dk-bar i, .dk-bar b { position: absolute; left: 0; top: 0; height: 100%; }
+.dk-bar i { background: #9CC8E8; }
+.dk-bar b { background: var(--river-700); }
+/* Peta pengganti tanpa WebGL (static_map.js, 2026-12-23) */
+.smap { position: relative; }
+.smap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.smap__tip {
+  position: absolute; z-index: 2; max-width: 240px; padding: 6px 9px; pointer-events: none; white-space: pre-line;
+  background: #fff; border: 1px solid var(--muted); font-size: 0.8rem; line-height: 1.35; color: var(--ink-700);
+}
+.smap__tip[hidden] { display: none; }
+.smap__credit { position: absolute; right: 0; bottom: 0; padding: 1px 5px; background: rgba(255,255,255,.75); font-size: 0.62rem; color: var(--ink-500); }
+.smap__bar { position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 4px; }
+.smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
+
+/* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
+   hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
+.kondisi__item--fews { border-left-color: #64798c; }
+.kondisi__item--fews .kondisi__text { white-space: pre-line; }   /* satu baris per wilayah sungai */
+.kondisi__item--fews .kondisi__value, .dk-status {
+  margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
+}
+.kondisi__item--fews .kondisi__value.is-tinggi {
+  font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; text-transform: capitalize;
+}
+.fews-catatan {
+  margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
+  font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
+}
+.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--step--1); line-height: 1.45; color: var(--ink-900); }
+.fews-hujan[hidden] { display: none; }
+.fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
+.fews-resmi li { margin: 0; }
+.fews-resmi small { display: block; color: var(--muted); }
+.fews-bawah { margin: 0 0 var(--sp-5); }
+.kondisi__buka { font-size: var(--step--1); font-weight: 600; }
+.readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
+.readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
+
+/* Beranda (pemilik 2026-12-23): pencarian daerah paling atas, kondisi terkini, lalu menu berkelompok */
+.pagehead--home { padding: var(--sp-4) 0 var(--sp-3); }
+.pagehead--home h1 { margin-bottom: var(--sp-1); }
+.pagehead--home p.lede { font-size: var(--step-0); margin: 0; }
+.hc {
+  margin: 0 0 var(--sp-5); padding: var(--sp-4); background: var(--surface);
+  border: 2px solid var(--current); border-radius: var(--radius);
+}
+.hc label { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
+.hc .dk-baris { max-width: 40rem; }
+.hc .dk-hasil { max-width: 40rem; }
+.hc .dk-hasil a { text-decoration: none; }
+.hc .hc__cari { background: var(--river-700); border-color: var(--river-700); color: #fff; }
+.hc .hc__cari:hover { background: var(--river-800); border-color: var(--river-800); color: #fff; }
+.hm { margin: 0 0 var(--sp-5); }
+.hm__grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.hm__group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4) var(--sp-2); }
+.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.hm__group svg { color: var(--river-700); flex: none; }
+.hm__group ul { list-style: none; margin: 0; padding: 0; }
+.hm__group li { margin: 0; border-top: 1px solid var(--line-soft); }
+.hm__group a, .hm__rencana { display: block; padding: var(--sp-3) 0; text-decoration: none; }
+.hm__group strong { display: block; color: var(--river-800); font-weight: 600; }
+.hm__group span, .hm__rencana strong { color: var(--ink-500); }
+.hm__group span { font-size: var(--step--1); }
+.hm__group a:hover strong { text-decoration: underline; }
+.hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
+/* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
+.fews-atas { margin: 0 0 var(--sp-3); }
+/* Gambar peta awal di atas peta yang sedang dimuat: "contain" = letak yang sama dengan tampilan awal peta */
+.peta-lapis { position: relative; }
+.peta-awal { position: absolute; inset: 0; z-index: 2; background: #CFCFD4; pointer-events: none; }
+.peta-awal[hidden] { display: none; }
+.peta-awal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.peta-awal span { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font-size: 0.75rem; color: var(--ink-700); background: rgba(255, 255, 255, .8); }
+.pagehead--peta { padding: var(--sp-3) 0; }
+.pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
+@media (max-width: 760px) {
+  .panel--peta-atas { padding: var(--sp-3); }
+  .panel--peta-atas .panel__head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel--peta-atas .panel__head { margin-bottom: var(--sp-2); padding-bottom: 0; border: 0; }
+  .panel--peta-atas .panel__head .controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); width: 100%; }
+  .panel--peta-atas .panel__head .field { min-width: 0; }
+  .panel--peta-atas .panel__head .field select, .panel--peta-atas .panel__head .field input { width: 100%; min-width: 0; }
+  .panel--peta-atas .panel__head .field--cari { grid-column: 1 / -1; }
+}
+/* Tujuh butir menu tetap satu baris di layar sedang */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .mainnav { column-gap: var(--sp-3); }
+  .mainnav a { font-size: 0.8125rem; }
+}
+
+/* Halaman ringkas wilayah sungai /ws/<slug>/ (pemilik 2026-12-24) */
+.ws-sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; }
+.ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ws-kecil, .ws-fakta small { font-size: var(--step--1); color: var(--muted); }
+.ws-gambar { display: block; width: 100%; max-width: 560px; height: auto; }
+.ws-fakta { display: grid; gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; }
+.ws-fakta dt { font-weight: 600; }
+.ws-fakta dd { margin: 0 0 var(--sp-2); }
+.ws-artikel { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+.ws-artikel li { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); }
+.ws-artikel small { color: var(--muted); white-space: nowrap; }
+/* Halaman tetap per kabupaten/kota (pemilik 2026-12-24) */
+.dt-bulan { width: 100%; max-width: 34rem; border-collapse: collapse; font-size: var(--step--1); margin: 0 0 var(--sp-4); }
+.dt-bulan caption { text-align: left; color: var(--muted); padding-bottom: var(--sp-2); }
+.dt-bulan th { text-align: left; font-weight: 500; width: 6.5rem; padding: 3px 0; }
+.dt-bulan .num { text-align: right; width: 3rem; font-variant-numeric: tabular-nums; }
+.dt-batang i { display: block; height: 12px; background: var(--river-500); border-radius: 0 3px 3px 0; }
+.dk-tetap { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.dk-tetap a { display: block; padding: var(--sp-2) 0; }
+#ws-status p { margin: 0 0 var(--sp-2); }
+#ws-status .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+#ws-rain-late { font-weight: 600; color: var(--alert); }
+.panel details { margin: var(--sp-3) 0; }
+@media (max-width: 560px) {
+  .data.ws-rapat th, .data.ws-rapat td { padding: var(--sp-2) 3px; font-size: 0.75rem; letter-spacing: 0; }
+  .data.ws-rapat th { font-size: 0.6875rem; }
+  .data.ws-rapat th:first-child, .data.ws-rapat td:first-child { padding-left: 0; }
+  .data.ws-rapat .ws-sw { width: 10px; height: 10px; margin-right: 4px; }
+}
+.ws-ringkas { margin: var(--sp-2) 0 0; }
+@media (min-width: 720px) { .ws-fakta { grid-template-columns: 11rem 1fr; } }
+
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z0TXGDFW5L');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__top">
+      <a class="brand" href="../../index.html">
+        <img class="brand__logo" src="../../assets/img/uper-lambang.png"
+             alt="Lambang Universitas Pertamina" width="40" height="41">
+        <span class="brand__text">
+          <span class="brand__mark">HESLab Portal</span>
+          <span class="brand__sub">Pemantauan dan Prakiraan Hidrologi</span>
+        </span>
+      </a>
+      <a class="outlink" href="https://www.heslab-uper.com" target="_blank" rel="noopener">
+        Website Laboratorium ↗
+      </a>
+      <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="menu-utama"
+              aria-label="Buka menu" hidden>☰</button>
+    </div>
+    <nav class="mainnav" id="menu-utama" aria-label="Navigasi utama">
+      <div class="mainnav__item"><a href="../../daerah/index.html">Kondisi Daerah Saya</a></div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../rainfall/index.html"
+           data-status="live"
+>Pemantauan Hujan</a>
+        <div class="mainnav__sub">
+          <a href="../../rainfall/index.html">Animasi hujan jam-jaman</a>
+          <a href="../../rainfall/harian/index.html">Laporan hujan harian</a>
+          <a href="../../rainfall/dasarian/index.html">Hujan dasarian</a>
+          <a href="../../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>
+        </div>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../climate/index.html"
+           data-status="live"
+>Prakiraan Iklim</a>
+        <div class="mainnav__sub">
+          <a href="../../climate/index.html">Prakiraan ENSO, IOD, dan musim</a>
+          <a href="../../climate/normal/index.html">Iklim normal</a>
+        </div>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../fews/index.html"
+           data-status="live"
+>Banjir (FEWS)</a>
+        <div class="mainnav__sub">
+          <a href="../../fews/index.html">Semua wilayah sungai</a>
+          <a href="../../fews/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../fews/citanduy/index.html">Citanduy</a>
+          <a href="../../fews/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../streamflow/index.html"
+           data-status="live"
+>Prakiraan Debit</a>
+        <div class="mainnav__sub">
+          <a href="../../streamflow/index.html">Semua wilayah sungai</a>
+          <a href="../../streamflow/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../streamflow/citanduy/index.html">Citanduy</a>
+          <a href="../../streamflow/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <div class="mainnav__item">
+        <a href="../../drought/index.html"
+           data-status="live"
+>Kekeringan</a>
+      </div>
+      <div class="mainnav__item mainnav__item--sub">
+        <a href="../../historis/index.html"
+           data-status="live"
+>Historis Debit dan Banjir</a>
+        <div class="mainnav__sub">
+          <a href="../../historis/index.html">Semua wilayah sungai</a>
+          <a href="../../historis/ciliwung-cisadane/index.html">Ciliwung-Cisadane</a>
+          <a href="../../historis/citanduy/index.html">Citanduy</a>
+          <a href="../../historis/citarum/index.html">Citarum</a>
+        </div>
+      </div>
+      <a class="mainnav__extra" href="../../status/index.html">Status data</a>
+      <a class="mainnav__extra" href="../../tentang/index.html">Tentang portal</a>
+      <a class="mainnav__out" href="https://www.heslab-uper.com" target="_blank" rel="noopener">Website Laboratorium ↗</a>
+    </nav>
+  </div>
+  <div class="ramp-rule" aria-hidden="true">
+<span style="background:#F7FAFB"></span><span style="background:#DCEBF2"></span><span style="background:#A9D4E6"></span><span style="background:#63ACD3"></span><span style="background:#2E7DB8"></span><span style="background:#6B3FA0"></span><span style="background:#A81F5E"></span>  </div>
+</header>
+
+<div class="wave-rule" aria-hidden="true">
+  <svg viewBox="0 0 400 10" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,5 C 50,0 100,10 150,5 C 200,0 250,10 300,5 C 350,0 400,10 400,5 L400,10 L0,10 Z"
+          fill="var(--river-700)" opacity="0.55"/>
+    <path d="M0,7 C 50,3 100,11 150,7 C 200,3 250,11 300,7 C 350,3 400,11 400,7 L400,10 L0,10 Z"
+          fill="var(--river-800)" opacity="0.35"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Remah roti">
+        <a href="../../index.html">HESLab Portal</a><span aria-hidden="true">/</span>
+        <a href="../../daerah/index.html">Kondisi Daerah Saya</a><span aria-hidden="true">/</span>
+        <span>Hujan di Kota Pontianak</span>
+  </nav>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <section class="pagehead">
+    <h1>Hujan di Kota Pontianak</h1>
+    <p class="lede">Kalimantan Barat</p>
+  </section>
+
+  <div class="note note--warn">
+    <p><strong>Bukan peringatan resmi.</strong> Angka di halaman ini hasil satelit dan model untuk riset. Untuk
+    keselamatan, ikuti BMKG, BNPB, dan BPBD setempat.</p>
+    
+  </div>
+
+  <section class="panel" aria-labelledby="ringkas-h">
+    <h2 id="ringkas-h">Ringkasan</h2>
+<p>Hampir tidak ada hujan di Kota Pontianak pada laporan 23 Desember 2026.</p>
+<p>Dasarian (10 harian) Des II 2026 lebih basah dari biasanya: 126,6 mm, atau 169% dari rerata 2015–2025 (GSMaP Standard v8).</p>
+<p>Rata-rata hujan Desember di Kota Pontianak 255 mm, di antara Mei yang terbasah dan Agustus yang terkering.</p>
+<p class="ws-kecil">Rata-rata wilayah menurut satelit. Laporan terakhir: 22 Des 08.00 – 23 Des 2026 07.00 WIB.</p>
+    <p class="dk-lama" id="dt-lama" data-end="2026-12-23T07:00+07:00" data-max-age-h="30" hidden>Data belum diperbarui.</p>  </section>
+
+  <section aria-labelledby="kini-h">
+    <h2 id="kini-h">Kondisi terbaru</h2>
+    <div id="dk-kartu" class="dk-kartu" aria-live="polite"></div>
+    <noscript><p class="note">Prakiraan dan status FEWS dimuat saat halaman dibuka dan membutuhkan JavaScript.</p></noscript>
+  </section>
+
+  <section class="panel" aria-labelledby="pola-h">
+    <h2 id="pola-h">Pola hujan Kota Pontianak</h2>
+    <p>Bulan terbasah biasanya <strong>Mei</strong> (rata-rata 360 mm) dan terkering
+    <strong>Agustus</strong> (216 mm).</p>
+    <table class="dt-bulan">
+      <caption>Rata-rata hujan bulanan 2015–2025 (mm)</caption>
+      <tbody><tr><th scope="row">Januari</th><td class="dt-batang"><i style="width:78%"></i></td><td class="num">282</td></tr>
+<tr><th scope="row">Februari</th><td class="dt-batang"><i style="width:69%"></i></td><td class="num">247</td></tr>
+<tr><th scope="row">Maret</th><td class="dt-batang"><i style="width:76%"></i></td><td class="num">273</td></tr>
+<tr><th scope="row">April</th><td class="dt-batang"><i style="width:72%"></i></td><td class="num">259</td></tr>
+<tr><th scope="row">Mei</th><td class="dt-batang"><i style="width:100%"></i></td><td class="num">360</td></tr>
+<tr><th scope="row">Juni</th><td class="dt-batang"><i style="width:69%"></i></td><td class="num">248</td></tr>
+<tr><th scope="row">Juli</th><td class="dt-batang"><i style="width:61%"></i></td><td class="num">219</td></tr>
+<tr><th scope="row">Agustus</th><td class="dt-batang"><i style="width:60%"></i></td><td class="num">216</td></tr>
+<tr><th scope="row">September</th><td class="dt-batang"><i style="width:66%"></i></td><td class="num">238</td></tr>
+<tr><th scope="row">Oktober</th><td class="dt-batang"><i style="width:91%"></i></td><td class="num">326</td></tr>
+<tr><th scope="row">November</th><td class="dt-batang"><i style="width:86%"></i></td><td class="num">309</td></tr>
+<tr><th scope="row">Desember</th><td class="dt-batang"><i style="width:71%"></i></td><td class="num">255</td></tr>
+</tbody>
+    </table>
+    <h3>Hujan harian terbesar sejak 2015</h3>
+    <p><strong>155,6 mm</strong> pada laporan 28 Juli 2015, yaitu 24 jam sampai pukul 07.00 WIB hari itu.</p>
+    <p class="ws-kecil">GSMaP Standard v8, rata-rata wilayah, 2 Januari 2015 sampai 30 November 2026 (13
+    hari tanpa data). Hujan di satu titik bisa jauh lebih besar, dan produk satelit lain bisa memberi angka dan
+    tanggal yang berbeda.</p>
+  </section>
+
+
+
+  <p><a href="../../daerah/">Pilih kabupaten atau kota lain →</a></p>
+
+  <section class="source" aria-labelledby="dk-src">
+    <h4 id="dk-src" class="eyebrow">Sumber data</h4>
+    <dl>
+      <dt>Hujan</dt>
+      <dd>JAXA Global Rainfall Watch (GSMaP), Earth Observation Research Center (EORC), JAXA. Rata-rata wilayah menurut satelit, bukan pengukuran pos hujan.</dd>
+      <dt>Prakiraan</dt>
+      <dd>European Centre for Medium-Range Weather Forecasts (ECMWF) — ECMWF Open Data, Prakiraan ensemble (ENS), 50 member, run 00 UTC setiap hari, jangkauan 72 jam. CC-BY-4.0 dan ECMWF Terms of Use. Memuat data Copernicus/ECMWF yang telah diolah (ECMWF Open Data).</dd>
+      <dt>Kelembapan tanah</dt>
+      <dd>AMSR2 (JAXA), kadar air tanah lapisan paling atas, rata-rata bulanan lintasan malam.</dd>
+    </dl>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="../../daerah/index.html">Kondisi Daerah Saya</a></li>
+          <li><a href="../../rainfall/index.html">Pemantauan Hujan</a></li>
+          <li><a href="../../climate/index.html">Prakiraan Iklim</a></li>
+          <li><a href="../../fews/index.html">Banjir (FEWS)</a></li>
+          <li><a href="../../streamflow/index.html">Prakiraan Debit</a></li>
+          <li><a href="../../drought/index.html">Kekeringan</a></li>
+          <li><a href="../../historis/index.html">Historis Debit dan Banjir</a></li>
+          <li><a href="../../tentang/index.html">Tentang portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sumber data</h4>
+        <ul>
+          <li><a href="../../status/index.html">Status data</a></li>
+          <li><a href="https://sharaku.eorc.jaxa.jp/GSMaP/" target="_blank" rel="noopener">JAXA Global Rainfall Watch (GSMaP) ↗</a></li>
+          <li>Badan Informasi Geospasial —
+            <a href="https://tanahair.indonesia.go.id/portal-web/" target="_blank" rel="noopener">Ina-Geoportal ↗</a>, DEMNAS</li>
+          <li><a href="https://livingatlas.arcgis.com/landcoverexplorer/" target="_blank" rel="noopener">Esri Sentinel-2 Land Cover Explorer ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Laboratorium</h4>
+        <ul>
+          <li>Hydro-Environmental System Lab</li>
+          <li>Program Studi Teknik Sipil, Universitas Pertamina</li>
+          <li>nurul.fj (at) universitaspertamina.ac.id</li>
+          <li>heslab.uper (at) gmail.com</li>
+          <li><a href="https://www.heslab-uper.com" target="_blank" rel="noopener">Website laboratorium ↗</a></li>
+          <li><a href="https://heslab-uper.com/tentang/" target="_blank" rel="noopener">Tentang ↗</a></li>
+          <li><a href="https://heslab-uper.com/kontak/" target="_blank" rel="noopener">Kontak ↗</a></li>
+          <li><a href="https://heslab-uper.com/lapor-banjir/" target="_blank" rel="noopener">Lapor Banjir ↗</a></li>
+          <li><a href="https://heslab-uper.com/kebijakan-privasi/" target="_blank" rel="noopener">Kebijakan Privasi ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot__legal" style="margin-bottom:.25rem;letter-spacing:.06em">
+      <span style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;font-size:.85em">
+        Berilmu · Bermanfaat · Berdampak</span>
+    </p>
+    <p class="foot__legal">
+      Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
+      resmi tetap mengacu pada BMKG dan instansi berwenang.
+      Halaman dibangun 24-12-2026 09:10 WIB · © 2026 Hydro-Environmental System Lab.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* Menu lipat di ponsel (pemilik 2026-11-19). */
+(function () {
+  var head = document.querySelector('.masthead');
+  var tombol = document.querySelector('.nav-tombol');
+  if (!head || !tombol) return;
+  head.classList.add('nav-lipat');
+  tombol.hidden = false;
+  tombol.addEventListener('click', function () {
+    var buka = head.classList.toggle('terbuka');
+    tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    tombol.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
+    tombol.textContent = buka ? '✕' : '☰';
+  });
+})();
+</script>
+<script>
+/* Kotak cari nama wilayah sungai (v1.60): menyaring baris tabel; judul pulau tanpa baris tersisa ikut
+   disembunyikan. Diterapkan lagi bila skrip halaman mengganti isi tabel (fews_map.js, streamflow_map.js). */
+(function () {
+  [].forEach.call(document.querySelectorAll('.tabel-cari'), function (inp) {
+    var t = document.getElementById(inp.getAttribute('data-tabel'));
+    if (!t || !t.tBodies[0]) return;
+    var tb = t.tBodies[0];
+    function saring() {
+      var q = inp.value.trim().toLowerCase(), head = null, ada = false;
+      function tutup() { if (head) head.hidden = !!q && !ada; }
+      [].forEach.call(tb.rows, function (r) {
+        if (r.classList.contains('ws-island')) { tutup(); head = r; ada = false; return; }
+        var cocok = !q || r.textContent.toLowerCase().indexOf(q) >= 0;
+        r.hidden = !cocok;
+        if (cocok) ada = true;
+      });
+      tutup();
+    }
+    inp.addEventListener('input', saring);
+    if (window.MutationObserver) new MutationObserver(saring).observe(tb, { childList: true });
+  });
+})();
+</script>
+<script id="payload" type="application/json">{"id":"kab_240","file":"p_12","data_base":"https://data.heslab-uper.com/portal/assets/data/daerah/","fews_index":"https://data.heslab-uper.com/portal/assets/fews/index.json","fews_url":"../../fews/","fews_max_age_h":3,"levels":["normal","waspada","siaga","awas"],"fews":{"levels":["normal","waspada","siaga","awas"],"colors":{"normal":"#64798c","waspada":"#d4a017","siaga":"#e8740c","awas":"#c0392b"},"text_colors":{"waspada":"#8a6500","siaga":"#b4540a","awas":"#b32d20"},"stale_color":"#d3d8dd","normal_label":"di bawah ambang waspada","normal_status":"Di bawah ambang waspada menurut model","unavailable":"Status tidak tersedia","max_age_hours":3},"fews_caution":"Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.","fews_names":{},"fews_official":{"ws_ciliwung_cisadane":{"label":"Muka air resmi Ciliwung dan Jakarta (BPBD DKI Jakarta)","url":"https://bpbd.jakarta.go.id/waterlevel","note":"Kali Bekasi dan Cisadane: ikuti BPBD setempat."},"ws_citarum":{"label":"Muka air resmi Citarum Hulu (SIAGA CITARUM)","url":"https://siagacitarum.com/","note":"Di luar Citarum Hulu: ikuti BPBD setempat."},"ws_citanduy":{"label":"Muka air resmi Citanduy (BBWS Citanduy)","url":"https://sda.pu.go.id/balai/bbwscitanduy/monitor-tma","note":""}},"sifat":[{"min":0,"max":31,"label":"Bawah normal (0–30%)","legend":"0–30%","color":"#7F3B08"},{"min":31,"max":51,"label":"Bawah normal (31–50%)","legend":"31–50%","color":"#B35806"},{"min":51,"max":85,"label":"Bawah normal (51–84%)","legend":"51–84%","color":"#E0A55E"},{"min":85,"max":116,"label":"Normal (85–115%)","legend":"85–115%","color":"#A6D96A"},{"min":116,"max":151,"label":"Atas normal (116–150%)","legend":"116–150%","color":"#74ADD1"},{"min":151,"max":201,"label":"Atas normal (151–200%)","legend":"151–200%","color":"#4575B4"},{"min":201,"max":null,"label":"Atas normal (>200%)","legend":"> 200%","color":"#313695"}],"timeout_s":10}</script>
+<script>/* ==========================================================================
+   Utilitas bersama HESLab Portal.
+   Semua berkas JS di-inline oleh rendering.py; tidak ada modul ES eksternal.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  var H = {};
+
+  /* Ambil payload data yang ditanam di HTML sebagai <script type="application/json">. */
+  H.payload = function (elementId) {
+    var el = document.getElementById(elementId || "payload");
+    if (!el) throw new Error("Payload '" + elementId + "' tidak ditemukan.");
+    return JSON.parse(el.textContent);
+  };
+
+  /* Escape teks sebelum disisipkan lewat innerHTML. */
+  H.esc = function (s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  /* Format angka dengan konvensi Indonesia: koma desimal, titik ribuan. */
+  H.num = function (v, dec) {
+    if (v === null || v === undefined || isNaN(v)) return "–";
+    return Number(v).toLocaleString("id-ID", {
+      minimumFractionDigits: dec === undefined ? 1 : dec,
+      maximumFractionDigits: dec === undefined ? 1 : dec
+    });
+  };
+
+  /* Cari kelas intensitas untuk sebuah nilai. Kelas terakhir bersifat terbuka. */
+  H.classify = function (classes, v) {
+    if (v === null || v === undefined || isNaN(v)) return null;
+    for (var i = 0; i < classes.length; i++) {
+      var c = classes[i];
+      if (v >= c.min && (c.max === null || v < c.max)) return c;
+    }
+    return classes[classes.length - 1];
+  };
+
+  H.colorOf = function (classes, v) {
+    var c = H.classify(classes, v);
+    return c ? c.color : "#ffffff";
+  };
+
+  H.labelOf = function (classes, v) {
+    var c = H.classify(classes, v);
+    return c ? c.label : "Tidak tersedia";
+  };
+
+  /* Batas atas skala warna: sedikit di atas ambang kelas terakhir. */
+  H.zmax = function (classes) {
+    var last = classes[classes.length - 1];
+    return last.max !== null ? last.max : last.min * 1.5;
+  };
+
+  /*
+   * Colorscale diskret untuk Plotly.
+   * Plotly hanya menerima skala kontinu 0..1, jadi setiap kelas ditulis sebagai
+   * dua titik henti dengan warna sama agar transisinya bertingkat, bukan gradual.
+   */
+  H.discreteColorscale = function (classes) {
+    var zmax = H.zmax(classes);
+    var scale = [];
+    classes.forEach(function (c, i) {
+      var lo = c.min / zmax;
+      var hi = (c.max === null ? zmax : Math.min(c.max, zmax)) / zmax;
+      scale.push([Math.max(0, Math.min(1, lo)), c.color]);
+      scale.push([Math.max(0, Math.min(1, hi)), c.color]);
+      if (i === classes.length - 1) scale[scale.length - 1][0] = 1;
+    });
+    return scale;
+  };
+
+  /* Legenda HTML dari daftar kelas, ditutup entri "tidak ada data". */
+  H.renderLegend = function (container, classes, unit, nodata) {
+    if (!container) return;
+    var html = classes.map(function (c) {
+      // c.legend (opsional) menggantikan teks rentang otomatis, mis. kelas
+      // sifat hujan yang batasnya [31, 51) tetapi ditulis "31–50%".
+      if (c.legend) {
+        return '<li><i style="background:' + c.color + '"></i><span>' + c.legend + "</span></li>";
+      }
+      // Desimal secukupnya: 5 -> "5", 0,5 -> "0,5", 0,02 -> "0,02".
+      var dec = function (x) { return x % 1 === 0 ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2); };
+      var range = c.max === null
+        ? "≥ " + H.num(c.min, dec(c.min))
+        : H.num(c.min, dec(c.min)) + "–" + H.num(c.max, dec(c.max));
+      return '<li><i style="background:' + c.color + '"></i>' +
+             '<span>' + range + " " + unit + "</span></li>";
+    }).join("");
+
+    // Wilayah tanpa data harus punya kunci warnanya sendiri. Tanpa ini,
+    // pembaca akan menyimpulkan abu-abu berarti "tidak hujan".
+    //
+    // Contoh warnanya dibuat setransparan tampilan di peta, dengan latar
+    // seterang basemap. Legenda yang menampilkan abu-abu pekat sementara
+    // petanya tembus pandang akan membuat pembaca mencari warna yang salah.
+    if (nodata) {
+      var op = nodata.opacity === undefined ? 1 : nodata.opacity;
+      html += '<li style="margin-left:.5rem">' +
+              '<i style="background:#F2F2F2;position:relative;overflow:hidden">' +
+                '<span style="position:absolute;inset:0;background:' + nodata.color +
+                ';opacity:' + op + '"></span>' +
+              '</i><span>' + nodata.label + "</span></li>";
+    }
+    container.innerHTML = html;
+  };
+
+  /* Daftar wilayah yang nilainya tidak tersedia pada satu langkah waktu. */
+  H.missingIds = function (ids, values) {
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var v = values[i];
+      if (v === null || v === undefined || isNaN(v)) out.push(ids[i]);
+    }
+    return out;
+  };
+
+  /*
+   * Lapisan terpisah untuk wilayah tanpa data.
+   *
+   * Plotly tidak dapat mewarnai nilai z yang null — poligonnya dibiarkan
+   * transparan sehingga menyerupai basemap dan tak terbedakan dari wilayah
+   * yang benar-benar tidak hujan. Karena itu wilayah tanpa data digambar
+   * sebagai trace kedua dengan satu warna tetap.
+   *
+   * Tingkat transparansinya diatur lewat config.NODATA.opacity. Garis tepi
+   * sengaja diberi warna sendiri: ketika isian dibuat tembus pandang, garis
+   * tepilah yang menjaga poligon tetap terbaca sebagai wilayah, bukan sebagai
+   * lubang pada peta.
+   */
+  H.nodataTrace = function (geo, featureidkey, ids, nodata) {
+    return {
+      type: "choroplethmapbox",
+      geojson: geo,
+      featureidkey: featureidkey,
+      locations: ids,
+      z: ids.map(function () { return 0; }),
+      colorscale: [[0, nodata.color], [1, nodata.color]],
+      zmin: 0,
+      zmax: 1,
+      opacity: nodata.opacity === undefined ? 1 : nodata.opacity,
+      showscale: false,
+      hoverinfo: "text",
+      text: ids.map(function () { return nodata.label; }),
+      marker: {
+        line: {
+          width: nodata.line_width === undefined ? 0.6 : nodata.line_width,
+          color: nodata.line_color || "rgba(255,255,255,0.65)"
+        }
+      }
+    };
+  };
+
+  /*
+   * Ambil dan simpan cache satu URL JSON. Dipakai untuk geometri kabupaten
+   * maupun untuk data dasarian per provinsi yang diambil sesuai permintaan —
+   * keduanya butuh perilaku sama: ambil sekali, simpan di memori, pakai ulang.
+   */
+  var jsonCache = {};
+  /* Plotly yang dimuat async (<script id="plotly-js" async>, halaman /fews/ sejak 2026-12-14): angka dan tabel tidak
+     menunggu ±3,5 MB Plotly pada kunjungan pertama; hanya peta yang menunggu. Halaman dengan tag biasa: Plotly sudah
+     ada, langsung selesai. */
+  H.whenPlotly = function () {
+    if (global.Plotly) return Promise.resolve(global.Plotly);
+    var s = document.getElementById("plotly-js");
+    if (!s) return Promise.reject(new Error("Plotly tidak dimuat (tag plotly-js tidak ada)"));
+    return new Promise(function (resolve, reject) {
+      s.addEventListener("load", function () { resolve(global.Plotly); });
+      s.addEventListener("error", function () { reject(new Error("Gagal memuat Plotly")); });
+    });
+  };
+
+  H.fetchJSON = function (url) {
+    if (!jsonCache[url]) {
+      jsonCache[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("Gagal memuat " + url + " (" + r.status + ")");
+        return r.json();
+      }).catch(function (err) {
+        delete jsonCache[url];     // gangguan sesaat tidak boleh menetap sampai muat ulang
+        throw err;
+      });
+    }
+    return jsonCache[url];
+  };
+
+  /* Muat GeoJSON sekali, lalu simpan di cache promise. */
+  H.loadGeoJSON = function (url) {
+    return H.fetchJSON(url);
+  };
+
+  /* Tampilkan pesan galat di dalam wadah plot, bukan hanya di konsol. */
+  H.fail = function (container, message, hint) {
+    container.innerHTML =
+      '<div class="awaiting"><h3>Peta tidak dapat ditampilkan</h3>' +
+      '<p>' + message + '</p>' +
+      (hint ? '<p><code>' + hint + '</code></p>' : '') + '</div>';
+  };
+
+  H.reducedMotion = function () {
+    return global.matchMedia &&
+           global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+
+  /* Layar sempit (ponsel); batas sama dengan @media (max-width: 560px) di portal.css.
+     Dibaca saat grafik digambar (pemilik 2026-11-29, M1). */
+  H.NARROW_PX = 560;
+  H.narrow = function () {
+    return !!(global.matchMedia && global.matchMedia("(max-width: " + H.NARROW_PX + "px)").matches);
+  };
+
+  /* Tanda sumbu-x deret dasarian (36 per tahun): satu per bulan pada dasarian I,
+     di ponsel satu per dua bulan agar label tidak bertumpuk (M1). Label lengkap
+     "Jan I/II/III" tetap tampil saat grafik disentuh/kursor diarahkan. */
+  H.monthTicks = function (labels) {
+    var step = H.narrow() ? 6 : 3;
+    var vals = labels.filter(function (_, i) { return i % step === 0; });
+    return { tickmode: "array", tickvals: vals,
+             ticktext: vals.map(function (l) { return l.split(" ")[0]; }) };
+  };
+
+  /* Konfigurasi Plotly yang seragam di seluruh portal.
+     kind "chart" = grafik bersumbu: di ponsel bilah alat disembunyikan karena di layar
+     sentuh selalu tampil dan menutupi judul/plot (M1); ketuk dua kali tetap
+     mengembalikan tampilan. Peta (kind kosong) tetap berbilah alat: tombol +/- adalah
+     cara zoom-nya. */
+  H.plotConfig = function (filename, kind) {
+    return {
+      displaylogo: false,
+      displayModeBar: kind === "chart" && H.narrow() ? false : "hover",
+      responsive: true,
+      // Roda mouse menggulir halaman, bukan memperbesar peta/grafik; zoom
+      // tetap tersedia lewat tombol +/- di bilah alat.
+      scrollZoom: false,
+      toImageButtonOptions: { format: "png", filename: filename, scale: 2 },
+      modeBarButtonsToRemove: ["lasso2d", "select2d", "toggleSpikelines"]
+    };
+  };
+
+  H.mapLayout = function (map, bounds) {
+    var layout = {
+      mapbox: {
+        style: map.style,
+        center: { lat: map.center.lat, lon: map.center.lon },
+        zoom: map.zoom,
+        /* Lapisan basemap raster (Esri Light Gray Canvas). Bila kosong,
+           mapbox memakai gaya bawaan saja — peta tetap tampil. */
+        layers: map.layers || []
+      },
+      margin: { r: 0, t: 0, l: 0, b: 0 },
+      paper_bgcolor: "rgba(0,0,0,0)",
+      font: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: "#231F20" },
+      dragmode: "pan"
+    };
+
+    /* Batasi geseran peta agar tidak keluar dari cakupan data. Bila versi
+       plotly.js yang dipakai belum mengenal properti ini, ia diabaikan
+       tanpa menimbulkan galat. */
+    if (bounds) {
+      layout.mapbox.bounds = {
+        west: bounds.west, east: bounds.east,
+        south: bounds.south, north: bounds.north
+      };
+    }
+    return layout;
+  };
+
+  /*
+   * Hitung tingkat zoom terkecil yang masih menampilkan seluruh cakupan data.
+   *
+   * Web Mercator: pada zoom z, lebar dunia = 512 * 2^z piksel. Zoom yang pas
+   * mengisi lebar wadah dihitung dari perbandingan rentang bujur terhadap
+   * 360 derajat; hal serupa untuk lintang, memakai proyeksi Mercator.
+   *
+   * Diambil nilai TERKECIL dari keduanya, karena itulah zoom saat seluruh
+   * data baru muat di layar. Zoom di bawahnya akan menampilkan wilayah di
+   * luar cakupan data — persis yang ingin dicegah.
+   */
+  function mercatorY(lat) {
+    var r = lat * Math.PI / 180;
+    return Math.log(Math.tan(Math.PI / 4 + r / 2));
+  }
+
+  /*
+   * Perluas kotak pembatas ke utara-selatan agar rasio-nya sama dengan wadah.
+   *
+   * mapbox.bounds tidak mengizinkan tampilan keluar dari kotak. Kotak
+   * Indonesia jauh lebih lebar daripada tingginya; pada wadah yang relatif
+   * lebih tinggi, zoom terkecil yang diizinkan ditentukan oleh TINGGI kotak,
+   * sehingga ujung barat (Aceh) dan timur (Papua) terpotong. Dengan menambah
+   * lintang di atas dan bawah sampai rasionya pas, lebar kotaklah yang
+   * menentukan, dan seluruh Indonesia selalu terlihat.
+   */
+  function mercatorLat(y) {
+    return (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
+  }
+
+  H.fitBounds = function (el, bounds) {
+    var lebar = el.clientWidth || 800;
+    var tinggi = el.clientHeight || 460;
+    var spanX = Math.abs(bounds.east - bounds.west) * Math.PI / 180;
+    var yN = mercatorY(bounds.north), yS = mercatorY(bounds.south);
+    var perlu = spanX * tinggi / lebar;
+    if (perlu <= yN - yS) return bounds;
+    var tambah = (perlu - (yN - yS)) / 2;
+    return {
+      west: bounds.west, east: bounds.east,
+      north: Math.min(85, mercatorLat(yN + tambah)),
+      south: Math.max(-85, mercatorLat(yS - tambah))
+    };
+  };
+
+  H.zoomMinimum = function (el, bounds) {
+    var lebar = el.clientWidth || 800;
+    var tinggi = el.clientHeight || 460;
+
+    var spanLon = Math.abs(bounds.east - bounds.west);
+    var zLebar = Math.log2(lebar * 360 / (512 * spanLon));
+
+    var spanY = Math.abs(mercatorY(bounds.north) - mercatorY(bounds.south));
+    var zTinggi = Math.log2(tinggi * (2 * Math.PI) / (512 * spanY));
+
+    return Math.min(zLebar, zTinggi);
+  };
+
+  /*
+   * Kunci zoom agar tidak bisa diperkecil melampaui cakupan data.
+   *
+   * plotly.js tidak menyediakan pengaturan zoom minimum, sehingga dipakai
+   * pendekatan koreksi: setiap kali peta selesai digeser atau di-zoom,
+   * nilai zoom diperiksa dan dikembalikan bila terlalu kecil.
+   *
+   * `sedangKoreksi` mencegah relayout korektif memicu dirinya sendiri.
+   * Batas dihitung ulang saat ukuran jendela berubah, karena zoom minimum
+   * bergantung pada lebar wadah peta.
+   */
+  H.kunciZoomKeBatas = function (el, bounds) {
+    var minZoom = H.zoomMinimum(el, bounds);
+    var sedangKoreksi = false;
+
+    function koreksi(ev) {
+      if (sedangKoreksi) return;
+      var z = ev && ev["mapbox.zoom"];
+      if (typeof z !== "number" || z >= minZoom - 1e-3) return;
+      sedangKoreksi = true;
+      Plotly.relayout(el, { "mapbox.zoom": minZoom }).then(function () {
+        sedangKoreksi = false;
+      });
+    }
+
+    el.on("plotly_relayout", koreksi);
+
+    /*
+     * Hitung ulang batas zoom karena ukuran wadah berubah.
+     *
+     * Dipanggil dari event resize jendela DAN dari luar (masuk/keluar layar
+     * penuh). Layar penuh tidak selalu memicu resize jendela, dan kalaupun
+     * memicu, ukuran wadahnya belum tentu sudah final saat event itu menyala.
+     */
+    function hitungUlang() {
+      minZoom = H.zoomMinimum(el, bounds);
+      var kini = el._fullLayout && el._fullLayout.mapbox && el._fullLayout.mapbox.zoom;
+      if (typeof kini === "number" && kini < minZoom) {
+        Plotly.relayout(el, { "mapbox.zoom": minZoom });
+      }
+      return minZoom;
+    }
+
+    global.addEventListener("resize", hitungUlang);
+
+    /* Mengembalikan objek, bukan angka: pemanggil butuh nilai awal untuk
+       menyetel tampilan pertama, dan butuh cara memaksa hitung ulang. */
+    return { awal: minZoom, refresh: hitungUlang };
+  };
+
+  /* ------------------------------------------------------------ layar penuh --
+
+     Layar penuh dipasang pada WADAH, bukan pada elemen petanya. Kalau hanya
+     elemen peta yang dijadikan layar penuh, tombol putar, penggeser waktu,
+     dan legenda ikut hilang dari layar.
+
+     Peramban yang tidak mendukung Fullscreen API untuk elemen sembarang
+     (antara lain Safari di iPhone) tidak diberi jalur khusus: tombolnya
+     disembunyikan, bukan dibiarkan gagal saat diklik.
+  */
+
+  function elemenFullscreen() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  H.fullscreenDidukung = function (el) {
+    return !!(el && (el.requestFullscreen || el.webkitRequestFullscreen));
+  };
+
+  /*
+   * Pasang tombol layar penuh pada sebuah wadah.
+   *
+   *   opts.wadah   elemen yang dijadikan layar penuh
+   *   opts.tombol  tombol pemicu
+   *   opts.kelas   kelas CSS yang dipasang pada wadah selama layar penuh
+   *                (bawaan "is-fullscreen"); dipakai agar CSS tidak perlu
+   *                bergantung pada pseudo-class :fullscreen yang penulisan
+   *                berprefiksnya berbeda antar peramban
+   *   opts.label   { masuk, keluar } teks tombol pada kedua keadaan
+   *   opts.onUbah  dipanggil dengan (aktif: boolean) SETELAH ukuran wadah
+   *                stabil — tempat memanggil ulang penyesuaian ukuran plot
+   */
+  H.pasangFullscreen = function (opts) {
+    var wadah = opts.wadah;
+    var tombol = opts.tombol;
+    var kelas = opts.kelas || "is-fullscreen";
+    var label = opts.label || { masuk: "\u2921 Layar penuh", keluar: "\u2922 Keluar" };
+    if (!wadah || !tombol) return;
+
+    if (!H.fullscreenDidukung(wadah)) { tombol.hidden = true; return; }
+
+    tombol.addEventListener("click", function () {
+      var janji;
+      if (elemenFullscreen() === wadah) {
+        janji = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        janji = (wadah.requestFullscreen || wadah.webkitRequestFullscreen).call(wadah);
+      }
+      /* Permintaan layar penuh dapat ditolak peramban (mis. kebijakan izin).
+         Penolakan diabaikan diam-diam: halaman tetap berfungsi seperti biasa. */
+      if (janji && janji.catch) janji.catch(function () {});
+    });
+
+    function berubah() {
+      var aktif = elemenFullscreen() === wadah;
+      if (aktif) wadah.classList.add(kelas); else wadah.classList.remove(kelas);
+      tombol.setAttribute("aria-pressed", aktif ? "true" : "false");
+      tombol.textContent = aktif ? label.keluar : label.masuk;
+
+      /* Dua rangka tunda: ukuran wadah baru final setelah peramban selesai
+         menata ulang, bukan pada saat fullscreenchange menyala. */
+      global.requestAnimationFrame(function () {
+        global.requestAnimationFrame(function () {
+          if (opts.onUbah) opts.onUbah(aktif);
+        });
+      });
+    }
+
+    /* Tombol Esc keluar dari layar penuh tanpa melewati tombol di atas;
+       event inilah satu-satunya penanda keadaan yang dapat dipercaya. */
+    document.addEventListener("fullscreenchange", berubah);
+    document.addEventListener("webkitfullscreenchange", berubah);
+  };
+
+  /* Baris tabel Wilayah sungai per pulau (pemilik 2026-10-31), sama dengan sitemap.island_groups di builder:
+     urut `islands`, urutan baris di dalam pulau dipertahankan. Pulau tanpa WS tidak diberi baris; namanya
+     disebut sekali di bawah tabel (templat, pemilik 2026-11-28, I1). */
+  H.islandRows = function (basins, islands, cols, rowHtml) {
+    return islands.map(function (name) {
+      var rows = basins.filter(function (b) { return b.island === name; });
+      if (!rows.length) return "";
+      return '<tr class="ws-island"><th colspan="' + cols + '" scope="colgroup">' + H.esc(name) + "</th></tr>" +
+        rows.map(rowHtml).join("");
+    }).join("");
+  };
+
+  /* Tautan "Peta sungai" kecil di bawah nama WS; hanya tampil di ponsel, saat kolom Peta sungai disembunyikan
+     (portal.css .ws-peta, pemilik 2026-11-28, I1). Sama dengan templat fews.html.j2 / streamflow.html.j2. */
+  /* Cari lokasi "lintang, bujur" di peta (pemilik 2026-12-13): derajat desimal, lintang selatan negatif
+     (mis. -7.09, 110.92); "bujur, lintang" juga diterima bila angka pertama lebih dari 90. null bila bukan
+     koordinat. */
+  H.parseLatLon = function (s) {
+    var m = String(s || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m) return null;
+    var a = +m[1], b = +m[2], lat = a, lon = b;
+    if (Math.abs(a) > 90 && Math.abs(b) <= 90) { lat = b; lon = a; }
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+    return { lat: lat, lon: lon };
+  };
+
+  H.latLonText = function (pt) {
+    return "lintang " + pt.lat.toFixed(4) + ", bujur " + pt.lon.toFixed(4);
+  };
+
+  function inRings(rings, x, y) {          // genap-ganjil atas semua cincin satu poligon (lubang ikut)
+    var c = false;
+    rings.forEach(function (g) {
+      for (var i = 0, j = g.length - 1; i < g.length; j = i++) {
+        var xi = g[i][0], yi = g[i][1], xj = g[j][0], yj = g[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+      }
+    });
+    return c;
+  }
+
+  /* Fitur GeoJSON (Polygon/MultiPolygon, lon/lat) pertama yang memuat titik, atau null. */
+  H.featureAt = function (features, lon, lat) {
+    for (var i = 0; i < features.length; i++) {
+      var f = features[i], g = f && f.geometry;
+      if (!g) continue;
+      var polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+      for (var k = 0; k < polys.length; k++) if (inRings(polys[k], lon, lat)) return f;
+    }
+    return null;
+  };
+
+  /* Penanda titik yang dicari: satu jejak scattermapbox di akhir (diganti pada cari berikutnya). Lingkaran gelap
+     dengan isi putih, karena penanda mapbox tidak punya garis tepi. */
+  H.markPoint = function (el, pt) {
+    var tr = {
+      type: "scattermapbox", lat: [pt.lat, pt.lat], lon: [pt.lon, pt.lon], mode: "markers",
+      marker: { size: [17, 9], color: ["#231F20", "#ffffff"] },
+      text: [H.latLonText(pt), H.latLonText(pt)], hoverinfo: "text", showlegend: false
+    };
+    var del = el._hesTitik != null && el.data[el._hesTitik] ? Plotly.deleteTraces(el, el._hesTitik) : Promise.resolve();
+    return del.then(function () { return Plotly.addTraces(el, tr); }).then(function () { el._hesTitik = el.data.length - 1; });
+  };
+
+  /* Perbesar ke titik: zoom dulu, baru pusat (peta dikunci ke batas Indonesia, lihat map_daily.js zoomTo). */
+  H.zoomToPoint = function (el, pt, zoom) {
+    return Plotly.relayout(el, { "mapbox.zoom": zoom || 8 }).then(function () {
+      return Plotly.relayout(el, { "mapbox.center": { lon: pt.lon, lat: pt.lat } });
+    });
+  };
+
+  /* Tampilan awal peta nasional pada WS yang tersedia (pemilik 2026-12-14, "tampilan 4": tiga WS di Jawa Barat
+     tampak sebesar titik di peta seluruh Indonesia). boxes: [barat, selatan, timur, utara] tiap WS (bbox di
+     index.json); kotak gabungannya diperbesar dengan ruang di sekeliling (-0.6) dan zoom paling dekat 7.5 agar
+     wilayah sekitarnya ikut terlihat; tidak pernah lebih jauh dari minZoom (seluruh Indonesia). Hanya menghitung
+     {zoom, center} untuk layout SEBELUM newPlot (relayout sesudahnya, sebelum gaya peta dasar selesai dimuat,
+     gagal "reading 'version'", diuji 2026-12-14; lihat map_forecast.js). null = tampilan seluruh Indonesia. */
+  H.vistaKotak = function (el, boxes, minZoom) {
+    var b = (boxes || []).filter(function (x) { return x && x.length === 4; });
+    if (!b.length) return null;
+    var u = {
+      west: Math.min.apply(null, b.map(function (x) { return x[0]; })),
+      south: Math.min.apply(null, b.map(function (x) { return x[1]; })),
+      east: Math.max.apply(null, b.map(function (x) { return x[2]; })),
+      north: Math.max.apply(null, b.map(function (x) { return x[3]; }))
+    };
+    var z = Math.min(7.5, H.zoomMinimum(el, u) - 0.6);
+    if (!(z > minZoom)) return null;
+    return { zoom: z, center: { lon: (u.west + u.east) / 2, lat: (u.south + u.north) / 2 } };
+  };
+
+  H.wsMapLink = function (url) {
+    return '<small class="ws-peta"><a href="' + H.esc(url) + '" target="_blank" rel="noopener">Peta sungai →</a></small>';
+  };
+
+  /* Tulisan tingkat FEWS di deretan angka (pemilik 2026-12-23): di bawah waspada atau tidak tersedia = huruf biasa;
+     waspada, siaga, awas = tebal dan berwarna. top = indeks P.levels, -1 = tidak tersedia. */
+  H.fewsLevel = function (el, P, top) {
+    if (!el) return;
+    el.classList.toggle("fews-tinggi", top > 0);
+    el.classList.toggle("fews-biasa", top <= 0);
+    el.style.color = top > 0 ? P.text_colors[P.levels[top]] : "";
+  };
+
+  global.HES = H;
+})(window);
+
+/* Keterangan hujan sementara di bawah status FEWS (pemilik 2026-12-23, pilihan c untuk status awas dari hujan NOW).
+
+   Status tidak ditahan dan tidak diubah; pembaca diberi tahu bahwa jam-jam terakhirnya memakai GSMaP NOW, yang diganti
+   NRT beberapa jam kemudian. Tampil pada semua tingkat: status di bawah ambang pun dapat naik sesudah NRT masuk.
+   Label T0 dan last_ga_wib = AKHIR jam WIB: NRT sampai label 16, T0 label 20 -> hujan NOW pukul 16.00-20.00. */
+(function (global) {
+  "use strict";
+  function hours(s) {                    // "2026-12-23T20" -> jam sejak 1970; NaN bila bukan label jam
+    return /^\d{4}-\d\d-\d\dT\d\d/.test(String(s)) ? Date.parse(String(s).slice(0, 13) + ":00:00Z") / 36e5 : NaN;
+  }
+  /* basins: baris index.json atau [status.json] yang TIDAK terlambat. "" bila tidak ada jam NOW atau datanya tidak ada. */
+  global.fewsRainNote = function (basins) {
+    var from = null, to = null;
+    (basins || []).forEach(function (b) {
+      if (!(hours(b.t0_wib) > hours(b.last_ga_wib))) return;
+      if (from === null || hours(b.last_ga_wib) < hours(from)) from = b.last_ga_wib;
+      if (to === null || hours(b.t0_wib) > hours(to)) to = b.t0_wib;
+    });
+    if (from === null) return "";
+    return "Berdasarkan hujan sementara (GSMaP NOW) pukul " + String(from).slice(11, 13) + ".00–" + String(to).slice(11, 13) +
+      ".00 WIB. Status dapat berubah setelah data berikutnya masuk.";
+  };
+  global.setFewsRain = function (el, basins) {
+    if (!el) return;
+    el.textContent = global.fewsRainNote(basins);
+    el.hidden = !el.textContent;
+  };
+})(window);
+
+/* Grafik hujan harian 7 hari di Kondisi Daerah Saya (pemilik 2026-12-23), SVG tanpa Plotly.
+   HES.rainDays(meta, rows): meta = {dates: ["2026-12-23", ...], labels: [produk, ...]}, rows = [[mm per hari] per produk].
+   null = "tidak ada data" (kolom diarsir atau tanda –), tidak pernah batang setinggi 0. Angka lengkap ada di tabel;
+   ketuk, arahkan, atau fokuskan satu hari untuk membaca angkanya di bawah grafik (HES.rainDaysBind). */
+(function () {
+  "use strict";
+  var COLORS = ["#0077C0", "#C8601A"], NONE = "tidak ada data";       // lolos uji buta warna dan kontras, 2026-12-23
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  var W = 320, H = 150, L = 30, T = 14, B = 20;
+  function day(d) { return +d.slice(8, 10) + " " + MONTHS[+d.slice(5, 7) - 1]; }
+  function empty(v) { return v === null || v === undefined; }
+  function mm(v) { return empty(v) ? NONE : HES.num(v) + " mm"; }
+  /* Batas atas sumbu yang bulat: 1, 2, atau 5 kali kelipatan 10, sedikitnya 10 mm. */
+  function ceil(v) {
+    var p = Math.pow(10, Math.floor(Math.log(Math.max(v, 10)) / Math.LN10)), k = [1, 2, 5, 10], i;
+    for (i = 0; i < 4; i++) if (k[i] * p >= v) return Math.max(10, k[i] * p);
+  }
+  function sentence(meta, rows, i) {
+    return day(meta.dates[i]) + ": " + meta.labels.map(function (l, j) { return l + " " + mm(rows[j][i]); }).join("; ") + ".";
+  }
+  HES.rainDays = function (meta, rows) {
+    if (!meta || !rows) return "";
+    var esc = HES.esc, n = meta.dates.length, all = [].concat.apply([], rows).filter(function (v) { return !empty(v); });
+    var top = ceil(Math.max.apply(null, all.concat([0]))), slot = (W - L) / n, bw = Math.min(14, (slot - 10) / rows.length);
+    var y = function (v) { return T + (H - T - B) * (1 - v / top); }, base = y(0), s = "";
+    [0, top / 2, top].forEach(function (v) {
+      s += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" class="rd-grid"/><text x="' + (L - 5) + '" y="' + (y(v) + 3) +
+        '" text-anchor="end">' + v + "</text>";
+    });
+    meta.dates.forEach(function (d, i) {
+      var x = L + slot * i, mid = x + slot / 2, x0 = mid - (rows.length * bw + (rows.length - 1) * 2) / 2;
+      if (rows.every(function (r) { return empty(r[i]); })) {
+        s += '<rect x="' + (x + 3) + '" y="' + T + '" width="' + (slot - 6) + '" height="' + (base - T) + '" class="rd-kosong"/>' +
+          '<text transform="translate(' + (mid + 3) + " " + ((T + base) / 2) + ') rotate(-90)" text-anchor="middle">' + NONE + "</text>";
+      } else {
+        rows.forEach(function (r, j) {
+          var v = r[i], bx = x0 + j * (bw + 2), h = empty(v) ? 0 : base - y(v), q = Math.min(3, h);
+          if (empty(v)) s += '<text x="' + (bx + bw / 2) + '" y="' + (base - 3) + '" text-anchor="middle">–</text>';
+          else if (v > 0) s += '<path fill="' + COLORS[j] + '" d="M' + bx + " " + base + "v" + -(h - q) + "q0 " + -q + " " + q + " " + -q + "h" + (bw - 2 * q) +
+            "q" + q + " 0 " + q + " " + q + "v" + (h - q) + 'z"/>';
+        });
+      }
+      s += '<text x="' + mid + '" y="' + (H - 5) + '" text-anchor="middle">' + (i === 0 || d.slice(8) === "01" ? day(d) : +d.slice(8, 10)) + "</text>" +
+        '<rect class="rd-hari" x="' + x + '" y="0" width="' + slot + '" height="' + H + '" tabindex="0" role="button" data-i="' + i + '" aria-label="' +
+        esc(sentence(meta, rows, i)) + '"/>';
+    });
+    return '<div class="rd"><ul class="rd-legenda">' + meta.labels.map(function (l, j) {
+      return '<li><i style="background:' + COLORS[j] + '"></i>' + esc(l) + "</li>"; }).join("") + "</ul>" +
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Hujan harian ' + n + ' hari terakhir dalam milimeter">' + s + "</svg>" +
+      '<p class="rd-baca" aria-live="polite">' + esc(sentence(meta, rows, n - 1)) + "</p>" +
+      '<details><summary>Angka harian (mm)</summary><table class="dk-tabel"><thead><tr><th>Laporan</th>' +
+      meta.labels.map(function (l) { return "<th>" + esc(l.replace("GSMaP ", "")) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      meta.dates.map(function (d, i) { return "<tr><td>" + day(d) + "</td>" + rows.map(function (r) {
+        return "<td>" + (empty(r[i]) ? NONE : HES.num(r[i])) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></details></div>";
+  };
+  /* Satu pendengar untuk wadah kartu: kartu digambar ulang saat data FEWS datang. */
+  HES.rainDaysBind = function (root) {
+    function read(e) {
+      var r = e.target.closest && e.target.closest(".rd-hari"); if (!r) return;
+      r.closest(".rd").querySelector(".rd-baca").textContent = r.getAttribute("aria-label");
+    }
+    ["mouseover", "click", "focusin"].forEach(function (t) { root.addEventListener(t, read); });
+  };
+})();
+
+/* Kartu kondisi satu kabupaten/kota, dipakai /daerah/?kab=... dan halaman tetap /daerah/<slug>/.
+   - null = "tidak ada data", tidak pernah 0. Gagal memuat = pesan, tidak pernah "normal".
+   - Umur tiap bagian dihitung terhadap jam pengunjung.
+   HES.daerahKartu(P, box) -> {show(id, berkas provinsi), stop()}. */
+HES.daerahKartu = function (P, box) {
+  "use strict";
+  var esc = HES.esc, NONE = "tidak ada data", turn = 0;
+
+  function mm(v) { return v === null || v === undefined ? NONE : HES.num(v) + " mm"; }
+  function ageH(end) { return (Date.now() - new Date(end).getTime()) / 36e5; }
+  function isOld(m) { return !(ageH(m.end) <= m.max_age_h); }              // waktu tak terbaca = lama
+
+  /* fetch dengan batas waktu: jaringan yang menggantung tidak meninggalkan "Memuat" selamanya. */
+  function load(url) {
+    return Promise.race([HES.fetchJSON(url), new Promise(function (_, no) {
+      setTimeout(function () { no(new Error("batas waktu")); }, P.timeout_s * 1000);
+    })]);
+  }
+
+  function card(key, title, big, body, time, old) {
+    return '<article class="panel dk-k' + (old ? " is-old" : "") + '" data-k="' + key + '"><h3>' + title + "</h3>" +
+      (big ? '<p class="dk-big">' + big + "</p>" : "") + body +
+      (time ? '<p class="dk-waktu">' + time + "</p>" : "") +
+      (old ? '<p class="dk-lama">Data belum diperbarui</p>' : "") + "</article>";
+  }
+  function p(t) { return "<p>" + t + "</p>"; }
+
+  function rain(D, k) {
+    var i, best = -1;
+    for (i = 0; i < D.rain.length; i++) if (D.rain[i].end) { best = i; break; }
+    if (best < 0) return card("hujan", "Hujan harian terakhir", NONE, "", "", false);
+    var m = D.rain[best], old = isOld(m);
+    // "Kemarin" hanya bila laporan berakhir pukul 07.00 hari ini (WIB); selain itu tanggalnya yang bicara.
+    var wib = function (t) { return new Date(t + 7 * 36e5).toISOString().slice(0, 10); };
+    var fresh = wib(Date.now()) === wib(new Date(m.end).getTime());
+    var period = function (x) { return x.end && x.end !== m.end ? "<small>" + esc(x.period) + "</small>" : ""; };
+    // Angka utama dari kedua produk config.MAIN_RAIN_PRODUCTS (pemilik 2026-12-23); produk lain kecil di bawahnya.
+    var main = D.rain.map(function (x, j) {
+      return !x.main ? "" : '<p class="dk-big">' + (x.end ? mm(k.rain[j]) : NONE) + " <small>" + esc(x.label) + "</small></p>" +
+        (period(x) ? '<p class="dk-waktu">' + esc(x.period) + "</p>" : "");
+    }).join("");
+    var rows = D.rain.map(function (x, j) {
+      return x.main ? "" : "<tr><td>" + esc(x.label) + period(x) + "</td><td>" + (x.end ? mm(k.rain[j]) : NONE) + "</td></tr>";
+    }).join("");
+    return card("hujan", fresh ? "Hujan kemarin" : "Hujan harian terakhir", "",
+      main + p("Rata-rata wilayah menurut satelit. Tiap produk bisa berbeda jauh.") +
+      (rows ? '<table class="dk-tabel"><tbody>' + rows + "</tbody></table>" : ""), esc(m.period), old);
+  }
+
+  function rainWeek(D, k) {
+    var m = D.rain_days;
+    if (!m) return "";
+    return card("hujan7", "Hujan " + m.dates.length + " hari terakhir", k.rain_days ? "" : NONE, HES.rainDays(m, k.rain_days),
+      "Tanggal laporan: 24 jam sampai pukul 07.00 WIB hari itu", false);
+  }
+
+  function dasarian(D, k) {
+    var m = D.dasarian, t = "Dasarian terhadap normal", v = k.dasarian;
+    if (!m || !v || v[0] === null) return card("dasarian", t, NONE, "", m ? "Dasarian " + esc(m.label) : "", m && isOld(m));
+    var big = v[2] === null ? mm(v[0]) : esc(HES.labelOf(P.sifat, v[2]).replace(/\s*\(.*$/, "")) + " <small>" + v[2] + "% dari normal</small>";
+    var body = v[2] === null ? p("Pembanding normal: " + NONE + ".")
+      : p("Hujan " + mm(v[0]) + "; rerata dasarian yang sama " + esc(m.ref_years) + " " + mm(v[1]) + ".");
+    return card("dasarian", t, big, body, "Dasarian " + esc(m.label) + " · " + esc(m.product), isOld(m));
+  }
+
+  function forecast(D, k) {
+    var m = D.forecast, v = k.forecast, t = "Prakiraan " + (m ? m.hours : 72) + " jam";
+    if (!m || !v) return card("prakiraan", t, NONE, "", "", false);
+    var top = Math.max.apply(null, v.steps.map(function (s) { return s[2] || 0; }).concat([1]));
+    var rows = v.steps.map(function (s, i) {
+      var past = new Date(m.steps[i][1]).getTime() <= Date.now(), w = function (x) { return (100 * (x || 0) / top).toFixed(1) + "%"; };
+      return '<li class="' + (past ? "is-past" : "") + '"><span>' + esc(m.steps[i][0]) + (past ? " (lewat)" : "") + "</span>" +
+        '<span class="dk-bar" aria-hidden="true"><i style="width:' + w(s[2]) + '"></i><b style="width:' + w(s[0]) + '"></b></span>' +
+        "<span>" + (s[0] === null ? NONE : HES.num(s[0])) + "</span></li>";
+    }).join("");
+    return card("prakiraan", t, mm(v.total[0]),
+      p("Jumlah rata-rata wilayah " + esc(m.span) + ". Sebagian besar prakiraan antara " + mm(v.total[1]) + " dan " +
+        mm(v.total[2]) + " (P10–P90 dari " + m.members + " <em lang=\"en\">member</em>).") +
+      "<details><summary>Rincian per " + m.period_hours + " jam (mm)</summary><ul class=\"dk-steps\">" + rows +
+      "</ul><p class=\"fc-small\">Batang gelap = rerata, batang muda = sampai P90.</p></details>",
+      "Prakiraan dibuat dari data " + esc(m.run), isOld(m));
+  }
+
+  function smc(D, k) {
+    var m = D.smc, v = k.smc, t = "Kelembapan tanah";
+    if (!m) return card("tanah", t, NONE, "", "", false);
+    if (!v || v[0] === null) {
+      return card("tanah", t, NONE, p("Satelit tidak dapat mengukurnya di sebagian pesisir dan pulau kecil."),
+        "Bulan " + esc(m.label), isOld(m));
+    }
+    var a = v[2], note = a === null ? "Pembanding normal: " + NONE + "."
+      : a === 0 ? "Sama dengan normal 2012–2021."
+      : HES.num(Math.abs(a)) + " poin persen di " + (a < 0 ? "bawah" : "atas") + " normal 2012–2021 (" + HES.num(v[1]) + "%).";
+    return card("tanah", t, HES.num(v[0]) + "% <small>volume</small>", p(note), "Rata-rata bulan " + esc(m.label), isOld(m));
+  }
+
+  /* Status FEWS bukan jaminan aman (pemilik 2026-12-23): catatan tepat di bawah tiap status, lalu tautan muka air
+     resmi wilayah sungainya; data terlambat atau gagal = "Status tidak tersedia", tanpa status terakhir. */
+  function fewsStatus(level, small, detail) {
+    var top = P.levels.indexOf(level), F = P.fews;
+    return '<p class="' + (top > 0 ? 'dk-big" style="color:' + F.text_colors[level] : "dk-status") + '">' +
+      esc(top > 0 ? level : top === 0 ? F.normal_status : F.unavailable) + "</p>" +
+      '<p class="fews-catatan">' + esc(P.fews_caution) + "</p>" + (detail || "") + (small ? '<p class="dk-waktu">' + small + "</p>" : "");
+  }
+  function official(basin) {
+    var o = P.fews_official[basin];
+    return o ? '<ul class="fews-resmi"><li><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.label) + "&nbsp;↗</a>" +
+      (o.note ? " <small>" + esc(o.note) + "</small>" : "") + "</li></ul>" : "";
+  }
+  /* Ruas di daerah ini, lalu tingkat tertinggi seluruh wilayah sungai bila lebih tinggi: kenaikan di hulu bisa sampai
+     ke daerah ini kemudian. */
+  function fewsHere(h, b) {
+    var up = P.levels.slice(1).reverse().filter(function (l) { return h.levels[l]; });
+    var text = up.length ? up.map(function (l) { return HES.num(h.levels[l], 0) + " ruas " + l; }).join(", ") + " dari " + HES.num(h.n, 0) + " ruas di daerah ini"
+      : "Dari " + HES.num(h.n, 0) + " ruas di daerah ini, tidak ada yang mencapai ambang waspada";
+    var more = P.levels.indexOf(b.highest) > P.levels.indexOf(h.highest);
+    return p(text + (h.names.length ? " (" + (up.length > 1 ? h.highest + ": " : "") + esc(h.names.join(", ")) + ")" : "") + ".") +
+      (more ? '<p class="dk-hulu">Di bagian lain ' + esc(b.label) + " ada ruas <strong>" + esc(b.highest) +
+        "</strong>. Kenaikan di hulu bisa sampai ke daerah ini kemudian.</p>" : "");
+  }
+  function fewsCard(k, idx, failed, id) {
+    var whole = false, t = "Peringatan dini banjir (FEWS)", link = '<p><a href="' + esc(P.fews_url) + '">Buka halaman FEWS</a></p>';
+    if (!k.fews) return card("fews", t, "", fewsStatus("") + link, "", false);
+    if (!k.fews.length) return card("fews", t, "Belum tercakup", p("Daerah ini belum masuk wilayah sungai yang dipantau FEWS. Ikuti BPBD setempat."), "", false);
+    if (!idx && !failed) return card("fews", t, "Memuat…", "", "", false);
+    var body = k.fews.map(function (c) {
+      var b = ((idx && idx.basins) || []).filter(function (x) { return x.basin === c[0]; })[0];
+      var t0 = b ? String(b.t0_wib).slice(0, 13) : "", ok = b && ageH(t0 + ":00:00+07:00") <= P.fews_max_age_h;
+      var time = ok ? "Awal prediksi " + t0.slice(8, 10) + "/" + t0.slice(5, 7) + "/" + t0.slice(0, 4) + " " + t0.slice(11, 13) + ".00 WIB"
+        : (b ? "Hasil model terlambat diperbarui." : "Data tidak dapat dimuat.") + " Ini tidak berarti aman.";
+      var rain = ok ? fewsRainNote([b]) : "";
+      // Status dari ruas di daerah ini (pemilik 2026-12-24); tanpa rinciannya, status seluruh wilayah sungai.
+      var here = ok && b.regions ? b.regions[id] : null;
+      if (ok && !here) whole = true;
+      return '<div class="dk-ws">' + "<p><strong>" + esc(b ? b.label : P.fews_names[c[0]] || c[0]) + "</strong> · mencakup " + c[1] + "% luas daerah</p>" +
+        fewsStatus(ok ? (here || b).highest : "", time, here ? fewsHere(here, b) : "") + (rain ? '<p class="fews-hujan">' + esc(rain) + "</p>" : "") + official(c[0]) + "</div>";
+    }).join("");
+    return card("fews", t, "", body + p(whole ? "Status = tingkat tertinggi di seluruh wilayah sungai, belum tentu di daerah ini."
+      : "Status = tingkat tertinggi dari ruas sungai model di daerah ini. Sungai kecil bisa tidak tercakup.") + link, "", false);
+  }
+
+  function show(id, file) {
+    var mine = ++turn;
+    box.innerHTML = card("muat", "Memuat data…", "", "", "", false);
+    load(P.data_base + file + ".json").then(function (D) {
+      if (mine !== turn) return;
+      var k = D.kab[id];
+      if (!k) throw new Error("wilayah tidak ada di berkas");
+      var draw = function (idx, failed) {
+        box.innerHTML = rain(D, k) + rainWeek(D, k) + forecast(D, k) + fewsCard(k, idx, failed, id) + dasarian(D, k) + smc(D, k);
+      };
+      draw(null, !P.fews_index);
+      if (k.fews && k.fews.length && P.fews_index) {
+        load(P.fews_index).then(function (idx) { if (mine === turn) draw(idx, false); },
+          function () { if (mine === turn) draw(null, true); });
+      }
+    }).catch(function () {
+      if (mine === turn) box.innerHTML = card("gagal", "Data tidak dapat dimuat", "", p("Periksa sambungan internet, lalu muat ulang halaman ini."), "", false);
+    });
+  }
+  HES.rainDaysBind(box);
+  return { show: show, stop: function () { turn++; } };
+};
+
+/* Halaman tetap /daerah/<slug>/ (pemilik 2026-12-24). Builder: heslab/builders/region_pages.py. */
+(function () {
+  "use strict";
+  var P = HES.payload(), late = document.getElementById("dt-lama");
+  if (late) late.hidden = (Date.now() - new Date(late.getAttribute("data-end")).getTime()) / 36e5 <= +late.getAttribute("data-max-age-h");
+  HES.daerahKartu(P, document.getElementById("dk-kartu")).show(P.id, P.file);
+})();
+</script>
+</body>
+</html>
+<!-- heslab-content: 734f86c4e4152bbf -->

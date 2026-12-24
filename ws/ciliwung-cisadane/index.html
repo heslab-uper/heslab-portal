@@ -1110,6 +1110,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
+.dk-k .dk-hulu { border-left: 3px solid var(--line); padding-left: var(--sp-2); }
 .dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
 .dk-steps li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; gap: var(--sp-2); align-items: center; padding: 2px 0; }
 .dk-steps li > span:last-child { text-align: right; }
@@ -1218,6 +1219,14 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .ws-artikel { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
 .ws-artikel li { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); }
 .ws-artikel small { color: var(--muted); white-space: nowrap; }
+/* Halaman tetap per kabupaten/kota (pemilik 2026-12-24) */
+.dt-bulan { width: 100%; max-width: 34rem; border-collapse: collapse; font-size: var(--step--1); margin: 0 0 var(--sp-4); }
+.dt-bulan caption { text-align: left; color: var(--muted); padding-bottom: var(--sp-2); }
+.dt-bulan th { text-align: left; font-weight: 500; width: 6.5rem; padding: 3px 0; }
+.dt-bulan .num { text-align: right; width: 3rem; font-variant-numeric: tabular-nums; }
+.dt-batang i { display: block; height: 12px; background: var(--river-500); border-radius: 0 3px 3px 0; }
+.dk-tetap { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.dk-tetap a { display: block; padding: var(--sp-2) 0; }
 #ws-status p { margin: 0 0 var(--sp-2); }
 #ws-status .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
 #ws-rain-late { font-weight: 600; color: var(--alert); }
@@ -1386,31 +1395,31 @@ gtag('config', 'G-Z0TXGDFW5L');
           <tr><th class="num" scope="col">NRT v9</th><th class="num" scope="col">NRT v8</th><th class="num" scope="col">NRT v9</th><th class="num" scope="col">NRT v8</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="../../daerah/?kab=kab_173">Kota Adm. Jakarta Barat</a></td>
+          <tr><td><a href="../../daerah/kota-jakarta-barat/">Kota Adm. Jakarta Barat</a></td>
 <td class="num">0,3</td><td class="num">1,2</td><td class="num">173,9</td><td class="num">61,8</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_174">Kota Adm. Jakarta Pusat</a></td>
+          <tr><td><a href="../../daerah/kota-jakarta-pusat/">Kota Adm. Jakarta Pusat</a></td>
 <td class="num">0,0</td><td class="num">0,0</td><td class="num">180,4</td><td class="num">59,9</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_175">Kota Adm. Jakarta Selatan</a></td>
+          <tr><td><a href="../../daerah/kota-jakarta-selatan/">Kota Adm. Jakarta Selatan</a></td>
 <td class="num">0,0</td><td class="num">0,3</td><td class="num">93,0</td><td class="num">67,4</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_176">Kota Adm. Jakarta Timur</a></td>
+          <tr><td><a href="../../daerah/kota-jakarta-timur/">Kota Adm. Jakarta Timur</a></td>
 <td class="num">0,0</td><td class="num">0,0</td><td class="num">102,0</td><td class="num">65,9</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_177">Kota Adm. Jakarta Utara</a></td>
+          <tr><td><a href="../../daerah/kota-jakarta-utara/">Kota Adm. Jakarta Utara</a></td>
 <td class="num">0,0</td><td class="num">0,2</td><td class="num">176,8</td><td class="num">56,6</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_045">Kab. Bekasi</a></td>
+          <tr><td><a href="../../daerah/kabupaten-bekasi/">Kab. Bekasi</a></td>
 <td class="num">0,0</td><td class="num">0,0</td><td class="num">199,8</td><td class="num">122,4</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_189">Kota Bekasi</a></td>
+          <tr><td><a href="../../daerah/kota-bekasi/">Kota Bekasi</a></td>
 <td class="num">0,0</td><td class="num">0,0</td><td class="num">109,3</td><td class="num">87,6</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_063">Kab. Bogor</a></td>
+          <tr><td><a href="../../daerah/kabupaten-bogor/">Kab. Bogor</a></td>
 <td class="num">0,3</td><td class="num">0,3</td><td class="num">157,9</td><td class="num">126,9</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_195">Kota Bogor</a></td>
+          <tr><td><a href="../../daerah/kota-bogor/">Kota Bogor</a></td>
 <td class="num">0,0</td><td class="num">0,0</td><td class="num">107,6</td><td class="num">100,1</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_202">Kota Depok</a></td>
+          <tr><td><a href="../../daerah/kota-depok/">Kota Depok</a></td>
 <td class="num">0,2</td><td class="num">0,2</td><td class="num">102,9</td><td class="num">83,3</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_483">Kab. Tangerang</a></td>
+          <tr><td><a href="../../daerah/kabupaten-tangerang/">Kab. Tangerang</a></td>
 <td class="num">2,9</td><td class="num">3,6</td><td class="num">149,7</td><td class="num">74,3</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_258">Kota Tangerang</a></td>
+          <tr><td><a href="../../daerah/kota-tangerang/">Kota Tangerang</a></td>
 <td class="num">2,1</td><td class="num">3,6</td><td class="num">224,8</td><td class="num">58,0</td></tr>
-          <tr><td><a href="../../daerah/?kab=kab_259">Kota Tangerang Selatan</a></td>
+          <tr><td><a href="../../daerah/kota-tangerang-selatan/">Kota Tangerang Selatan</a></td>
 <td class="num">0,5</td><td class="num">1,0</td><td class="num">126,3</td><td class="num">70,0</td></tr>
         </tbody>
       </table>
@@ -1552,7 +1561,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 24-12-2026 07:09 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 24-12-2026 09:10 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2245,4 +2254,4 @@ gtag('config', 'G-Z0TXGDFW5L');
 </script>
 </body>
 </html>
-<!-- heslab-content: a78c2fc0bd1b50c6 -->
+<!-- heslab-content: 5237c972c68dd406 -->
