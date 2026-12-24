@@ -1207,6 +1207,30 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   .mainnav a { font-size: 0.8125rem; }
 }
 
+/* Halaman ringkas wilayah sungai /ws/<slug>/ (pemilik 2026-12-24) */
+.ws-sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; }
+.ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ws-kecil, .ws-fakta small { font-size: var(--step--1); color: var(--muted); }
+.ws-gambar { display: block; width: 100%; max-width: 560px; height: auto; }
+.ws-fakta { display: grid; gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; }
+.ws-fakta dt { font-weight: 600; }
+.ws-fakta dd { margin: 0 0 var(--sp-2); }
+.ws-artikel { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+.ws-artikel li { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); }
+.ws-artikel small { color: var(--muted); white-space: nowrap; }
+#ws-status p { margin: 0 0 var(--sp-2); }
+#ws-status .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+#ws-rain-late { font-weight: 600; color: var(--alert); }
+.panel details { margin: var(--sp-3) 0; }
+@media (max-width: 560px) {
+  .data.ws-rapat th, .data.ws-rapat td { padding: var(--sp-2) 3px; font-size: 0.75rem; letter-spacing: 0; }
+  .data.ws-rapat th { font-size: 0.6875rem; }
+  .data.ws-rapat th:first-child, .data.ws-rapat td:first-child { padding-left: 0; }
+  .data.ws-rapat .ws-sw { width: 10px; height: 10px; margin-right: 4px; }
+}
+.ws-ringkas { margin: var(--sp-2) 0 0; }
+@media (min-width: 720px) { .ws-fakta { grid-template-columns: 11rem 1fr; } }
+
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0TXGDFW5L"></script>
@@ -1468,7 +1492,7 @@ aria-current="true">Prakiraan Debit</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 22:08 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 24-12-2026 07:08 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2138,4 +2162,4 @@ aria-current="true">Prakiraan Debit</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: d322bd8ac1c9764b -->
+<!-- heslab-content: b6500d70a6c88396 -->
