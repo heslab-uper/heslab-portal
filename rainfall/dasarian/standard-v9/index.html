@@ -1110,6 +1110,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
+.dk-k .dk-hulu { border-left: 3px solid var(--line); padding-left: var(--sp-2); }
 .dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
 .dk-steps li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; gap: var(--sp-2); align-items: center; padding: 2px 0; }
 .dk-steps li > span:last-child { text-align: right; }
@@ -1206,6 +1207,38 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   .mainnav { column-gap: var(--sp-3); }
   .mainnav a { font-size: 0.8125rem; }
 }
+
+/* Halaman ringkas wilayah sungai /ws/<slug>/ (pemilik 2026-12-24) */
+.ws-sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; }
+.ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ws-kecil, .ws-fakta small { font-size: var(--step--1); color: var(--muted); }
+.ws-gambar { display: block; width: 100%; max-width: 560px; height: auto; }
+.ws-fakta { display: grid; gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; }
+.ws-fakta dt { font-weight: 600; }
+.ws-fakta dd { margin: 0 0 var(--sp-2); }
+.ws-artikel { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+.ws-artikel li { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); }
+.ws-artikel small { color: var(--muted); white-space: nowrap; }
+/* Halaman tetap per kabupaten/kota (pemilik 2026-12-24) */
+.dt-bulan { width: 100%; max-width: 34rem; border-collapse: collapse; font-size: var(--step--1); margin: 0 0 var(--sp-4); }
+.dt-bulan caption { text-align: left; color: var(--muted); padding-bottom: var(--sp-2); }
+.dt-bulan th { text-align: left; font-weight: 500; width: 6.5rem; padding: 3px 0; }
+.dt-bulan .num { text-align: right; width: 3rem; font-variant-numeric: tabular-nums; }
+.dt-batang i { display: block; height: 12px; background: var(--river-500); border-radius: 0 3px 3px 0; }
+.dk-tetap { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.dk-tetap a { display: block; padding: var(--sp-2) 0; }
+#ws-status p { margin: 0 0 var(--sp-2); }
+#ws-status .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+#ws-rain-late { font-weight: 600; color: var(--alert); }
+.panel details { margin: var(--sp-3) 0; }
+@media (max-width: 560px) {
+  .data.ws-rapat th, .data.ws-rapat td { padding: var(--sp-2) 3px; font-size: 0.75rem; letter-spacing: 0; }
+  .data.ws-rapat th { font-size: 0.6875rem; }
+  .data.ws-rapat th:first-child, .data.ws-rapat td:first-child { padding-left: 0; }
+  .data.ws-rapat .ws-sw { width: 10px; height: 10px; margin-right: 4px; }
+}
+.ws-ringkas { margin: var(--sp-2) 0 0; }
+@media (min-width: 720px) { .ws-fakta { grid-template-columns: 11rem 1fr; } }
 
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../assets/img/icon-192.png">
@@ -1325,9 +1358,9 @@ aria-current="true">Pemantauan Hujan</a>
   <nav class="subnav" aria-label="Halaman lain di modul ini">
 <a href="../../../rainfall/index.html">Animasi hujan jam-jaman</a><a href="../../../rainfall/harian/index.html">Laporan hujan harian</a><a href="../../../rainfall/dasarian/index.html" aria-current="page">Hujan dasarian</a><a href="../../../rainfall/prakiraan/index.html">Prakiraan hujan 72 jam</a>  </nav>
   <div class="note note--warn" id="stale-note" role="status" hidden
-       data-end="2026-12-21T07:00+07:00" data-max-age-h="120">
+       data-end="2026-12-22T07:00+07:00" data-max-age-h="120">
     <strong>Data belum diperbarui.</strong>
-    Data di halaman ini berakhir 21 Des 2026 07.00 WIB, <span data-age></span>
+    Data di halaman ini berakhir 22 Des 2026 07.00 WIB, <span data-age></span>
     yang lalu, melewati jadwal pembaruannya. Angka di bawah bukan kondisi terkini.
   </div>
 </div>
@@ -1529,7 +1562,7 @@ aria-current="true">Pemantauan Hujan</a>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 23-12-2026 23:45 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 24-12-2026 11:46 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -3088,4 +3121,4 @@ aria-current="true">Pemantauan Hujan</a>
 </script>
 </body>
 </html>
-<!-- heslab-content: b833cdcea0901137 -->
+<!-- heslab-content: 99348e334d8e7582 -->
