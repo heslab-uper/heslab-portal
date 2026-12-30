@@ -23,7 +23,7 @@
       "note": "produk=semua"
     },
     "rainfall-animation": {
-      "last_build_wib": "2026-12-30T08:11:02+07:00",
+      "last_build_wib": "2026-12-30T08:41:05+07:00",
       "pages": [
         "rainfall"
       ],
@@ -54,7 +54,7 @@
       "note": "produk=semua"
     },
     "rainfall-forecast": {
-      "last_build_wib": "2026-12-30T08:07:15+07:00",
+      "last_build_wib": "2026-12-30T08:37:20+07:00",
       "pages": [
         "rainfall-forecast"
       ],
@@ -71,7 +71,7 @@
       "note": "produk=semua"
     },
     "fews": {
-      "last_build_wib": "2026-12-30T08:07:58+07:00",
+      "last_build_wib": "2026-12-30T08:38:02+07:00",
       "pages": [
         "fews",
         "fews-ws_ciliwung_cisadane",
@@ -81,7 +81,7 @@
       "note": "produk=semua"
     },
     "streamflow": {
-      "last_build_wib": "2026-12-30T08:08:40+07:00",
+      "last_build_wib": "2026-12-30T08:38:47+07:00",
       "pages": [
         "streamflow",
         "streamflow-ws_ciliwung_cisadane",
@@ -91,7 +91,7 @@
       "note": "produk=semua"
     },
     "historis": {
-      "last_build_wib": "2026-12-30T08:09:24+07:00",
+      "last_build_wib": "2026-12-30T08:39:31+07:00",
       "pages": [
         "historis",
         "historis-ws_ciliwung_cisadane",
@@ -115,7 +115,7 @@
       "note": "produk=semua"
     },
     "daerah": {
-      "last_build_wib": "2026-12-30T08:10:09+07:00",
+      "last_build_wib": "2026-12-30T08:40:19+07:00",
       "pages": [
         "daerah",
         "daerah-kab_189",
@@ -152,7 +152,7 @@
       "note": "produk=semua"
     },
     "ws": {
-      "last_build_wib": "2026-12-30T08:10:09+07:00",
+      "last_build_wib": "2026-12-30T08:40:20+07:00",
       "pages": [
         "ws",
         "ws-ws_ciliwung_cisadane"
