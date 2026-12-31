@@ -24,6 +24,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* PENGECUALIAN SEMENTARA (pemilik 2026-12-31): salinan beku portal.css sebelum ukuran huruf baru, HANYA untuk 30 halaman
+   daerah tetap yang sedang diuji sampai sekitar 21 Januari 2027. Jangan disunting. Untuk mengakhirinya: hapus berkas ini
+   dan baris css=... di heslab/builders/region_pages.py. */
 /* ==========================================================================
    HESLab Portal — lembar gaya tunggal.
    Berkas ini di-inline ke dalam setiap HTML oleh rendering.py, sehingga tiap
@@ -1239,6 +1242,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 }
 .ws-ringkas { margin: var(--sp-2) 0 0; }
 @media (min-width: 720px) { .ws-fakta { grid-template-columns: 11rem 1fr; } }
+.foot__versi { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; font-size: .85em; }   /* dulu gaya sebaris di base.html.j2 */
 
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
@@ -1488,13 +1492,13 @@ gtag('config', 'G-Z0TXGDFW5L');
       </div>
     </div>
     <p class="foot__legal" style="margin-bottom:.25rem;letter-spacing:.06em">
-      <span style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;font-size:.85em">
+      <span class="foot__versi">
         Berilmu · Bermanfaat · Berdampak</span>
     </p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 31-12-2026 11:42 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 31-12-2026 22:10 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2367,4 +2371,4 @@ HES.daerahKartu = function (P, box) {
 </script>
 </body>
 </html>
-<!-- heslab-content: 08f840dd1ecfecf0 -->
+<!-- heslab-content: 524a7ab0cf4e1496 -->

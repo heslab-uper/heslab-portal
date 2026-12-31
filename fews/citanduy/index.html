@@ -81,13 +81,18 @@
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  /* Ukuran */
-  --step--1: 0.8125rem;
-  --step-0:  0.9375rem;
-  --step-1:  1.125rem;
-  --step-2:  1.4375rem;
-  --step-3:  1.875rem;
-  --step-4:  2.5rem;
+  /* Ukuran huruf (pemilik 2026-12-31): satu tempat, rem agar mengikuti setelan pengguna, tidak ada di bawah 14 px.
+     Nilai layar lebar di @media di bawah :root ini. fs = ukuran, lh = tinggi baris. */
+  --fs-body:  1rem;       --lh-body:  1.55;   /* teks isi, isi kartu, daftar, tautan */
+  --fs-table: 0.9375rem;  --lh-table: 1.45;   /* isi tabel */
+  --fs-note:  0.875rem;   --lh-note:  1.5;    /* keterangan, sumber, catatan, legenda */
+  --fs-label: 0.875rem;   --lh-label: 1.4;    /* label, remah roti */
+  --fs-h1:    1.875rem;   --lh-h1:    1.1;
+  --fs-h2:    1.5rem;     --lh-h2:    1.2;
+  --fs-h3:    1.1875rem;  --lh-h3:    1.3;
+  --fs-angka: 1.875rem;                       /* angka utama di kartu dan panel rincian */
+  --measure:  36em;                           /* lebar baris teks, sekitar 70 huruf */
+  --tap:      2.75rem;                        /* tinggi tombol dan pilihan, 44 px */
 
   /* Ruang */
   --sp-1: 0.25rem;
@@ -102,6 +107,10 @@
   --maxw: 1180px;
 }
 
+@media (min-width: 761px) {
+  :root { --fs-table: 1rem; --fs-h1: 2.5rem; --fs-h2: 1.75rem; --fs-h3: 1.25rem; }
+}
+
 /* ---------------------------------------------------------------- reset -- */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -113,22 +122,22 @@ body {
   background: var(--paper);
   color: var(--ink-700);
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.6;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--ink-900);
-  line-height: 1.15;
+  line-height: var(--lh-h2);
   letter-spacing: -0.01em;
   margin: 0 0 var(--sp-3);
   font-weight: 600;
 }
 
-h1 { font-size: var(--step-4); }
-h2 { font-size: var(--step-2); }
-h3 { font-size: var(--step-1); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-h2); }
+h3, h4 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 
 p { margin: 0 0 var(--sp-4); }
 
@@ -185,21 +194,18 @@ a:hover { color: var(--current); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand__mark {
   font-family: var(--font-display);
-  font-size: var(--step-2);
+  font-size: var(--fs-h2);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #fff;
 }
-.brand__sub {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+.brand__sub { font-family: var(--font-body);
+  font-size: var(--fs-label);
   color: #E6F1F8;
-  letter-spacing: 0.02em;
 }
 
-.masthead a.outlink {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+.masthead a.outlink { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: #E6F1F8;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, .35);
@@ -219,7 +225,7 @@ a:hover { color: var(--current); }
   display: block;
   padding: var(--sp-3) 0;
   font-family: var(--font-display);
-  font-size: var(--step-0);
+  font-size: var(--fs-body);
   letter-spacing: 0.02em;
   color: #E6F1F8;
   text-decoration: none;
@@ -228,11 +234,8 @@ a:hover { color: var(--current); }
 .mainnav a:hover { color: #fff; }
 .mainnav a[aria-current="true"] { color: #fff; border-bottom-color: var(--current); }
 .mainnav a[data-status="planned"]::after {
-  content: "segera";
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  content: "segera"; font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   margin-left: var(--sp-2);
   color: #E6F1F8;
 }
@@ -243,7 +246,7 @@ a:hover { color: var(--current); }
   font: inherit; font-size: 1.25rem; line-height: 1;
   color: #E6F1F8; background: transparent; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .35); border-radius: var(--radius);
-  width: 42px; height: 40px; flex: none;
+  width: var(--tap); height: var(--tap); flex: none;
 }
 .nav-tombol:hover, .nav-tombol:focus-visible { border-color: var(--current); color: #fff; }
 .mainnav a.mainnav__out { display: none; }
@@ -254,13 +257,13 @@ a:hover { color: var(--current); }
   .masthead__top { padding: var(--sp-3) 0; flex-wrap: nowrap; }
   .brand { min-width: 0; }
   .brand__logo { height: 34px; }
-  .brand__sub { font-size: 0.66rem; }
+  .brand__sub { font-size: var(--fs-label); }
   .nav-lipat .masthead__top a.outlink { display: none; }
   .nav-lipat .mainnav { display: none; flex-direction: column; gap: 0; }
   .nav-lipat.terbuka .mainnav { display: flex; }
   .nav-lipat .mainnav a { padding: var(--sp-3) 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
   .nav-lipat .mainnav a[aria-current="true"] { border-bottom-color: var(--current); }
-  .nav-lipat .mainnav a.mainnav__out { display: block; font-family: var(--font-mono); font-size: var(--step--1); }
+  .nav-lipat .mainnav a.mainnav__out { display: block; font-family: var(--font-mono); font-size: var(--fs-body); line-height: var(--lh-body); }
 }
 
 /* Menu bertingkat (pemilik 2026-11-29, v1.59). Layar lebar: sub-halaman di panel yang muncul saat modul
@@ -276,7 +279,7 @@ a:hover { color: var(--current); }
 .mainnav__item--sub:hover > .mainnav__sub,
 .mainnav__item--sub:focus-within > .mainnav__sub { display: block; }
 .mainnav .mainnav__sub a {
-  padding: var(--sp-2) var(--sp-3); font-size: var(--step--1); border-bottom: 0; white-space: nowrap;
+  padding: var(--sp-2) var(--sp-3); font-size: var(--fs-body); line-height: var(--lh-body); border-bottom: 0; white-space: nowrap;
 }
 .mainnav .mainnav__sub a:hover, .mainnav .mainnav__sub a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .08); }
 .mainnav a.mainnav__extra { display: none; }
@@ -289,7 +292,7 @@ a:hover { color: var(--current); }
   .nav-lipat .mainnav .mainnav__sub a {
     padding: var(--sp-2) 0; border-bottom: 0; white-space: normal; font-family: var(--font-body, inherit);
   }
-  .nav-lipat .mainnav a.mainnav__extra { display: block; font-size: var(--step--1); }
+  .nav-lipat .mainnav a.mainnav__extra { display: block; font-size: var(--fs-body); line-height: var(--lh-body); }
 }
 
 /* Tab sub-halaman di bawah remah roti (v1.59): semua halaman satu modul terlihat tanpa menggulir. */
@@ -298,15 +301,15 @@ a:hover { color: var(--current); }
   scrollbar-width: thin;
 }
 .subnav a {
-  flex: none; padding: .4rem .85rem; font-size: var(--step--1); white-space: nowrap; text-decoration: none;
+  flex: none; padding: .4rem .85rem; font-size: var(--fs-label); line-height: var(--lh-label); white-space: nowrap; text-decoration: none;
   color: var(--ink-700); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
 }
 .subnav a:hover { border-color: var(--river-500); color: var(--ink-900); }
 .subnav a[aria-current="page"] { background: var(--river-800); border-color: var(--river-800); color: #fff; }
 /* Kotak pilihan WS (v1.60, WS > NAV_WS_MAX) dan kotak cari nama WS di halaman modul. */
 .subnav__pilih, .tabel-cari {
-  font: inherit; font-size: var(--step--1); color: var(--ink-900); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; min-height: 2.25rem;
+  font: inherit; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-900); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; min-height: var(--tap);
 }
 .subnav__pilih { flex: none; max-width: 16rem; }
 .tabel-cari { display: block; width: 100%; max-width: 22rem; margin: 0 0 var(--sp-3); border-radius: var(--radius); }
@@ -332,9 +335,8 @@ a:hover { color: var(--current); }
 
 /* ----------------------------------------------------------- breadcrumb -- */
 
-.crumbs {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+.crumbs { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
   padding: var(--sp-4) 0 0;
 }
@@ -345,16 +347,13 @@ a:hover { color: var(--current); }
 /* --------------------------------------------------------- page header -- */
 
 .pagehead { padding: var(--sp-4) 0 var(--sp-5); }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+.eyebrow { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--current-dark);
   margin: 0 0 var(--sp-2);
 }
 .pagehead p.lede {
-  font-size: var(--step-1);
+  font-size: var(--fs-body); line-height: var(--lh-body);
   color: var(--ink-500);
   max-width: 62ch;
   margin: var(--sp-2) 0 0;
@@ -372,17 +371,14 @@ a:hover { color: var(--current); }
   overflow: hidden;
 }
 .readout__cell { background: var(--surface); padding: var(--sp-3) var(--sp-4); }
-.readout__k {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+.readout__k { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
   display: block;
 }
 .readout__v {
   font-family: var(--font-mono);
-  font-size: var(--step-0);
+  font-size: var(--fs-body);
   color: var(--ink-900);
   font-weight: 500;
   word-break: break-word;
@@ -442,16 +438,14 @@ a:hover { color: var(--current); }
 }
 .dashcard__icon svg { display: block; }
 .dashcard__titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.dashcard__no {
-  font-family: var(--font-mono);
-  font-size: .66rem;
-  letter-spacing: .1em;
+.dashcard__no { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
 }
-.dashcard h3 { margin: 0; font-size: var(--step-1); }
+.dashcard h3 { margin: 0; font-size: var(--fs-h3); }
 .dashcard p {
   margin: 0;
-  font-size: var(--step--1);
+  font-size: var(--fs-body); line-height: var(--lh-body);
   color: var(--ink-500);
   flex: 1;
 }
@@ -462,9 +456,8 @@ a:hover { color: var(--current); }
   gap: var(--sp-3);
   margin-top: var(--sp-2);
   padding-top: var(--sp-3);
-  border-top: 1px solid var(--line-soft);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+  border-top: 1px solid var(--line-soft); font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
 }
 .dashcard__go {
@@ -491,33 +484,31 @@ a:hover { color: var(--current); }
 }
 a.kondisi__item:hover { border-color: var(--current); }
 a.kondisi__item:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
-.kondisi__label {
-  font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase;
-  letter-spacing: 0.07em; color: var(--muted);
+.kondisi__label { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted);
 }
-.kondisi__value { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.15; }
-.kondisi__value small { font-size: var(--step-0); font-weight: 500; color: var(--ink-500); }
-.kondisi__text { font-size: var(--step--1); color: var(--ink-700); }
-.kondisi__time, .kondisi__fine { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
-.kondisi__stale { font-size: var(--step--1); font-weight: 600; color: var(--alert); }
+.kondisi__value { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 600; line-height: 1.15; }
+.kondisi__value small { font-size: var(--fs-body); font-weight: 500; color: var(--ink-500); }
+.kondisi__text { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-700); }
+.kondisi__time, .kondisi__fine { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); }
+.kondisi__stale { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--alert); }
 .kondisi__stale[hidden], .kondisi__notice[hidden] { display: none; }
 a.kondisi__item.is-stale { border-left-color: var(--alert); }
 a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
 .kondisi__notice {                       /* di atas kotak sejak 2026-11-28 (G1) */
-  margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); font-size: var(--step--1);
+  margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-body); line-height: var(--lh-body);
   border-left: 3px solid var(--alert); background: var(--alert-soft);
 }
 @media (max-width: 560px) {               /* ponsel: isi sama, jarak lebih rapat */
   .kondisi__grid { gap: var(--sp-2); }
   .kondisi__item { gap: 2px; padding: var(--sp-2) var(--sp-3); }
-  .kondisi__value { font-size: var(--step-1); }
+  .kondisi__value { font-size: var(--fs-h3); }
 }
 
 /* Ponsel (pemilik 2026-11-21): beranda semula ~6 layar. Paragraf pembuka
    lebih kecil (teks utuh, tidak disembunyikan); kartu bergambar menjadi
    gambar persegi kecil di samping judul, teks penjelas maksimal 3 baris. */
 @media (max-width: 560px) {
-  .pagehead p.lede { font-size: var(--step-0); }
+  .pagehead p.lede { font-size: var(--fs-body); line-height: var(--lh-body); }
   .dashcard:has(> .dashcard__media) {
     display: grid;
     grid-template-columns: 96px 1fr;
@@ -579,27 +570,21 @@ a.kondisi__item.is-stale .kondisi__value { color: var(--muted) !important; }
 a.card:hover { border-color: var(--current); transform: translateY(-2px); }
 a.card:hover h3 { color: var(--current-dark); }
 
-.card__num {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
+.card__num { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
   margin-bottom: var(--sp-3);
 }
-.card p { color: var(--ink-500); font-size: var(--step--1); margin-bottom: var(--sp-4); }
+.card p { color: var(--ink-500); font-size: var(--fs-body); line-height: var(--lh-body); margin-bottom: var(--sp-4); }
 .card__foot {
-  margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+  margin-top: auto; font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--current-dark);
 }
 
 .tag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  display: inline-block; font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   padding: 2px 7px;
   border-radius: 2px;
   border: 1px solid var(--line);
@@ -652,28 +637,25 @@ a.card:hover h3 { color: var(--current-dark); }
   margin-bottom: var(--sp-4);
 }
 .field { display: flex; flex-direction: column; gap: var(--sp-1); }
-.field label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.field label { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
 }
 select, button.btn, a.btn {
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--fs-body);
   padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink-900);
-  min-height: 38px;
+  min-height: var(--tap);
 }
 select:disabled { color: var(--muted); background: var(--paper); }
 /* Cari kabupaten/kota di laporan harian (pemilik 2026-11-22, B1; map_daily.js) */
 input[type="search"] {
-  font-family: var(--font-body); font-size: var(--step-0);
-  padding: var(--sp-2) var(--sp-3); min-height: 38px;
+  font-family: var(--font-body); font-size: var(--fs-body);
+  padding: var(--sp-2) var(--sp-3); min-height: var(--tap);
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: var(--ink-900);
 }
@@ -683,23 +665,23 @@ input[type="search"]:focus-visible { outline: 2px solid var(--current); outline-
 .field--cari input { width: 100%; }
 .cari-info {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
-  font-size: var(--step--1); color: var(--ink-700); margin: 0 0 var(--sp-4);
+  font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-700); margin: 0 0 var(--sp-4);
 }
 .cari-info[hidden] { display: none; }
 button.cari-pilih {
-  font-family: var(--font-body); font-size: var(--step--1); cursor: pointer;
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); cursor: pointer;
   padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
   background: var(--surface); color: var(--ink-900);
 }
 button.cari-pilih:hover, button.cari-pilih:focus-visible { border-color: var(--current); color: var(--current-dark); }
-.detail__rank { font-size: var(--step--1); color: var(--ink-700); margin: .25rem 0 0; }
+.detail__rank { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-700); margin: .25rem 0 0; }
 /* E3 Status data (pemilik 2026-11-22; templates/status.html.j2, js/status.js) */
-.status-tanda { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: var(--step--1);
+.status-tanda { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: var(--fs-note); line-height: var(--lh-note);
   background: var(--line-soft); color: var(--ink-700); white-space: nowrap; }
 .status-tanda--ok { background: var(--river-100); color: var(--river-800); }
 .status-tanda--lama { background: var(--alert-soft); color: var(--alert); font-weight: 600; }
 table.status-tabel tr.is-stale td { background: var(--alert-soft); }
-.status-catatan { font-size: var(--step--1); color: var(--ink-500); margin: var(--sp-2) 0 0; }
+.status-catatan { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-500); margin: var(--sp-2) 0 0; }
 /* Ponsel: satu kartu per baris (nama; data sampai + umur; tanda di kanan), tanpa kolom Batas,
    agar kolom Status tidak terdorong ke luar layar. */
 @media (max-width: 600px) {
@@ -710,8 +692,8 @@ table.status-tabel tr.is-stale td { background: var(--alert-soft); }
   table.status-tabel tr.is-stale { background: var(--alert-soft); }
   .panel table.status-tabel td { display: block; border: 0; padding: 0; background: none; text-align: left; }
   .panel table.status-tabel td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: .15rem; }
-  .panel table.status-tabel td[data-k="label"] { grid-column: 1; font-size: var(--step--1); }
-  .panel table.status-tabel td.num[data-k="age"] { grid-column: 1; font-size: var(--step--1); color: var(--ink-500);
+  .panel table.status-tabel td[data-k="label"] { grid-column: 1; font-size: var(--fs-table); line-height: var(--lh-table); }
+  .panel table.status-tabel td.num[data-k="age"] { grid-column: 1; font-size: var(--fs-table); line-height: var(--lh-table); color: var(--ink-500);
     text-align: left; font-family: inherit; }
   .panel table.status-tabel td[data-k="age"]::before { content: "umur "; }
   .panel table.status-tabel td:nth-child(4) { display: none; }
@@ -719,21 +701,20 @@ table.status-tabel tr.is-stale td { background: var(--alert-soft); }
 }
 /* E2 Produk lain pada tanggal ini (pemilik 2026-11-22; map_daily.js compareHtml) */
 table.banding tr.is-current td { background: var(--river-100); }
-.banding__ini, .banding__belum { font-size: var(--step--1); color: var(--ink-500); }
-.banding__catatan { font-size: var(--step--1); color: var(--ink-500); margin: var(--sp-2) 0 0; }
+.banding__ini, .banding__belum { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-500); }
+.banding__catatan { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-500); margin: var(--sp-2) 0 0; }
 /* F1 tautan artikel penjelasan di situs utama (config.GUIDE_ARTICLES, pemilik 2026-11-22) */
-.cara-membaca { font-size: var(--step--1); color: var(--ink-500); margin: 0 0 var(--sp-3); }
+.cara-membaca { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-500); margin: 0 0 var(--sp-3); }
 /* D1 salin tautan wilayah, D2 unduh CSV (pemilik 2026-11-22; map_daily.js) */
 .detail__tautan { margin: var(--sp-3) 0 0; }
 .unduh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 0; }
 .unduh[hidden] { display: none; }
-.unduh__ket { font-size: .8125rem; color: var(--muted); flex: 1 1 16rem; }
+.unduh__ket { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); flex: 1 1 16rem; }
 button.btn { cursor: pointer; }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 button.btn:hover, a.btn:hover { border-color: var(--current); color: var(--current-dark); }
 button.btn--primary, a.btn--primary {
   background: var(--current); border-color: var(--current); color: #fff;
-  font-family: var(--font-mono); letter-spacing: 0.03em;
 }
 button.btn--primary:hover, a.btn--primary:hover { background: var(--current-dark); color: #fff; }
 
@@ -741,7 +722,7 @@ button.btn--primary:hover, a.btn--primary:hover { background: var(--current-dark
 .playbar input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--current); }
 .playbar output {
   font-family: var(--font-mono);
-  font-size: var(--step-0);
+  font-size: var(--fs-body);
   color: var(--ink-900);
   min-width: 15ch;
 }
@@ -749,7 +730,7 @@ button.btn--primary:hover, a.btn--primary:hover { background: var(--current-dark
 /* -------------------------------------------------------------- legenda -- */
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
-.legend li { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-500); }
+.legend li { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-500); }
 .legend i { width: 14px; height: 14px; border: 1px solid rgba(0,0,0,0.12); border-radius: 2px; display: block; }
 
 /* --------------------------------------------------------------- tabel -- */
@@ -760,22 +741,18 @@ button.btn--primary:hover, a.btn--primary:hover { background: var(--current-dark
 table.data {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--step--1);
+  font-size: var(--fs-table); line-height: var(--lh-table);
 }
 table.data caption {
   position: sticky; left: 0; max-width: 100cqi;
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+  text-align: left; font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
   padding-bottom: var(--sp-3);
 }
 table.data th {
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  text-align: left; font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: var(--muted);
   border-bottom: 1px solid var(--line);
   padding: var(--sp-2) var(--sp-3);
@@ -805,7 +782,7 @@ ul.cols li { break-inside: avoid; }
 /* Ponsel: butir terlalu panjang untuk setengah lebar layar (dua kolom = dua baris per butir, tidak lebih pendek;
    dicek 2026-11-29), jadi daftar mengalir sebagai teks dengan pemisah " · ". */
 @media (max-width: 560px) {
-  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--step--1); }
+  ul.cols { columns: 1; padding-left: 0; list-style: none; font-size: var(--fs-body); line-height: var(--lh-body); }
   ul.cols li { display: inline; white-space: nowrap; }     /* "Cisadane — 1.326 km²" tidak patah di tengah */
   /* Pemisah boleh patah: tanpa ini butir nowrap tidak punya titik patah di antaranya dan halaman melebar
      (v1.58: /streamflow/ciliwung-cisadane/ 2.910 px di layar 375 px; diperbaiki v1.60). */
@@ -817,11 +794,11 @@ tr.ws-island th { text-align: left; background: var(--river-100); color: var(--i
 a.ws-preview { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 a.ws-preview img { display: block; width: 100%; height: auto; }
 a.ws-preview:hover { border-color: var(--river-500); }
-.ws-preview__cap { font-size: var(--step--1); color: var(--muted); margin: var(--sp-2) 0 var(--sp-3); }
+.ws-preview__cap { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); margin: var(--sp-2) 0 var(--sp-3); }
 /* Pulau tanpa WS: satu kalimat di bawah tabel, bukan baris (pemilik 2026-11-28, I1). */
-.ws-kosong { font-size: var(--step--1); color: var(--muted); font-style: italic; margin-top: var(--sp-2); }
+.ws-kosong { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); font-style: italic; margin-top: var(--sp-2); }
 /* Tautan peta sungai di bawah nama WS: hanya di ponsel, kolom Peta sungai (terakhir) disembunyikan. */
-.ws-peta { display: none; font-size: .75rem; margin-top: 2px; white-space: nowrap; }
+.ws-peta { display: none; font-size: var(--fs-note); line-height: var(--lh-note); margin-top: 2px; white-space: nowrap; }
 @media (max-width: 560px) {
   .ws-peta { display: block; }
   #fews-list thead th:last-child, #sf-list thead th:last-child,
@@ -861,7 +838,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   table.peringkat--harian .peringkat__prov { display: block; }
   table.peringkat--harian th { white-space: normal; }   /* judul "Hujan harian (R24) (mm)" membungkus */
 }
-.peringkat__prov { display: none; font-size: .75rem; color: var(--muted); }
+.peringkat__prov { display: none; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); }
 
 /* --------------------------------------------------------- panel detail -- */
 
@@ -872,18 +849,18 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   background: var(--paper);
   min-height: 220px;
 }
-.detail__empty { color: var(--muted); font-size: var(--step--1); }
-.detail__title { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink-900); margin: 0 0 var(--sp-1); }
-.detail__prov { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); margin-bottom: var(--sp-4); }
+.detail__empty { color: var(--muted); font-size: var(--fs-body); line-height: var(--lh-body); }
+.detail__title { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--ink-900); margin: 0 0 var(--sp-1); }
+.detail__prov { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); margin-bottom: var(--sp-4); }
 .detail__big {
   font-family: var(--font-mono);
-  font-size: var(--step-3);
+  font-size: var(--fs-angka);
   color: var(--ink-900);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
-.detail__unit { font-size: var(--step-0); color: var(--muted); margin-left: var(--sp-1); }
-.detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--step--1); }
+.detail__unit { font-size: var(--fs-body); color: var(--muted); margin-left: var(--sp-1); }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; font-size: var(--fs-table); line-height: var(--lh-table); }
 .detail dt { font-family: var(--font-mono); color: var(--muted); }
 .detail dd { margin: 0; font-family: var(--font-mono); color: var(--ink-900); text-align: right;
              white-space: nowrap; }   /* "2.705 mm" tidak terbelah (pemilik 2026-11-29, M3) */
@@ -891,7 +868,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .spark {
   list-style: none; margin: var(--sp-2) 0 0; padding: 0;
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
-  font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted);
+  font-family: var(--font-mono); font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted);
 }
 .spark__col { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
 .spark__val { white-space: nowrap; }
@@ -910,13 +887,12 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
   margin: 0 0 var(--sp-5);
 }
-.lompat__k {
-  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+.lompat__k { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted);
   margin-right: var(--sp-1);
 }
 .lompat a {
   background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  padding: 4px 12px; font-size: var(--step--1); color: var(--river-800);
+  padding: 4px 12px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--river-800);
   text-decoration: none; white-space: nowrap;
 }
 .lompat a:hover { background: var(--river-100); }
@@ -929,7 +905,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   background: var(--current-soft);
   padding: var(--sp-4);
   border-radius: 0 var(--radius) var(--radius) 0;
-  font-size: var(--step--1);
+  font-size: var(--fs-body); line-height: var(--lh-body);
   margin-bottom: var(--sp-5);
 }
 .note--warn { border-left-color: var(--alert); background: var(--alert-soft); }
@@ -964,7 +940,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .awaiting h3 { color: var(--ink-500); }
 .awaiting code {
   font-family: var(--font-mono);
-  font-size: var(--step--1);
+  font-size: var(--fs-note); line-height: var(--lh-note);
   background: var(--paper);
   border: 1px solid var(--line);
   padding: 1px 5px;
@@ -978,13 +954,13 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   border-top: 1px solid var(--line);
   padding-top: var(--sp-4);
   margin-top: var(--sp-6);
-  font-size: var(--step--1);
+  font-size: var(--fs-note); line-height: var(--lh-note);
   color: var(--ink-500);
 }
 /* minmax(0, 1fr) + overflow-wrap: alamat/DOI panjang tanpa spasi tidak lagi melebarkan halaman di ponsel
    (/drought/ 432 px di layar 375 px, dicek 2026-11-29, v1.59). */
 .source dl { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: 0; }
-.source dt { font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.source dt { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); }
 .source dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) {
   .source dl { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) 0; }   /* label di atas isinya */
@@ -1004,15 +980,12 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
   color: #F2F2F2;
   margin-top: var(--sp-7);
   padding: var(--sp-6) 0;
-  font-size: var(--step--1);
+  font-size: var(--fs-note); line-height: var(--lh-note);
 }
 .foot a { color: #FFFFFF; }
 .foot__grid { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.foot h4 {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+.foot h4 { font-family: var(--font-body);
+  font-size: var(--fs-label); line-height: var(--lh-label);
   color: #DDD9D3;
   margin: 0 0 var(--sp-3);
 }
@@ -1053,15 +1026,15 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 /* ------------------------------------------- prakiraan hujan (ENS) ----- */
 /* Tombol bersegmen: satu pilihan aktif per kelompok (btn--primary). */
 .fc-controls { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: flex-end; margin-bottom: var(--sp-3); }
-.fc-controls__k { display: block; font-size: var(--step--1); color: var(--muted); margin-bottom: var(--sp-1); }
+.fc-controls__k { display: block; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); margin-bottom: var(--sp-1); }
 .seg { display: inline-flex; }
 .seg button.btn { border-radius: 0; margin-left: -1px; }
 .seg button.btn:first-child { border-radius: var(--radius) 0 0 var(--radius); margin-left: 0; }
 .seg button.btn:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
 /* Tinggi peta diatur map_forecast.js dari rasio domain ENS; min-height .plot dilepas di sana. */
-.fc-small { font-size: var(--step--1); color: var(--muted); margin: var(--sp-3) 0 0; }
-.fc-legend-title { font-size: var(--step--1); color: var(--muted); margin: var(--sp-3) 0 var(--sp-1); }
-.fc-daytable { width: 100%; font-size: var(--step--1); margin-top: var(--sp-3); border-collapse: collapse; }
+.fc-small { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); margin: var(--sp-3) 0 0; }
+.fc-legend-title { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); margin: var(--sp-3) 0 var(--sp-1); }
+.fc-daytable { width: 100%; font-size: var(--fs-table); line-height: var(--lh-table); margin-top: var(--sp-3); border-collapse: collapse; }
 .fc-daytable th, .fc-daytable td { padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line-soft); text-align: right; font-variant-numeric: tabular-nums; }
 .fc-daytable th:first-child, .fc-daytable td:first-child { text-align: left; }
 
@@ -1072,26 +1045,26 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 
 /* Kondisi Daerah Saya (/daerah/, pemilik 2026-12-23) */
 .dk-baris { display: flex; gap: var(--sp-2); }
-.dk-baris input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 1rem; }
-.dk-baris .btn { min-height: 44px; }
+.dk-baris input { flex: 1 1 auto; min-width: 0; min-height: var(--tap); font-size: 1rem; }
+.dk-baris .btn { min-height: var(--tap); }
 .dk-hasil { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
 .dk-hasil[hidden] { display: none; }
-.dk-hasil .btn { display: flex; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: 44px; align-items: center; text-align: left; margin-top: -1px; }
+.dk-hasil .btn { display: flex; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: var(--tap); align-items: center; text-align: left; margin-top: -1px; }
 .dk-hasil small { color: var(--muted); text-align: right; }
 .dk-nama { margin: var(--sp-5) 0 0; }
 .dk-nama:focus { outline: none; }
 .dk-kartu { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
 .dk-k { margin: 0; }
-.dk-k h3 { margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.dk-k h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-h3); }
 .dk-k p { margin: 0 0 var(--sp-2); }
-.dk-big { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1.15; }
-.dk-big small { font-size: var(--step-0); font-weight: 500; color: var(--ink-500); }
+.dk-big { font-family: var(--font-display); font-size: var(--fs-angka); font-weight: 600; line-height: 1.15; }
+.dk-big small { font-size: var(--fs-body); font-weight: 500; color: var(--ink-500); }
 .dk-big::first-letter { text-transform: uppercase; }
-.dk-k .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0; }
-.dk-k .dk-lama { font-size: var(--step--1); font-weight: 600; color: var(--alert); margin: var(--sp-1) 0 0; }
+.dk-k .dk-waktu { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); margin: 0; }
+.dk-k .dk-lama { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--alert); margin: var(--sp-1) 0 0; }
 .dk-k.is-old { border-left: 3px solid var(--alert); }
 .dk-k.is-old .dk-big { color: var(--muted); }
-.dk-tabel { width: 100%; border-collapse: collapse; margin: 0 0 var(--sp-3); font-size: var(--step--1); }
+.dk-tabel { width: 100%; border-collapse: collapse; margin: 0 0 var(--sp-3); font-size: var(--fs-table); line-height: var(--lh-table); }
 .dk-tabel td { padding: var(--sp-1) 0; border-top: 1px solid var(--line-soft); }
 .dk-tabel td:last-child { text-align: right; white-space: nowrap; }
 .dk-tabel small { display: block; color: var(--muted); }
@@ -1105,13 +1078,13 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .rd-hari { fill: transparent; cursor: pointer; outline: none; }
 .rd-hari:hover { fill: rgba(0, 89, 144, 0.07); }
 .rd-hari:focus-visible { stroke: var(--river-600); stroke-width: 1.5; }
-.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--step--1); }
+.rd-legenda { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: var(--fs-note); line-height: var(--lh-note); }
 .rd-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-.dk-k .rd-baca { font-size: var(--step--1); min-height: 2.8em; margin: var(--sp-1) 0; }
+.dk-k .rd-baca { font-size: var(--fs-body); line-height: var(--lh-body); min-height: 2.8em; margin: var(--sp-1) 0; }
 .dk-ws + .dk-ws { border-top: 1px solid var(--line-soft); padding-top: var(--sp-2); }
 .dk-ws { margin-bottom: var(--sp-3); }
 .dk-k .dk-hulu { border-left: 3px solid var(--line); padding-left: var(--sp-2); }
-.dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--step--1); }
+.dk-steps { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--fs-body); line-height: var(--lh-body); }
 .dk-steps li { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; gap: var(--sp-2); align-items: center; padding: 2px 0; }
 .dk-steps li > span:last-child { text-align: right; }
 .dk-steps .is-past { color: var(--muted); }
@@ -1124,47 +1097,65 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .smap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .smap__tip {
   position: absolute; z-index: 2; max-width: 240px; padding: 6px 9px; pointer-events: none; white-space: pre-line;
-  background: #fff; border: 1px solid var(--muted); font-size: 0.8rem; line-height: 1.35; color: var(--ink-700);
+  background: #fff; border: 1px solid var(--muted); font-size: var(--fs-note); line-height: 1.35; color: var(--ink-700);
 }
 .smap__tip[hidden] { display: none; }
-.smap__credit { position: absolute; right: 0; bottom: 0; padding: 1px 5px; background: rgba(255,255,255,.75); font-size: 0.62rem; color: var(--ink-500); }
+.smap__credit { position: absolute; right: 0; bottom: 0; padding: 1px 5px; background: rgba(255,255,255,.75); font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-500); }
 .smap__bar { position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 4px; }
-.smap__bar button { min-width: 40px; height: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
-.smap__note { margin: var(--sp-2) 0 0; font-size: var(--step--1); color: var(--ink-500); }
+.smap__bar button { min-width: var(--tap); height: var(--tap); padding: 0 8px; background: #fff; border: 1px solid var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.smap__note { margin: var(--sp-2) 0 0; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-500); }
 
 /* Status FEWS bukan jaminan aman (pemilik 2026-12-23): tulisan status tidak lebih menonjol daripada catatannya;
    hanya waspada, siaga, dan awas (.is-tinggi) yang besar dan berwarna. */
 .kondisi__item--fews { border-left-color: #64798c; }
 .kondisi__item--fews .kondisi__text { white-space: pre-line; }   /* satu baris per wilayah sungai */
 .kondisi__item--fews .kondisi__value, .dk-status {
-  margin: 0; font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; line-height: 1.4; color: var(--ink-700);
+  margin: 0; font-family: var(--font-body); font-size: var(--fs-body); font-weight: 500; line-height: 1.4; color: var(--ink-700);
 }
 .kondisi__item--fews .kondisi__value.is-tinggi {
-  font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; text-transform: capitalize;
+  font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; text-transform: capitalize;
 }
 .fews-catatan {
   margin: var(--sp-2) 0; padding-left: var(--sp-3); border-left: 3px solid var(--alert);
-  font-size: var(--step-0); font-weight: 600; line-height: 1.45; color: var(--ink-900);
+  font-size: var(--fs-body); font-weight: 600; line-height: 1.45; color: var(--ink-900);
 }
-.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--step--1); line-height: 1.45; color: var(--ink-900); }
+.fews-hujan { display: block; margin: var(--sp-2) 0; font-size: var(--fs-body); line-height: 1.45; color: var(--ink-900); }
 .fews-hujan[hidden] { display: none; }
-.fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--step--1); }
+.fews-resmi { list-style: none; margin: var(--sp-2) 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--fs-body); line-height: var(--lh-body); }
 .fews-resmi li { margin: 0; }
 .fews-resmi small { display: block; color: var(--muted); }
-.fews-bawah { margin: 0 0 var(--sp-5); }
-.kondisi__buka { font-size: var(--step--1); font-weight: 600; }
-.readout__v.fews-biasa { font-size: var(--step--1); font-weight: 400; }
-.readout__v.fews-tinggi { font-size: var(--step-2); font-weight: 700; text-transform: capitalize; }
-
+.kondisi__buka { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; }
+/* Blok status FEWS di atas peta (pemilik 2026-12-31; makro fews_status, fews_status.js) */
+.pagehead--fews { padding: var(--sp-3) 0; }
+.pagehead--fews h1 { margin: 0; }
+.fews-status {
+  margin: 0 0 var(--sp-4); padding: var(--sp-4); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); font-size: 1rem; line-height: 1.5; color: var(--ink-900);
+}
+.fews-status p { margin: 0 0 var(--sp-2); }
+.fews-status [hidden] { display: none; }
+.fews-status .fews-status__warn { color: #9A4214; font-weight: 600; }
+.fews-status .fews-status__level { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.fews-status .fews-status__unsafe { font-weight: 600; }
+.fews-status .fews-status__gangguan { color: var(--alert); }
+.fews-status .fews-hujan { font-size: 0.875rem; }
+.fews-status .fews-status__resmi { margin: var(--sp-3) 0 0; }
+.fews-status .fews-resmi { margin: 0; gap: 0; font-size: 1rem; }
+.fews-status .fews-resmi a { display: inline-block; padding: 10px 0; }
+.fews-status .fews-resmi small { font-size: 0.875rem; }
+@media (min-width: 761px) { .fews-status .fews-status__level { font-size: 1.75rem; } }
+.fews-isian { margin: 0 0 var(--sp-5); padding: 0 var(--sp-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.fews-isian summary { padding: 11px 0; min-height: var(--tap); font-weight: 600; cursor: pointer; }
+.fews-isian p { max-width: 72ch; }
 /* Beranda (pemilik 2026-12-23): pencarian daerah paling atas, kondisi terkini, lalu menu berkelompok */
 .pagehead--home { padding: var(--sp-4) 0 var(--sp-3); }
 .pagehead--home h1 { margin-bottom: var(--sp-1); }
-.pagehead--home p.lede { font-size: var(--step-0); margin: 0; }
+.pagehead--home p.lede { font-size: var(--fs-body); margin: 0; }
 .hc {
   margin: 0 0 var(--sp-5); padding: var(--sp-4); background: var(--surface);
   border: 2px solid var(--current); border-radius: var(--radius);
 }
-.hc label { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
+.hc label { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; color: var(--ink-900); text-transform: none; letter-spacing: 0; }
 .hc .dk-baris { max-width: 40rem; }
 .hc .dk-hasil { max-width: 40rem; }
 .hc .dk-hasil a { text-decoration: none; }
@@ -1173,26 +1164,25 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .hm { margin: 0 0 var(--sp-5); }
 .hm__grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
 .hm__group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-4) var(--sp-2); }
-.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--step-1); }
+.hm__group h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--fs-h3); }
 .hm__group svg { color: var(--river-700); flex: none; }
 .hm__group ul { list-style: none; margin: 0; padding: 0; }
 .hm__group li { margin: 0; border-top: 1px solid var(--line-soft); }
 .hm__group a, .hm__rencana { display: block; padding: var(--sp-3) 0; text-decoration: none; }
 .hm__group strong { display: block; color: var(--river-800); font-weight: 600; }
 .hm__group span, .hm__rencana strong { color: var(--ink-500); }
-.hm__group span { font-size: var(--step--1); }
+.hm__group span { font-size: var(--fs-note); line-height: var(--lh-note); }
 .hm__group a:hover strong { text-decoration: underline; }
 .hm__group a:focus-visible { outline: 2px solid var(--current); outline-offset: 2px; }
 /* FEWS dan laporan harian: peta di layar pertama (pemilik 2026-12-23) */
-.fews-atas { margin: 0 0 var(--sp-3); }
 /* Gambar peta awal di atas peta yang sedang dimuat: "contain" = letak yang sama dengan tampilan awal peta */
 .peta-lapis { position: relative; }
 .peta-awal { position: absolute; inset: 0; z-index: 2; background: #CFCFD4; pointer-events: none; }
 .peta-awal[hidden] { display: none; }
 .peta-awal img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.peta-awal span { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font-size: 0.75rem; color: var(--ink-700); background: rgba(255, 255, 255, .8); }
+.peta-awal span { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--ink-700); background: rgba(255, 255, 255, .8); }
 .pagehead--peta { padding: var(--sp-3) 0; }
-.pagehead--peta p.lede { font-size: var(--step-0); margin: 0; }
+.pagehead--peta p.lede { font-size: var(--fs-body); margin: 0; }
 @media (max-width: 760px) {
   .panel--peta-atas { padding: var(--sp-3); }
   .panel--peta-atas .panel__head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -1205,13 +1195,13 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 /* Tujuh butir menu tetap satu baris di layar sedang */
 @media (min-width: 761px) and (max-width: 1180px) {
   .mainnav { column-gap: var(--sp-3); }
-  .mainnav a { font-size: 0.8125rem; }
+  .mainnav a { font-size: var(--fs-note); }
 }
 
 /* Halaman ringkas wilayah sungai /ws/<slug>/ (pemilik 2026-12-24) */
 .ws-sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; }
 .ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.ws-kecil, .ws-fakta small { font-size: var(--step--1); color: var(--muted); }
+.ws-kecil, .ws-fakta small { font-size: var(--fs-note); line-height: var(--lh-note); color: var(--muted); }
 .ws-gambar { display: block; width: 100%; max-width: 560px; height: auto; }
 .ws-fakta { display: grid; gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; }
 .ws-fakta dt { font-weight: 600; }
@@ -1220,7 +1210,7 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .ws-artikel li { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); }
 .ws-artikel small { color: var(--muted); white-space: nowrap; }
 /* Halaman tetap per kabupaten/kota (pemilik 2026-12-24) */
-.dt-bulan { width: 100%; max-width: 34rem; border-collapse: collapse; font-size: var(--step--1); margin: 0 0 var(--sp-4); }
+.dt-bulan { width: 100%; max-width: 34rem; border-collapse: collapse; font-size: var(--fs-table); line-height: var(--lh-table); margin: 0 0 var(--sp-4); }
 .dt-bulan caption { text-align: left; color: var(--muted); padding-bottom: var(--sp-2); }
 .dt-bulan th { text-align: left; font-weight: 500; width: 6.5rem; padding: 3px 0; }
 .dt-bulan .num { text-align: right; width: 3rem; font-variant-numeric: tabular-nums; }
@@ -1228,17 +1218,40 @@ button.linkbtn:hover { color: var(--current-dark); text-decoration: underline; }
 .dk-tetap { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
 .dk-tetap a { display: block; padding: var(--sp-2) 0; }
 #ws-status p { margin: 0 0 var(--sp-2); }
-#ws-status .dk-waktu { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+#ws-status .dk-waktu { font-family: var(--font-body); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--muted); }
 #ws-rain-late { font-weight: 600; color: var(--alert); }
 .panel details { margin: var(--sp-3) 0; }
 @media (max-width: 560px) {
-  .data.ws-rapat th, .data.ws-rapat td { padding: var(--sp-2) 3px; font-size: 0.75rem; letter-spacing: 0; }
-  .data.ws-rapat th { font-size: 0.6875rem; }
+  .data.ws-rapat th, .data.ws-rapat td { padding: var(--sp-2) 3px; font-size: var(--fs-label); line-height: var(--lh-label); }
+  .data.ws-rapat th { font-size: var(--fs-label); line-height: var(--lh-label); }
   .data.ws-rapat th:first-child, .data.ws-rapat td:first-child { padding-left: 0; }
   .data.ws-rapat .ws-sw { width: 10px; height: 10px; margin-right: 4px; }
 }
 .ws-ringkas { margin: var(--sp-2) 0 0; }
 @media (min-width: 720px) { .ws-fakta { grid-template-columns: 11rem 1fr; } }
+
+/* Aturan tampilan pemilik 2026-12-31: lebar baris, judul bagian, dan tinggi tombol */
+.panel p, .note p, .note li, .source p, .source dd, .prose, .prose li, .pagehead p.lede, .fews-status p { max-width: var(--measure); }
+table.data caption { max-width: min(100cqi, var(--measure)); }
+h2.eyebrow { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-h2); color: var(--ink-900); }
+.eyebrow, .foot h4, .source dt { font-weight: 600; }
+summary { min-height: var(--tap); padding: 0.625rem 0; box-sizing: border-box; }
+.subnav a, .lompat a, button.cari-pilih, .masthead a.outlink { display: inline-flex; align-items: center; min-height: var(--tap); }
+.nav-lipat .masthead__top a.outlink { min-height: var(--tap); }
+@media (max-width: 760px) {
+  .nav-lipat .masthead__top a.outlink { display: none; }
+  .nav-lipat .mainnav a { min-height: var(--tap); }
+  button.linkbtn { min-height: var(--tap); }
+  a.kondisi__buka { display: inline-block; padding: 0.625rem 0; }
+}
+.foot__versi { font-family: var(--font-mono); }
+small, .kondisi__value small, .dk-big small { font-size: var(--fs-note); }
+.field { max-width: 100%; }
+.field select { max-width: 100%; }
+input[type="date"], input[type="month"], input[type="number"], input:not([type]) { min-height: var(--tap); }
+/* Isi pilihan utuh di ponsel ("Kamis, 31 Desember 2026" terpotong pada dua kolom) */
+@media (max-width: 480px) { .panel--peta-atas .panel__head .controls { grid-template-columns: 1fr; } }
+code { overflow-wrap: anywhere; }   /* alamat data panjang tidak meluap di 360 px */
 
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8857637749916805" crossorigin="anonymous"></script><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
@@ -1361,49 +1374,27 @@ aria-current="true">Banjir (FEWS)</a>
 <main id="main">
 <div class="wrap">
 
-  <section class="pagehead">
+  <section class="pagehead pagehead--fews">
     <h1>FEWS WS Citanduy</h1>
-    <p class="lede">
-      Status debit per jam ruas-ruas sungai di WS Citanduy, dari model
-      hujan-limpasan UPerRRM berdasarkan hujan satelit GSMaP, diperbarui setiap jam.
-    </p>
   </section>
-
-  <div class="readout" id="fews-readout">
-    <div class="readout__cell"><span class="readout__k">Awal prediksi</span>
-      <span class="readout__v" data-k="t0">31/12/2026 21:00 WIB</span></div>
-    <div class="readout__cell"><span class="readout__k">Tingkat tertinggi</span>
-      <span class="readout__v" data-k="highest">waspada</span></div>
-    <div class="readout__cell"><span class="readout__k">Ruas waspada · siaga · awas</span>
-      <span class="readout__v" data-k="counts">14 · 0 · 0</span></div>
-    <div class="readout__cell"><span class="readout__k">Ruas dimodelkan</span>
-      <span class="readout__v" data-k="reaches">1341</span></div>
-  </div>
-  <div class="fews-bawah">
+  <section class="fews-status" id="fews-status" aria-label="Status FEWS">
+  <p class="fews-status__warn">Bukan peringatan resmi. Model belum dikalibrasi dan dapat melewatkan banjir.</p>
+  <div aria-live="polite">
+    <p class="fews-status__level" data-k="highest">Memuat status…</p>
+    <p class="fews-status__unsafe" data-k="unsafe" hidden></p>
+    <p data-k="start" hidden></p>
     <p class="fews-hujan" id="fews-rain" hidden></p>
-    <p class="fews-catatan">Model belum dikalibrasi dan dapat melewatkan banjir. Ikuti BPBD dan tinggi muka air resmi.</p>
-    <ul class="fews-resmi">
+  </div>
+  <noscript><style>#fews-status [data-k="highest"] { display: none; }</style>
+  <p class="fews-status__level">Status tidak tersedia. Ini tidak berarti aman.</p>
+  <p>Status hanya tampil bila JavaScript aktif.</p></noscript>
+  <p class="fews-status__resmi">Ikuti BPBD dan tinggi muka air resmi:</p>
+  <ul class="fews-resmi">
   <li><a href="https://sda.pu.go.id/balai/bbwscitanduy/monitor-tma" target="_blank" rel="noopener">Muka air resmi Citanduy (BBWS Citanduy)&nbsp;↗</a></li>
 </ul>
 
-  </div>
+</section>
 
-  <section class="panel" aria-labelledby="sum-h">
-    <h2 id="sum-h">Ringkasan</h2>
-    <p id="fews-sum" style="margin-bottom:0">Siklus dengan awal prediksi 31/12/2026 21:00 WIB: tingkat tertinggi
-    <strong>waspada</strong>, dengan 14 ruas waspada, 0 ruas siaga, dan
-    0 ruas awas dari 1341 ruas yang dimodelkan.</p>
-  </section>
-
-  <div class="note">
-    <p style="margin:0 0 .6rem"><strong>Hujan isian.</strong> Hujan satelit 20 November–9 Desember 2026 tidak tersedia dari sumber yang biasa dipakai. Jam yang hilang diisi GSMaP Standard bila ada, selebihnya dianggap tanpa hujan (sebagian besar 20–29 November). Karena itu kondisi awal model bisa lebih kering dari kenyataan dan debit di halaman ini bisa lebih rendah.</p>
-    <p style="margin-bottom:0"><strong>Bukan peringatan resmi.</strong> Tingkat waspada, siaga, dan awas di halaman
-    ini adalah hasil model untuk riset dan pemantauan. Untuk peringatan banjir resmi, acu instansi berwenang: BNPB
-    dan BPBD setempat, BMKG, serta BBWS/BWS WS Citanduy.</p>
-    <p style="margin:.6rem 0 0"><strong>Melihat banjir di lapangan?</strong> Laporkan lewat
-    <a href="https://heslab-uper.com/lapor-banjir/" target="_blank" rel="noopener">form Lapor Banjir ↗</a> di website laboratorium:
-    tanggal, lokasi, tinggi air, dan foto bila ada. Laporan masyarakat membantu kami memeriksa hasil model ini.</p>
-  </div>
 
   <section class="panel" aria-labelledby="map-h">
     <div class="panel__head">
@@ -1412,12 +1403,12 @@ aria-current="true">Banjir (FEWS)</a>
     </div>
     <p>Peta citra satelit dengan setiap ruas sungai diwarnai menurut tingkat tertinggi sejak awal prediksi. Klik ruas
     atau bangunan untuk melihat hujan DAS hulu dan grafik debit per jam terhadap ambang waspada, siaga, dan awas.</p>
+    <p><a class="btn btn--primary" href="https://data.heslab-uper.com/portal/assets/fews/ws_citanduy/skema.html" target="_blank" rel="noopener">Buka peta sungai →</a></p>
     <a class="ws-preview" href="https://data.heslab-uper.com/portal/assets/fews/ws_citanduy/skema.html" target="_blank" rel="noopener">
       <img src="../../assets/img/ws-ws_citanduy.webp" alt="Jaringan sungai WS Citanduy pada model FEWS HESLab di atas tutupan lahan dan batas kabupaten/kota; garis lebih tebal untuk sungai dengan daerah aliran lebih luas" width="1200" height="675"
            loading="lazy" decoding="async">
     </a>
     <p class="ws-preview__cap">Jaringan sungai pada model, di atas tutupan lahan Esri Sentinel-2 Land Cover 2025 dan batas kabupaten/kota. Warna tingkat tampil di peta sungai.</p>
-    <p><a class="btn btn--primary" href="https://data.heslab-uper.com/portal/assets/fews/ws_citanduy/skema.html" target="_blank" rel="noopener">Buka peta sungai →</a></p>
   </section>
 
   <section class="panel" aria-labelledby="at-h">
@@ -1430,13 +1421,42 @@ aria-current="true">Banjir (FEWS)</a>
     </div>
   </section>
 
+  <div class="readout" id="fews-readout">
+    <div class="readout__cell"><span class="readout__k">Ruas waspada</span>
+      <span class="readout__v" data-k="waspada">14</span></div>
+    <div class="readout__cell"><span class="readout__k">Ruas siaga</span>
+      <span class="readout__v" data-k="siaga">0</span></div>
+    <div class="readout__cell"><span class="readout__k">Ruas awas</span>
+      <span class="readout__v" data-k="awas">0</span></div>
+    <div class="readout__cell"><span class="readout__k">Ruas dimodelkan</span>
+      <span class="readout__v" data-k="reaches">1341</span></div>
+  </div>
+
+  <div class="note">
+    <p class="fews-pengantar">
+      Status debit per jam ruas-ruas sungai di WS Citanduy, dari model
+      hujan-limpasan UPerRRM berdasarkan hujan satelit GSMaP, diperbarui setiap jam.
+    </p>
+    <p><strong>Bukan peringatan resmi.</strong> Tingkat waspada, siaga, dan awas di halaman
+    ini adalah hasil model untuk riset dan pemantauan. Untuk peringatan banjir resmi, acu instansi berwenang: BNPB
+    dan BPBD setempat, BMKG, serta BBWS/BWS WS Citanduy.</p>
+    <p><strong>Melihat banjir di lapangan?</strong> Laporkan lewat
+    <a href="https://heslab-uper.com/lapor-banjir/" target="_blank" rel="noopener">form Lapor Banjir ↗</a> di website laboratorium:
+    tanggal, lokasi, tinggi air, dan foto bila ada. Laporan masyarakat membantu kami memeriksa hasil model ini.</p>
+  </div>
+  <details class="fews-isian">
+  <summary>Sebagian data hujan 20 November–9 Desember 2026 diisi atau kosong</summary>
+  <p><strong>Hujan isian.</strong> Hujan satelit 20 November–9 Desember 2026 tidak tersedia dari sumber yang biasa dipakai. Jam yang hilang diisi GSMaP Standard bila ada, selebihnya dianggap tanpa hujan (sebagian besar 20–29 November). Karena itu kondisi awal model bisa lebih kering dari kenyataan dan debit di halaman ini bisa lebih rendah.</p>
+</details>
+
+
   <section class="panel" aria-labelledby="ws-h">
     <h2 id="ws-h">Tentang model WS Citanduy</h2>
     <p>WS Citanduy dimodelkan dengan 1341 ruas sungai    dengan luas 4.327 km².</p>
     <h3>Bangunan air di model</h3>
     <ul class="cols">
 <li>Bendung Manganti (Weir)</li><li>Bendung Pataruman (Weir)</li><li>Bendungan Leuwikeris (Waduk)</li>    </ul>
-    <p style="font-size:.8125rem;color:var(--muted)">Seluruh bangunan di model:
+    <p style="font-size:var(--fs-note);line-height:var(--lh-note);color:var(--muted)">Seluruh bangunan di model:
 Weir 2, Waduk 1.</p>
     <p>Model dijalankan tiap jam dengan hujan satelit GSMaP yang sudah turun (NRT v9, lalu NOW), kemudian 72 jam tanpa
     hujan. Awal prediksi (T0) = awal simulasi ke depan.</p>
@@ -1492,13 +1512,13 @@ Weir 2, Waduk 1.</p>
       </div>
     </div>
     <p class="foot__legal" style="margin-bottom:.25rem;letter-spacing:.06em">
-      <span style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;font-size:.85em">
+      <span class="foot__versi">
         Berilmu · Bermanfaat · Berdampak</span>
     </p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 31-12-2026 21:38 WIB · © 2026 Hydro-Environmental System Lab.
+      Halaman dibangun 31-12-2026 22:07 WIB · © 2026 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2103,6 +2123,51 @@ Weir 2, Waduk 1.</p>
   global.HES = H;
 })(window);
 
+/* Blok status FEWS di /fews/ dan /fews/<ws>/ (pemilik 2026-12-31). Markup: makro fews_status di _macros.html.j2.
+
+   Peringatan dan tautan muka air resmi sudah tertulis di HTML; skrip hanya mengisi status, waktu hitungan, dan hujan
+   dasarnya. Data terlambat atau gagal dimuat = "Status tidak tersedia. Ini tidak berarti aman." tanpa status lama. */
+(function (H) {
+  "use strict";
+  var MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober",
+    "November", "Desember"];
+  var UNSAFE = "Ini tidak berarti aman.";
+  function box() { return document.getElementById("fews-status"); }
+  function put(k, v) {
+    var el = box() && box().querySelector('[data-k="' + k + '"]');
+    if (!el) return null;
+    el.textContent = v;
+    el.hidden = !v;
+    return el;
+  }
+
+  /* "2026-12-31T19" -> "31 Desember 2026 pukul 19.00 WIB"; "" bila bukan label jam */
+  H.fewsHour = function (s) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d)/.exec(String(s));
+    return m && MONTHS[m[2] - 1] ? Number(m[3]) + " " + MONTHS[m[2] - 1] + " " + m[1] + " pukul " + m[4] + ".00 WIB" : "";
+  };
+
+  /* top = indeks P.levels; t0 = label jam; basins = data yang tidak terlambat (keterangan hujan NOW);
+     missing = nama wilayah sungai yang statusnya tidak tersedia */
+  H.fewsStatus = function (P, top, t0, basins, missing) {
+    var el = put("highest", top > 0 ? "Tingkat tertinggi menurut model: " + P.levels[top] : P.normal_status);
+    if (el) el.style.color = top > 0 ? P.text_colors[P.levels[top]] : "";
+    put("unsafe", missing && missing.length ? P.unavailable + " untuk " + missing.join(", ") + ". " + UNSAFE :
+      top > 0 ? "" : UNSAFE);
+    put("start", "Hitungan mulai " + H.fewsHour(t0) + " dan menganggap tidak ada hujan sesudahnya.");
+    setFewsRain(document.getElementById("fews-rain"), basins);
+  };
+
+  /* why = alasan; t0 (opsional) = awal hitungan terakhir yang sudah terlambat */
+  H.fewsStatusMissing = function (P, why, t0) {
+    var el = put("highest", P.unavailable + ". " + UNSAFE);
+    if (el) el.style.color = "";
+    put("unsafe", "");
+    put("start", why + (t0 && H.fewsHour(t0) ? " Hitungan terakhir mulai " + H.fewsHour(t0) + "." : ""));
+    setFewsRain(document.getElementById("fews-rain"), []);
+  };
+})(window.HES);
+
 /* Keterangan hujan sementara di bawah status FEWS (pemilik 2026-12-23, pilihan c untuk status awas dari hujan NOW).
 
    Status tidak ditahan dan tidak diubah; pembaca diberi tahu bahwa jam-jam terakhirnya memakai GSMaP NOW, yang diganti
@@ -2175,16 +2240,9 @@ Weir 2, Waduk 1.</p>
       col + '"></i>';
   }
 
-  function summary(text) {
-    var el = document.getElementById("fews-sum");
-    if (el) el.textContent = text;
-  }
-  function unavailable(why) {
-    set("highest", P.unavailable);
-    HES.fewsLevel(document.querySelector('#fews-readout [data-k="highest"]'), P, -1);
-    set("counts", "–");
-    setFewsRain(document.getElementById("fews-rain"), []);
-    summary(P.unavailable + ": " + why + " Ini tidak berarti aman.");
+  function unavailable(why, t0) {
+    HES.fewsStatusMissing(P, why, t0);
+    P.levels.slice(1).forEach(function (k) { set(k, "tidak ada data"); });
     tbody.innerHTML = '<tr><td colspan="5">' + esc(P.unavailable) + ".</td></tr>";
   }
 
@@ -2195,18 +2253,11 @@ Weir 2, Waduk 1.</p>
     // Catatan gangguan sumber GSMaP (pemilik 2026-11-23): tampil hanya bila data WS ini lama.
     var notice = document.getElementById("source-notice");
     if (notice && stale) notice.hidden = false;
-    set("t0", label(st.t0_wib) + " WIB" + (stale ? " (terlambat)" : ""));
     set("reaches", st.reaches);
     var top = P.levels.indexOf(st.highest);
-    if (stale || top < 0) { unavailable("hasil model terlambat diperbarui."); return; }
-    set("highest", top === 0 ? P.normal_status : st.highest);
-    setFewsRain(document.getElementById("fews-rain"), [st]);
-    HES.fewsLevel(document.querySelector('#fews-readout [data-k="highest"]'), P, top);
-    summary("Siklus dengan awal prediksi " + label(st.t0_wib) + " WIB: " + (top === 0
-      ? "model tidak menunjukkan ruas " + P.label + " di atas ambang waspada. Ini tidak berarti aman."
-      : "tingkat tertinggi " + st.highest + ", dengan " + (lv.waspada || 0) + " ruas waspada, " + (lv.siaga || 0) +
-        " ruas siaga, dan " + (lv.awas || 0) + " ruas awas dari " + st.reaches + " ruas yang dimodelkan."));
-    set("counts", (lv.waspada || 0) + " · " + (lv.siaga || 0) + " · " + (lv.awas || 0));
+    if (stale || top < 0) { unavailable("Hasil model terlambat diperbarui.", st.t0_wib); return; }
+    HES.fewsStatus(P, top, st.t0_wib, [st]);
+    P.levels.slice(1).forEach(function (k) { set(k, lv[k] || 0); });
     var rows = st.at_a_level || [];
     if (!rows.length) {
       tbody.innerHTML = '<tr><td colspan="5">Model tidak menunjukkan ruas di atas ambang waspada sejak awal prediksi ' +
@@ -2224,11 +2275,10 @@ Weir 2, Waduk 1.</p>
         " (" + esc(hour(r.peak_wib)) + ")</td></tr>";
     }).join("");
   }).catch(function () {
-    set("t0", "–");
-    unavailable("data tidak dapat dimuat.");
+    unavailable("Data model tidak dapat dimuat.");
   });
 })();
 </script>
 </body>
 </html>
-<!-- heslab-content: 069404240a4db31a -->
+<!-- heslab-content: 939910c9b2a61d65 -->
