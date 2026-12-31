@@ -30,7 +30,7 @@
       "note": "produk=semua"
     },
     "rainfall-daily": {
-      "last_build_wib": "2026-12-31T11:48:45+07:00",
+      "last_build_wib": "2026-12-31T17:47:12+07:00",
       "pages": [
         "rainfall-daily-now",
         "rainfall-daily-nrt",
@@ -101,7 +101,7 @@
       "note": "produk=semua"
     },
     "drought": {
-      "last_build_wib": "2026-12-31T11:47:43+07:00",
+      "last_build_wib": "2026-12-31T17:46:35+07:00",
       "pages": [
         "drought"
       ],
