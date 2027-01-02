@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kondisi Daerah Saya — HESLab Portal</title>
+<title>Cek Hujan dan Prakiraan di Kabupaten/Kota Anda · HESLab</title>
 <meta name="description" content="Hujan, prakiraan, kelembapan tanah, dan status FEWS satu kabupaten/kota — Hydro-Environmental System Lab.">
 <meta name="author" content="Hydro-Environmental System Lab">
 <meta name="robots" content="index, follow">
@@ -1471,7 +1471,7 @@ gtag('config', 'G-Z0TXGDFW5L');
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 02-01-2027 12:10 WIB · © 2027 Hydro-Environmental System Lab.
+      Halaman dibangun 02-01-2027 15:43 WIB · © 2027 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2394,6 +2394,7 @@ HES.daerahKartu = function (P, box) {
    - Isi kartu: daerah_kartu.js. */
 (function () {
   "use strict";
+  var PAGE_TITLE = document.title;                                  // config.SEARCH_TITLES
   var P = HES.payload(), esc = HES.esc;
   var $ = function (id) { return document.getElementById(id); };
   var byId = {}, K = HES.daerahKartu(P, $("dk-kartu"));
@@ -2414,7 +2415,7 @@ HES.daerahKartu = function (P, box) {
     options([]);
     if (!r) {
       K.stop();
-      $("dk-isi").hidden = true; document.title = P.title + " — " + P.site;
+      $("dk-isi").hidden = true; document.title = PAGE_TITLE;
       info(id ? "Wilayah pada alamat ini tidak dikenal. Cari namanya di atas." : "");
       return;
     }
@@ -2455,4 +2456,4 @@ HES.daerahKartu = function (P, box) {
 </script>
 </body>
 </html>
-<!-- heslab-content: a145d1197d7da4c0 -->
+<!-- heslab-content: 89df1cd73842e70a -->
