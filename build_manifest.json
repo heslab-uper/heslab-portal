@@ -1,7 +1,7 @@
 {
   "targets": {
     "shell": {
-      "last_build_wib": "2027-01-02T16:00:00+07:00",
+      "last_build_wib": "2027-01-02T17:46:06+07:00",
       "pages": [
         "home",
         "rainfall-daily",
@@ -30,7 +30,7 @@
       "note": "produk=semua"
     },
     "rainfall-daily": {
-      "last_build_wib": "2027-01-02T11:49:41+07:00",
+      "last_build_wib": "2027-01-02T17:47:38+07:00",
       "pages": [
         "rainfall-daily-now",
         "rainfall-daily-nrt",
@@ -103,7 +103,7 @@
       "note": "produk=semua"
     },
     "drought": {
-      "last_build_wib": "2027-01-02T11:48:28+07:00",
+      "last_build_wib": "2027-01-02T17:46:52+07:00",
       "pages": [
         "drought"
       ],
