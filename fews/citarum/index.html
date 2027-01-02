@@ -1406,6 +1406,8 @@ aria-current="true">Banjir (FEWS)</a>
     <p>Peta citra satelit dengan setiap ruas sungai diwarnai menurut tingkat tertinggi sejak awal prediksi. Klik ruas
     atau bangunan untuk melihat hujan DAS hulu dan grafik debit per jam terhadap ambang waspada, siaga, dan awas.</p>
     <p><a class="btn btn--primary" href="https://data.heslab-uper.com/portal/assets/fews/ws_citarum/skema.html" target="_blank" rel="noopener">Buka peta sungai →</a></p>
+    <p>Garis putus-putus di peta: ruas yang <a href="#ambang-h">ambangnya belum sesuai</a>, 611 dari
+    3.372 ruas.</p>
     <a class="ws-preview" href="https://data.heslab-uper.com/portal/assets/fews/ws_citarum/skema.html" target="_blank" rel="noopener">
       <img src="../../assets/img/ws-ws_citarum.webp" alt="Jaringan sungai WS Citarum pada model FEWS HESLab di atas tutupan lahan dan batas kabupaten/kota; garis lebih tebal untuk sungai dengan daerah aliran lebih luas" width="1200" height="675"
            loading="lazy" decoding="async">
@@ -1418,21 +1420,34 @@ aria-current="true">Banjir (FEWS)</a>
     <div class="tablewrap">
       <table id="fews-at" class="data data--ws">
         <thead><tr><th>Ruas</th><th>Sungai</th><th>Tingkat tertinggi</th><th>Waktu kejadian (WIB)</th><th>Debit puncak (m³/s)</th></tr></thead>
-        <tbody>          <tr><td>5034</td><td>–</td><td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#d4a017"></i>waspada</td><td><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;background:#d4a017"></i>waspada 02/01 19:00</td><td>4,5 (02/01 18:15)</td></tr>        </tbody>
+        <tbody>          <tr><td colspan="5">memuat…</td></tr>        </tbody>
       </table>
     </div>
   </section>
 
   <div class="readout" id="fews-readout">
     <div class="readout__cell"><span class="readout__k">Ruas waspada</span>
-      <span class="readout__v" data-k="waspada">1</span></div>
+      <span class="readout__v" data-k="waspada">memuat…</span></div>
     <div class="readout__cell"><span class="readout__k">Ruas siaga</span>
-      <span class="readout__v" data-k="siaga">0</span></div>
+      <span class="readout__v" data-k="siaga">memuat…</span></div>
     <div class="readout__cell"><span class="readout__k">Ruas awas</span>
-      <span class="readout__v" data-k="awas">0</span></div>
+      <span class="readout__v" data-k="awas">memuat…</span></div>
     <div class="readout__cell"><span class="readout__k">Ruas dimodelkan</span>
       <span class="readout__v" data-k="reaches">3372</span></div>
   </div>
+
+  <section class="panel" aria-labelledby="ambang-h">
+    <h2 id="ambang-h">Ruas yang ambangnya belum sesuai</h2>
+    <p><strong>611 dari 3.372 ruas.</strong> Dalam simulasi 1998–2026,
+debit 358 ruas tidak pernah mencapai waspada, dan
+    253 ruas lain pernah waspada tetapi tidak pernah siaga.
+</p>
+    <p>Di ruas yang tidak pernah waspada, status di bawah ambang <strong>tidak berarti aman</strong>:
+    model bisa tidak memberi tanda walaupun sungainya banjir. Di ruas yang tidak pernah siaga,
+    keadaan sebenarnya bisa <strong>lebih parah</strong> daripada status yang tampil. Penyebabnya, ambang atau
+    parameter model, belum dapat dipastikan tanpa debit terukur. Ruas lain juga belum dicocokkan dengan banjir di lapangan.</p>
+    <p>Letaknya (jumlah ruas): Kabupaten Bandung 354, Kabupaten Bandung Barat 132, Kabupaten Cianjur 72, Kabupaten Purwakarta 23, Kabupaten Sumedang 18, Kabupaten Subang 6, Kabupaten Garut 3, Kabupaten Karawang 2, Kabupaten Bekasi 1.</p>
+  </section>
 
   <div class="note">
     <p class="fews-pengantar">
@@ -1520,7 +1535,7 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 02-01-2027 18:08 WIB · © 2027 Hydro-Environmental System Lab.
+      Halaman dibangun 02-01-2027 20:08 WIB · © 2027 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2283,4 +2298,4 @@ Waduk Jatiluhur, Waduk Cirata, Waduk Saguling, Bendungan Sadawarna, dari model
 </script>
 </body>
 </html>
-<!-- heslab-content: c8fd20ab0addb5fe -->
+<!-- heslab-content: b03bd59d63a79751 -->

@@ -1406,6 +1406,8 @@ aria-current="true">Banjir (FEWS)</a>
     <p>Peta citra satelit dengan setiap ruas sungai diwarnai menurut tingkat tertinggi sejak awal prediksi. Klik ruas
     atau bangunan untuk melihat hujan DAS hulu dan grafik debit per jam terhadap ambang waspada, siaga, dan awas.</p>
     <p><a class="btn btn--primary" href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">Buka peta sungai →</a></p>
+    <p>Garis putus-putus di peta: ruas yang <a href="#ambang-h">ambangnya belum sesuai</a>, 139 dari
+    1.641 ruas.</p>
     <a class="ws-preview" href="https://data.heslab-uper.com/portal/assets/fews/ws_ciliwung_cisadane/skema.html" target="_blank" rel="noopener">
       <img src="../../assets/img/ws-ws_ciliwung_cisadane.webp" alt="Jaringan sungai WS Ciliwung-Cisadane pada model FEWS HESLab di atas tutupan lahan dan batas kabupaten/kota; garis lebih tebal untuk sungai dengan daerah aliran lebih luas" width="1200" height="675"
            loading="lazy" decoding="async">
@@ -1433,6 +1435,19 @@ aria-current="true">Banjir (FEWS)</a>
     <div class="readout__cell"><span class="readout__k">Ruas dimodelkan</span>
       <span class="readout__v" data-k="reaches">1641</span></div>
   </div>
+
+  <section class="panel" aria-labelledby="ambang-h">
+    <h2 id="ambang-h">Ruas yang ambangnya belum sesuai</h2>
+    <p><strong>139 dari 1.641 ruas.</strong> Dalam simulasi 1998–2026,
+debit 65 ruas tidak pernah mencapai waspada, dan
+    74 ruas lain pernah waspada tetapi tidak pernah siaga.
+</p>
+    <p>Di ruas yang tidak pernah waspada, status di bawah ambang <strong>tidak berarti aman</strong>:
+    model bisa tidak memberi tanda walaupun sungainya banjir. Di ruas yang tidak pernah siaga,
+    keadaan sebenarnya bisa <strong>lebih parah</strong> daripada status yang tampil. Penyebabnya, ambang atau
+    parameter model, belum dapat dipastikan tanpa debit terukur. Ruas lain juga belum dicocokkan dengan banjir di lapangan.</p>
+    <p>Letaknya (jumlah ruas): Kabupaten Bogor 134, Kabupaten Bekasi 3, Kota Tangerang 2.</p>
+  </section>
 
   <div class="note">
     <p class="fews-pengantar">
@@ -1543,7 +1558,7 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
     <p class="foot__legal">
       Portal ini disusun untuk keperluan riset dan edukasi. Informasi peringatan dini
       resmi tetap mengacu pada BMKG dan instansi berwenang.
-      Halaman dibangun 02-01-2027 15:39 WIB · © 2027 Hydro-Environmental System Lab.
+      Halaman dibangun 02-01-2027 20:08 WIB · © 2027 Hydro-Environmental System Lab.
     </p>
   </div>
 </footer>
@@ -2306,4 +2321,4 @@ Waduk 22, Pintu Air 4, Weir 2.</p>
 </script>
 </body>
 </html>
-<!-- heslab-content: 45ed8c52864006c5 -->
+<!-- heslab-content: 04413d7525e6e189 -->
